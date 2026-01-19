@@ -1,74 +1,70 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import useAuth from '../hooks/useAuth';
+// src/components/Register.jsx
+import { useState } from "react";
+import authService from "../services/authService";
 
+export default function Register() {
+  const [nom, setNom] = useState("");    
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-const Register = () => {
-  const [formData, setFormData] = useState({
-    nom: '',
-    email: '',
-    password: '',
-  });
-  const { register, loading, error } = useAuth();
-  const navigate = useNavigate();
-
-  const { nom, email, password } = formData;
-
-  const onChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const onSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await register(nom, email, password);
-      navigate('/dashboard');
-    } catch (error) {
-      console.log(error);
+      await authService.register({ nom, email, password }); 
+      window.location.href = "/dashboard";
+    } catch (err) {
+      console.error("Erreur d'inscription : " + (err.response?.data?.message || err.message));
     }
   };
 
   return (
-    <div>
-      <h2>Register</h2>
-      <form onSubmit={onSubmit}>
-        <div>
-          <input
-            type="text"
-            placeholder="Name"
-            name="nom"
-            value={nom}
-            onChange={onChange}
-            required
-          />
-        </div>
-        <div>
-          <input
-            type="email"
-            placeholder="Email Address"
-            name="email"
-            value={email}
-            onChange={onChange}
-            required
-          />
-        </div>
-        <div>
-          <input
-            type="password"
-            placeholder="Password"
-            name="password"
-            value={password}
-            onChange={onChange}
-            minLength="6"
-            required
-          />
-        </div>
-        <button type="submit" disabled={loading}>
-          {loading ? 'Registering...' : 'Register'}
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white shadow-md rounded-lg p-8 w-full max-w-md"
+      >
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Inscription
+        </h2>
+
+        <input
+          type="text"
+          placeholder="Nom"
+          value={nom}
+          onChange={(e) => setNom(e.target.value)}
+          className="w-full mb-4 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full mb-4 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+
+        <input
+          type="password"
+          placeholder="Mot de passe"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full mb-6 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200"
+        >
+          S'inscrire
         </button>
+
+        <p className="text-sm text-gray-600 text-center mt-4">
+          Déjà inscrit ?{" "}
+          <a href="/login" className="text-blue-600 hover:underline">
+            Connectez-vous
+          </a>
+        </p>
       </form>
-      {error && <p>{error}</p>}
     </div>
   );
-};
-
-export default Register;
+}

@@ -1,65 +1,71 @@
-import React, { useState } from 'react';
-import useAuth from '../hooks/useAuth';
-import { useNavigate, Link } from 'react-router-dom';
+// src/components/Login.jsx
+import { useState } from "react";
+import authService from "../services/authService";
 
-const Login = () => {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
-  const { login, loading, error } = useAuth();
-  const navigate = useNavigate();
+export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const { email, password } = formData;
-
-  const onChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const onSubmit = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await login(email, password);
-      navigate('/dashboard');
-    } catch (error) {
-      console.log(error);
+      await authService.login({ email, password });
+      window.location.href = "/dashboard";
+    } catch (err) {
+      console.error("Erreur de connexion : " + err.message)
     }
   };
 
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={onSubmit}>
-        <div>
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white shadow-md rounded-lg p-8 w-full max-w-md"
+      >
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Connexion
+        </h2>
+
+        <div className="mb-4">
+          <label className="block text-gray-700 font-medium mb-2">
+            Email
+          </label>
           <input
             type="email"
-            placeholder="Email Address"
-            name="email"
+            placeholder="Entrez votre email"
             value={email}
-            onChange={onChange}
-            required
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-        <div>
+
+        <div className="mb-6">
+          <label className="block text-gray-700 font-medium mb-2">
+            Mot de passe
+          </label>
           <input
             type="password"
-            placeholder="Password"
-            name="password"
+            placeholder="Entrez votre mot de passe"
             value={password}
-            onChange={onChange}
-            minLength="6"
-            required
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
-        <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200"
+        >
+          Se connecter
         </button>
+
+        <p className="text-sm text-gray-600 text-center mt-4">
+          Pas encore inscrit ?{" "}
+          <a href="/register" className="text-blue-600 hover:underline">
+            Créez un compte
+          </a>
+        </p>
       </form>
-      {error && <p>{error}</p>}
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
-      </p>
     </div>
   );
-};
-
-export default Login;
+}

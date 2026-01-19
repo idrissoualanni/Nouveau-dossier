@@ -1,53 +1,44 @@
-import React, { useEffect } from 'react';
-import useAuth from '../hooks/useAuth';
-import { useNavigate } from 'react-router-dom';
+// src/components/Profile.jsx
+import { useEffect, useState } from "react";
+import authService from "../services/authService";
 
-const Dashboard = () => {
-  const { user, logout, setUser, setIsAuthenticated } = useAuth();
-  const navigate = useNavigate();
+export default function Dashboard() {
+  const [user, setUser] = useState(null);
+
   useEffect(() => {
-    const fetchUser = async () => {
+    const fetchProfile = async () => {
       try {
-        if (!user) {
-          const token = localStorage.getItem('token');
-          if(token) {
-            console.log("User data not in context, you may need to re-login to fetch it.");
-          } else {
-            logout();
-          }
-        }
-      } catch (error) {
-        console.error("Could not fetch user", error);
-        logout();
+        const data = await authService.getProfile();
+        setUser(data);
+      } catch (err) {
+        console.error("Erreur de récupération du profil : " + (err.response?.data?.message || err.message));
+        window.location.href = "/login";
       }
     };
+    fetchProfile();
+  }, []);
 
-    fetchUser();
-  }, [user, logout, setUser, setIsAuthenticated]);
-
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
-
-  if (!user) {
-    return (
-      <div>
-        <p>Loading user data...</p>
-        <p>If you see this for a long time, please <button onClick={handleLogout}>login again</button>.</p>
-      </div>
-      );
-  }
+  if (!user) return <p className="text-center mt-10">Chargement...</p>;
 
   return (
-    <div>
-      <h2>Dashboard</h2>
-      <p>Welcome, {user.nom}!</p>
-      <p>Email: {user.email}</p>
-      <button onClick={handleLogout}>Logout</button>
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <div className="bg-white shadow-md rounded-lg p-8 w-full max-w-md">
+        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+          Profil utilisateur
+        </h2>
+        <p className="mb-2"><strong>Nom :</strong> {user.nom}</p>
+        <p className="mb-2"><strong>Email :</strong> {user.email}</p>
+
+        <button
+          onClick={() => {
+            localStorage.removeItem("token");
+            window.location.href = "/login";
+          }}
+          className="mt-6 w-full bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700 transition duration-200"
+        >
+          Déconnexion
+        </button>
+      </div>
     </div>
   );
-};
-
-export default Dashboard;
+}
