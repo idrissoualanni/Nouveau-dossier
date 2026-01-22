@@ -9,9 +9,8 @@ export const getToken = () => {
 };
 
 // Suppression du token (logout)
-export const logout = () => {
+export const removeToken = () => {
   localStorage.removeItem("token");
-  window.location.href = "/login"; // redirection
 };
 
 // Vérifie si l’utilisateur est connecté

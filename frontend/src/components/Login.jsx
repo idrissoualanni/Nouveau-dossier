@@ -1,18 +1,18 @@
-// src/components/Login.jsx
 import { useState } from "react";
 import authService from "../services/authService";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      // 1. Connexion et stockage du token
       await authService.login({ email, password });
       window.location.href = "/dashboard";
+
     } catch (err) {
-      console.error("Erreur de connexion : " + err.message)
+      alert("Erreur de connexion : " + (err.response?.data?.message || err.message));
     }
   };
 
@@ -26,31 +26,23 @@ export default function Login() {
           Connexion
         </h2>
 
-        <div className="mb-4">
-          <label className="block text-gray-700 font-medium mb-2">
-            Email
-          </label>
-          <input
-            type="email"
-            placeholder="Entrez votre email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full mb-4 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+          required
+        />
 
-        <div className="mb-6">
-          <label className="block text-gray-700 font-medium mb-2">
-            Mot de passe
-          </label>
-          <input
-            type="password"
-            placeholder="Entrez votre mot de passe"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
+        <input
+          type="password"
+          placeholder="Mot de passe"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full mb-6 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
+          required
+        />
 
         <button
           type="submit"
@@ -58,13 +50,6 @@ export default function Login() {
         >
           Se connecter
         </button>
-
-        <p className="text-sm text-gray-600 text-center mt-4">
-          Pas encore inscrit ?{" "}
-          <a href="/register" className="text-blue-600 hover:underline">
-            Créez un compte
-          </a>
-        </p>
       </form>
     </div>
   );
