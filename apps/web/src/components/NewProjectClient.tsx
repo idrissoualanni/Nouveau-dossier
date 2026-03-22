@@ -1,0 +1,233 @@
+'use client'
+
+import { useState } from 'react'
+import { createClient } from '@/lib/supabase'
+import { useRouter } from 'next/navigation'
+import { Rocket } from 'lucide-react'
+
+export default function NewProjectClient() {
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
+  const [skillsInput, setSkillsInput] = useState('')
+  const [skills, setSkills] = useState<string[]>([])
+  const [files, setFiles] = useState<File[]>([])
+  const [previews, setPreviews] = useState<string[]>([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const supabase = createClient()
+  const router = useRouter()
+
+  const addSkill = () => {
+    const trimmed = skillsInput.trim()
+    if (trimmed && !skills.includes(trimmed)) {
+      setSkills([...skills, trimmed])
+      setSkillsInput('')
+    }
+  }
+
+  const removeSkill = (skill: string) => {
+    setSkills(skills.filter((s) => s !== skill))
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files || [])
+    setFiles((prev) => [...prev, ...selected])
+
+    selected.forEach((file) => {
+      const reader = new FileReader()
+      reader.onload = (ev) => {
+        setPreviews((prev) => [...prev, ev.target?.result as string])
+      }
+      reader.readAsDataURL(file)
+    })
+  }
+
+  const removeFile = (index: number) => {
+    setFiles(files.filter((_, i) => i !== index))
+    setPreviews(previews.filter((_, i) => i !== index))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+
+    const { data: { user } } = await supabase.auth.getUser()
+    if (!user) { setError('Vous devez être connecté.'); setLoading(false); return }
+
+    // Upload files
+    const mediaUrls: string[] = []
+    for (const file of files) {
+      const fileName = `${user.id}/${Date.now()}_${file.name}`
+      const { error: uploadError } = await supabase.storage
+        .from('project-media')
+        .upload(fileName, file)
+
+      if (uploadError) {
+        setError('Erreur lors de l\'upload: ' + uploadError.message)
+        setLoading(false)
+        return
+      }
+
+      const { data: urlData } = supabase.storage
+        .from('project-media')
+        .getPublicUrl(fileName)
+
+      mediaUrls.push(urlData.publicUrl)
+    }
+
+    // Create project
+    const { error: insertError } = await supabase.from('projects').insert({
+      user_id: user.id,
+      title,
+      description,
+      skills,
+      media_urls: mediaUrls,
+    })
+
+    if (insertError) {
+      setError(insertError.message)
+      setLoading(false)
+      return
+    }
+
+    router.push('/feed')
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/30 to-slate-950 pt-24 pb-12 px-4 sm:px-6">
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-white">Publier un projet</h1>
+          <p className="text-sm text-white/30 mt-1">Montre tes compétences au monde entier</p>
+        </div>
+
+        <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8">
+          <form onSubmit={handleSubmit} className="space-y-6">
+
+            {/* Title */}
+            <div>
+              <label htmlFor="title" className="block text-sm font-medium text-blue-200/80 mb-1.5">
+                Titre du projet *
+              </label>
+              <input
+                id="title"
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Ex: Application mobile de livraison"
+                required
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+              />
+            </div>
+
+            {/* Description */}
+            <div>
+              <label htmlFor="description" className="block text-sm font-medium text-blue-200/80 mb-1.5">
+                Description
+              </label>
+              <textarea
+                id="description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                rows={4}
+                placeholder="Décris ton projet, le contexte, ce que tu as appris..."
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none"
+              />
+            </div>
+
+            {/* Skills */}
+            <div>
+              <label className="block text-sm font-medium text-blue-200/80 mb-1.5">
+                Compétences
+              </label>
+              <div className="flex gap-2 mb-2">
+                <input
+                  type="text"
+                  value={skillsInput}
+                  onChange={(e) => setSkillsInput(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSkill() } }}
+                  placeholder="Ex: React, Python, Design..."
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
+                />
+                <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-blue-600/20 text-blue-300 text-sm font-medium hover:bg-blue-600/30 transition-all">
+                  Ajouter
+                </button>
+              </div>
+              {skills.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-500/10 text-blue-300 text-xs font-medium"
+                    >
+                      {skill}
+                      <button type="button" onClick={() => removeSkill(skill)} className="text-blue-300/50 hover:text-blue-300 ml-1">×</button>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* File upload */}
+            <div>
+              <label className="block text-sm font-medium text-blue-200/80 mb-1.5">
+                Médias (photos, vidéos)
+              </label>
+              <label className="flex flex-col items-center justify-center w-full h-32 rounded-xl bg-white/[0.02] border-2 border-dashed border-white/10 hover:border-blue-500/30 hover:bg-white/[0.04] transition-all cursor-pointer">
+                <svg className="w-8 h-8 text-white/20 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                </svg>
+                <p className="text-xs text-white/30">Cliquez pour ajouter des fichiers</p>
+                <input type="file" className="hidden" multiple accept="image/*,video/*,.pdf" onChange={handleFileChange} />
+              </label>
+
+              {previews.length > 0 && (
+                <div className="flex gap-2 mt-3 overflow-x-auto pb-2">
+                  {previews.map((preview, i) => (
+                    <div key={i} className="relative flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden group">
+                      <img src={preview} alt="" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => removeFile(i)}
+                        className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {error && (
+              <div className="bg-red-500/10 border border-red-500/20 text-red-300 text-sm rounded-xl px-4 py-3">
+                {error}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading || !title}
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-600/25"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Publication en cours...
+                </span>
+              ) : (
+                <span className="flex items-center justify-center gap-2">
+                  <Rocket className="w-5 h-5" /> Publier le projet
+                </span>
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  )
+}
