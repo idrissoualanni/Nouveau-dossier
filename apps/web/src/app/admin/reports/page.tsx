@@ -1,11 +1,127 @@
-import AdminReports from '@/components/AdminReports'
+'use client'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase'
+import { Flag, Trash2, CheckCircle, AlertTriangle, Loader2, ChevronLeft, X } from 'lucide-react'
+import Link from 'next/link'
 import AdminGuard from '@/components/AdminGuard'
 
+interface Report {
+  id: string
+  reporter_id: string
+  target_type: string
+  target_id: string
+  reason: string
+  status: string
+  created_at: string
+}
+
 export default function AdminReportsPage() {
+  const [reports, setReports] = useState<Report[]>([])
+  const [loading, setLoading] = useState(true)
+  const supabase = createClient()
+
+  useEffect(() => {
+    fetchReports()
+  }, [])
+
+  const fetchReports = async () => {
+    setLoading(true)
+    const { data } = await supabase
+      .from('reports')
+      .select('*')
+      .order('created_at', { ascending: false })
+    
+    if (data) setReports(data as Report[])
+    setLoading(false)
+  }
+
+  const resolveReport = async (reportId: string, resolution: 'resolved' | 'dismissed') => {
+    const { error } = await supabase
+      .from('reports')
+      .update({ status: resolution })
+      .eq('id', reportId)
+    
+    if (!error) {
+      setReports(reports.map(r => r.id === reportId ? { ...r, status: resolution } : r))
+    }
+  }
+
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-slate-950 pt-20">
-        <AdminReports />
+      <div className="min-h-screen bg-slate-950 pt-24 pb-12 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto">
+          
+          <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+            <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+            <span>Console Admin</span>
+          </Link>
+
+          <div className="mb-10">
+            <h1 className="text-3xl font-bold text-white mb-2">Signalements & Modération</h1>
+            <p className="text-white/40">Traitez les signalements de la communauté.</p>
+          </div>
+
+          {loading ? (
+            <div className="flex justify-center py-20">
+              <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {reports.map((report) => (
+                <div key={report.id} className="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center text-red-400">
+                      <AlertTriangle className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-black text-white/20 uppercase tracking-widest">{report.target_type}</span>
+                        <span className="w-1 h-1 rounded-full bg-white/10" />
+                        <span className="text-[10px] text-white/40">{new Date(report.created_at).toLocaleDateString()}</span>
+                      </div>
+                      <h3 className="text-white font-bold mb-1 line-clamp-1">{report.reason}</h3>
+                      <p className="text-xs text-white/30 font-mono">ID: {report.target_id}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {report.status === 'pending' ? (
+                      <>
+                        <button 
+                          onClick={() => resolveReport(report.id, 'resolved')}
+                          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 text-emerald-400 text-xs font-bold hover:bg-emerald-500/20 transition-all border border-emerald-500/20"
+                        >
+                          <CheckCircle className="w-4 h-4" /> Résoudre
+                        </button>
+                        <button 
+                          onClick={() => resolveReport(report.id, 'dismissed')}
+                          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 text-white/40 text-xs font-bold hover:bg-white/10 transition-all border border-white/10"
+                        >
+                          <X className="w-4 h-4" /> Ignorer
+                        </button>
+                      </>
+                    ) : (
+                      <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border ${
+                        report.status === 'resolved' 
+                          ? 'bg-emerald-500/5 text-emerald-400/60 border-emerald-500/10' 
+                          : 'bg-white/5 text-white/20 border-white/10'
+                      }`}>
+                        {report.status}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {reports.length === 0 && !loading && (
+            <div className="p-20 text-center text-white/20 italic bg-white/[0.01] border border-dashed border-white/5 rounded-[2rem]">
+              <Flag className="w-12 h-12 mx-auto mb-4 opacity-10" />
+              Sifflement du vent... Aucun signalement en attente.
+            </div>
+          )}
+        </div>
       </div>
     </AdminGuard>
   )

@@ -33,6 +33,13 @@ export default function CreateClubForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
+    
+    const sanitizeFilename = (name: string) => {
+      return name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9.-]/g, '_')
+    }
 
     try {
       const { data: { user } } = await supabase.auth.getUser()
@@ -41,8 +48,9 @@ export default function CreateClubForm() {
       let logoUrl = null
 
       if (logo) {
-        const fileExt = logo.name.split('.').pop()
-        const fileName = `${Math.random()}.${fileExt}`
+        const sanitizedName = sanitizeFilename(logo.name)
+        const fileExt = sanitizedName.split('.').pop()
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${fileExt}`
         const filePath = `club-logos/${fileName}`
 
         const { error: uploadError } = await supabase.storage

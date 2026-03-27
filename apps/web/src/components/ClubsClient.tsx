@@ -103,9 +103,9 @@ export default function ClubsClient() {
                   {club.description || "Aucune description fournie pour ce club."}
                 </p>
                 <div className="flex gap-2">
-                  <button className="flex-1 py-2 rounded-xl bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-all border border-white/5">
+                  <Link href={`/clubs/${club.id}`} className="flex-1 py-2 rounded-xl bg-white/5 text-white text-sm font-medium hover:bg-white/10 transition-all border border-white/5 flex items-center justify-center">
                     Découvrir
-                  </button>
+                  </Link>
                   <button className="flex-1 py-2 rounded-xl bg-blue-600/10 text-blue-300 text-sm font-medium hover:bg-blue-600/20 transition-all border border-blue-500/20">
                     S&apos;inscrire
                   </button>

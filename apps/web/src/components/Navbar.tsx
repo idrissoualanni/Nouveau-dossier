@@ -4,7 +4,17 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
-import { Home, Plus, MessageCircle, ShoppingBag, User as UserIcon, Settings, LogOut, ChevronDown, Menu, X, Users, Briefcase, Search } from 'lucide-react'
+import {
+  Home, Search, MessageCircle, Plus, Users, ShoppingBag,
+  Bell, User as UserIcon, LogOut, ChevronDown, Settings,
+  BookOpen, Briefcase, LayoutDashboard, Menu, X, Calendar as CalendarIcon, Compass
+} from 'lucide-react'
+import dynamic from 'next/dynamic'
+const NotificationDropdown = dynamic(() => import('./NotificationDropdown'), {
+  ssr: false,
+  loading: () => <div className="w-8 h-8 rounded-full bg-white/5 animate-pulse" />
+})
+import { ROLE_LABELS } from '@/lib/constants'
 
 interface UserProfile {
   full_name: string
@@ -16,6 +26,7 @@ export default function Navbar() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [exploreOpen, setExploreOpen] = useState(false)
   const supabase = createClient()
   const router = useRouter()
   const pathname = usePathname()
@@ -41,21 +52,56 @@ export default function Navbar() {
     router.push('/login')
   }
 
-  const navLinks = isLoggedIn
-    ? [
-        { href: '/feed', label: 'Feed', icon: <Home className="w-4 h-4" /> },
-        { href: '/projects/new', label: 'Publier', icon: <Plus className="w-4 h-4" /> },
-        { href: '/clubs', label: 'Clubs', icon: <Users className="w-4 h-4" /> },
-        { href: '/messages', label: 'Messages', icon: <MessageCircle className="w-4 h-4" /> },
-        { href: '/marketplace', label: 'Marketplace', icon: <ShoppingBag className="w-4 h-4" /> },
-        ...(user?.role === 'company' ? [{ href: '/recruitment', label: 'Recrutement', icon: <Briefcase className="w-4 h-4" /> }] : []),
-      ]
+  // Lignes principales toujours visibles
+  const primaryLinks = isLoggedIn && user
+    ? user.role === 'admin'
+      ? [
+          { href: '/feed', label: "Actualité", icon: <Home className="w-5 h-5" /> },
+          { href: '/messages', label: 'Messages', icon: <MessageCircle className="w-5 h-5" /> },
+          { href: '/calendar', label: 'Agenda', icon: <CalendarIcon className="w-5 h-5" /> },
+        ]
+      : user.role === 'company'
+      ? [
+          { href: '/feed', label: "Actualité", icon: <Home className="w-5 h-5" /> },
+          { href: '/companies/dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
+          { href: '/messages', label: 'Messages', icon: <MessageCircle className="w-5 h-5" /> },
+        ]
+      : [
+          { href: '/feed', label: "Actualité", icon: <Home className="w-5 h-5" /> },
+          { href: '/messages', label: 'Messages', icon: <MessageCircle className="w-5 h-5" /> },
+          { href: '/calendar', label: 'Agenda', icon: <CalendarIcon className="w-5 h-5" /> },
+        ]
+    : []
+
+  // Lignes secondaires dans le dropdown "Explorer"
+  const exploreLinks = isLoggedIn && user
+    ? user.role === 'admin'
+      ? [
+          { href: '/admin', label: 'Console Admin', icon: <Settings className="w-4 h-4" /> },
+          { href: '/clubs', label: 'Clubs', icon: <Users className="w-4 h-4" /> },
+          { href: '/marketplace', label: 'Boutique', icon: <ShoppingBag className="w-4 h-4" /> },
+          { href: '/documents', label: 'Documents', icon: <BookOpen className="w-4 h-4" /> },
+        ]
+      : user.role === 'company'
+      ? [
+          { href: '/documents', label: 'Documents', icon: <BookOpen className="w-4 h-4" /> },
+        ]
+      : [
+          { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
+          { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
+          { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
+          { href: '/careers', label: 'Carrière & Emplois', icon: <Briefcase className="w-4 h-4" /> },
+        ]
     : []
 
   const profileHref = user?.role === 'company' ? '/companies/profile' : '/profile'
 
   // Hide navbar on login/signup pages
   if (pathname === '/login' || pathname === '/signup') return null
+
+  const publicLinks = [
+    { href: '/documents', label: 'Documents', icon: <BookOpen className="w-4 h-4" /> },
+  ]
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
@@ -73,29 +119,71 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          {isLoggedIn && (
-            <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-                    pathname === link.href
-                      ? 'bg-blue-600/15 text-blue-300'
-                      : 'text-white/60 hover:text-white hover:bg-white/5'
+          <div className="hidden md:flex items-center gap-2">
+            {(isLoggedIn ? primaryLinks : publicLinks).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
+                  pathname === link.href
+                    ? 'bg-blue-600/15 text-blue-400'
+                    : 'text-white/50 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span className="mr-2">{link.icon}</span>
+                {link.label}
+              </Link>
+            ))}
+
+            {isLoggedIn && exploreLinks.length > 0 && (
+              <div className="relative">
+                <button
+                  onClick={() => setExploreOpen(!exploreOpen)}
+                  onBlur={() => setTimeout(() => setExploreOpen(false), 200)}
+                  className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
+                    exploreLinks.some(link => pathname === link.href) || exploreOpen
+                      ? 'bg-white/10 text-white'
+                      : 'text-white/50 hover:text-white hover:bg-white/5'
                   }`}
                 >
-                  <span className="mr-1.5">{link.icon}</span>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          )}
+                  <Compass className="w-5 h-5 mr-2" />
+                  Explorer
+                  <ChevronDown className={`w-4 h-4 ml-1.5 transition-transform opacity-50 ${exploreOpen ? 'rotate-180' : ''}`} />
+                </button>
+                
+                {exploreOpen && (
+                  <div className="absolute top-full left-0 mt-3 w-64 bg-slate-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up origin-top-left">
+                    {exploreLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className={`flex items-center px-4 py-3 text-sm transition-all ${
+                          pathname === link.href ? 'text-blue-400 bg-blue-500/5 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
+                        }`}
+                      >
+                        <span className="mr-3 p-1.5 rounded-lg bg-white/[0.03] border border-white/5">{link.icon}</span>
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            
+            {/* Publish Button for students */}
+            {isLoggedIn && user?.role === 'student' && (
+               <Link href="/projects/new" className="flex items-center ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-600/20">
+                 <Plus className="w-5 h-5 mr-1.5" />
+                 Publier
+               </Link>
+            )}
+          </div>
 
           {/* Right side */}
           <div className="flex items-center gap-3">
             {isLoggedIn ? (
               <>
+                <NotificationDropdown />
                 {/* Profile menu */}
                 <div className="relative">
                   <button
@@ -150,21 +238,27 @@ export default function Navbar() {
         {/* Mobile Nav */}
         {isLoggedIn && menuOpen && (
           <div className="md:hidden pb-4 border-t border-white/5 mt-2 pt-3 space-y-1">
-            {navLinks.map((link) => (
+            {[...primaryLinks, ...exploreLinks].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                className={`flex items-center px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                   pathname === link.href
-                    ? 'bg-blue-600/15 text-blue-300'
+                    ? 'bg-blue-600/15 text-blue-400'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <span className="mr-2">{link.icon}</span>
+                <span className="mr-3">{link.icon}</span>
                 {link.label}
               </Link>
             ))}
+            {user?.role === 'student' && (
+               <Link href="/projects/new" className="flex items-center px-4 py-3 rounded-xl text-sm font-bold text-white/60 hover:text-white hover:bg-white/5 transition-all">
+                 <Plus className="w-5 h-5 mr-3" />
+                 Publier
+               </Link>
+            )}
           </div>
         )}
       </div>

@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { Users, Rocket, ShoppingBag, ShieldCheck, Flag, BarChart3, Loader2, ArrowUpRight, TrendingUp } from 'lucide-react'
+import { Users, Rocket, ShoppingBag, ShieldCheck, Flag, BarChart3, Loader2, ArrowUpRight, TrendingUp, Check } from 'lucide-react'
 import Link from 'next/link'
+import { checkIntegrationsStatus, testResendEmail, syncAlgolia } from '@/app/actions/integrations'
+import { toast } from 'sonner'
 
 interface Stats {
   usersCount: number
@@ -17,10 +19,45 @@ export default function AdminDashboardClient() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const supabase = createClient()
+  const [apiStatus, setApiStatus] = useState({ resend: false, algolia: false, supabase: false })
+  const [testingResend, setTestingResend] = useState(false)
+  const [syncingAlgolia, setSyncingAlgolia] = useState(false)
 
   useEffect(() => {
     fetchStats()
+    checkIntegrations()
   }, [])
+  
+  const checkIntegrations = async () => {
+    const status = await checkIntegrationsStatus()
+    setApiStatus(status)
+  }
+
+  const handleTestResend = async () => {
+    setTestingResend(true)
+    // Récupérer le mail de l'admin actuel ou utiliser un email de test fixe.
+    const { data: { user } } = await supabase.auth.getUser()
+    const email = user?.email || 'test@example.com'
+    
+    const result = await testResendEmail(email)
+    if (result.success) {
+      toast.success(`Email de test envoyé avec succès à ${email} !`)
+    } else {
+      toast.error('Erreur Resend : ' + result.error)
+    }
+    setTestingResend(false)
+  }
+
+  const handleSyncAlgolia = async () => {
+    setSyncingAlgolia(true)
+    const result = await syncAlgolia()
+    if (result.success) {
+      toast.success(result.message)
+    } else {
+      toast.error('Erreur Algolia : ' + result.error)
+    }
+    setSyncingAlgolia(false)
+  }
 
   const fetchStats = async () => {
     setLoading(true)
@@ -73,7 +110,9 @@ export default function AdminDashboardClient() {
           </div>
           <div>
             <div className="text-[10px] font-black text-white/20 uppercase tracking-widest">Activité Temps Réel</div>
-            <div className="text-xs text-white/60 font-medium">Monitoring activé ✓</div>
+            <div className="text-xs text-white/60 font-medium flex items-center gap-1.5">
+              Monitoring activé <Check className="w-3 h-3 text-emerald-400" />
+            </div>
           </div>
         </div>
       </div>
@@ -170,6 +209,47 @@ export default function AdminDashboardClient() {
                 <div className="text-[10px] text-red-400 font-bold uppercase tracking-widest">{stats?.reportsCount} en attente</div>
               </div>
            </Link>
+
+           {/* API Integrations Panel */}
+           <h4 className="text-[10px] font-black text-white/10 uppercase tracking-[0.2em] ml-6 mb-4 mt-8">Intégrations API</h4>
+           
+           <div className="flex flex-col gap-3">
+             <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
+                <div>
+                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                    Algolia {apiStatus.algolia ? <Check className="w-3 h-3 text-emerald-400" /> : <Loader2 className="w-3 h-3 text-red-400" />}
+                  </div>
+                  <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest leading-tight mt-1">
+                    Moteur de recherche
+                  </div>
+                </div>
+                <button 
+                  onClick={handleSyncAlgolia}
+                  disabled={!apiStatus.algolia || syncingAlgolia}
+                  className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50"
+                 >
+                   {syncingAlgolia ? 'Sync...' : 'Synchroniser'}
+                </button>
+             </div>
+
+             <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
+                <div>
+                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                    Resend {apiStatus.resend ? <Check className="w-3 h-3 text-emerald-400" /> : <Loader2 className="w-3 h-3 text-red-400" />}
+                  </div>
+                  <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest leading-tight mt-1">
+                    Envoi d&apos;emails
+                  </div>
+                </div>
+                <button 
+                  onClick={handleTestResend}
+                  disabled={!apiStatus.resend || testingResend}
+                  className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50 border border-blue-500/20"
+                 >
+                   {testingResend ? 'Envoi...' : 'Tester'}
+                </button>
+             </div>
+           </div>
         </div>
       </div>
     </div>

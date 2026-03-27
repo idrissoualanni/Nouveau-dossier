@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import ChatWindow from '@/components/ChatWindow'
 import Link from 'next/link'
-import { MessageSquare } from 'lucide-react'
+import { MessageSquare, ArrowRight } from 'lucide-react'
 
 interface Conversation {
   user_id: string
@@ -76,8 +76,8 @@ export default function MessagesClient() {
             <div className="p-10 text-center">
               <MessageSquare className="w-12 h-12 text-white/10 mx-auto mb-4" />
               <p className="text-white/30 text-sm">Aucune conversation</p>
-              <Link href="/feed" className="text-blue-400 text-xs mt-4 inline-block hover:underline">
-                Trouver des projets à discuter →
+              <Link href="/feed" className="flex items-center justify-center gap-1.5 text-blue-400 text-xs mt-4 hover:underline">
+                Trouver des projets à discuter <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
           ) : (

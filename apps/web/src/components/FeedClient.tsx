@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import ProjectCard from '@/components/ProjectCard'
+import { Clock, Flame, Inbox, Plus, Users } from 'lucide-react'
 
 interface Project {
   id: string
@@ -23,7 +24,8 @@ interface Project {
 export default function FeedClient() {
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
-  const [filter, setFilter] = useState<string>('recent')
+  const [filter, setFilter] = useState<'recent' | 'popular' | 'following'>('recent')
+  const [followingIds, setFollowingIds] = useState<string[]>([])
   const supabase = createClient()
 
   useEffect(() => {
@@ -32,14 +34,34 @@ export default function FeedClient() {
 
   const fetchProjects = async () => {
     setLoading(true)
+    const { data: { user } } = await supabase.auth.getUser()
+    
     let query = supabase
       .from('projects')
       .select('*, users(full_name, avatar_url, university)')
 
-    if (filter === 'recent') {
-      query = query.order('created_at', { ascending: false })
-    } else if (filter === 'popular') {
+    if (filter === 'following' && user) {
+      const { data: follows } = await supabase
+        .from('follows')
+        .select('following_id')
+        .eq('follower_id', user.id)
+      
+      const ids = follows?.map(f => f.following_id) || []
+      setFollowingIds(ids)
+      
+      if (ids.length > 0) {
+        query = query.in('user_id', ids)
+      } else {
+        setProjects([])
+        setLoading(false)
+        return
+      }
+    }
+
+    if (filter === 'popular') {
       query = query.order('likes_count', { ascending: false })
+    } else {
+      query = query.order('created_at', { ascending: false })
     }
 
     const { data } = await query.limit(20)
@@ -61,19 +83,23 @@ export default function FeedClient() {
           {/* Filters */}
           <div className="flex gap-2">
             {[
-              { key: 'recent', label: '🕐 Récents' },
-              { key: 'popular', label: '🔥 Populaires' },
+              { key: 'recent', label: 'Récents', icon: <Clock className="w-3.5 h-3.5" /> },
+              { key: 'popular', label: 'Populaires', icon: <Flame className="w-3.5 h-3.5" /> },
+              { key: 'following', label: 'Mon Réseau', icon: <Users className="w-3.5 h-3.5" /> },
             ].map((f) => (
               <button
                 key={f.key}
-                onClick={() => setFilter(f.key)}
+                onClick={() => setFilter(f.key as any)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                   filter === f.key
                     ? 'bg-blue-600/15 text-blue-300 border border-blue-500/20'
                     : 'bg-white/5 text-white/40 hover:text-white/60 border border-white/5'
                 }`}
               >
-                {f.label}
+                <div className="flex items-center gap-2">
+                  {f.icon}
+                  {f.label}
+                </div>
               </button>
             ))}
           </div>
@@ -92,14 +118,18 @@ export default function FeedClient() {
           </div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20">
-            <span className="text-5xl mb-4 block">📭</span>
+            <div className="flex justify-center mb-6">
+              <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-white/20">
+                <Inbox className="w-10 h-10" />
+              </div>
+            </div>
             <h2 className="text-xl font-semibold text-white mb-2">Aucun projet pour le moment</h2>
             <p className="text-white/40 mb-6">Sois le premier à publier un projet !</p>
             <a
               href="/projects/new"
-              className="inline-block px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/25 transition-all"
             >
-              ➕ Publier mon premier projet
+              <Plus className="w-5 h-5" /> Publier mon premier projet
             </a>
           </div>
         ) : (

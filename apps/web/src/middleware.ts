@@ -30,10 +30,10 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   // Public routes that don't require authentication
-  const publicRoutes = ['/login', '/signup', '/']
-  const isPublicRoute = publicRoutes.some((route) =>
-    request.nextUrl.pathname === route
-  )
+  const publicRoutes = ['/login', '/signup', '/', '/documents', '/clubs']
+  const isPublicRoute = 
+    publicRoutes.some((route) => request.nextUrl.pathname === route) ||
+    request.nextUrl.pathname.startsWith('/clubs/')
 
   if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()

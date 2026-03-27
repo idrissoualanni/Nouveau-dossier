@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import { ShoppingBag, Plus, Search, Filter, AlertCircle, Loader2 } from 'lucide-react'
@@ -13,6 +15,7 @@ interface Product {
   type: string
   images: string[] | null
   seller_id: string
+  status: string
   created_at: string
 }
 
@@ -113,9 +116,10 @@ export default function MarketplaceClient() {
           <div className="flex items-center gap-3">
             <Link 
               href="/marketplace/manage"
-              className="px-6 py-3.5 rounded-2xl bg-white/5 text-white/60 font-medium hover:bg-white/10 hover:text-white transition-all border border-white/5"
+              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 text-amber-400 font-bold hover:bg-white/10 hover:text-amber-300 transition-all border border-white/10 shadow-lg shadow-amber-500/5 group"
             >
-              Mes annonces
+              <ShoppingBag className="w-5 h-5 group-hover:scale-110 transition-transform" />
+              <span>Gérer ma boutique</span>
             </Link>
             <Link 
               href="/marketplace/new"

@@ -12,6 +12,7 @@ interface Club {
   description: string
   logo_url: string | null
   status: 'pending' | 'active' | 'suspended'
+  created_by: string
   created_at: string
 }
 
@@ -40,6 +41,9 @@ export default function AdminClubs() {
 
   const handleStatusChange = async (clubId: string, newStatus: string) => {
     setUpdating(clubId)
+    const club = clubs.find(c => c.id === clubId)
+    if (!club) return
+
     const { error } = await supabase
       .from('clubs')
       .update({ status: newStatus })
@@ -48,6 +52,26 @@ export default function AdminClubs() {
     if (error) {
       alert('Erreur lors du changement de statut.')
     } else {
+      // Send notification to creator
+      await supabase.from('notifications').insert({
+        user_id: club.created_by,
+        title: newStatus === 'active' ? 'Félicitations ! Club Approuvé' : 'Mise à jour de votre Club',
+        content: newStatus === 'active' 
+          ? `Votre club "${club.name}" a été validé par l'administration. Il est désormais visible par tous.`
+          : `Le statut de votre club "${club.name}" a été changé en : ${newStatus}.`,
+        type: newStatus === 'active' ? 'success' : 'info',
+        link: `/clubs`
+      })
+
+      // If approved, make creator an active member if not already
+      if (newStatus === 'active') {
+        await supabase.from('club_members').upsert({
+          club_id: clubId,
+          user_id: club.created_by,
+          status: 'active'
+        }, { onConflict: 'club_id,user_id' })
+      }
+
       setClubs(clubs.map(c => c.id === clubId ? { ...c, status: newStatus as any } : c))
     }
     setUpdating(null)

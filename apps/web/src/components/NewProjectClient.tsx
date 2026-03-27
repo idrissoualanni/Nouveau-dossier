@@ -48,9 +48,15 @@ export default function NewProjectClient() {
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
     setLoading(true)
     setError(null)
+    
+    const sanitizeFilename = (name: string) => {
+      return name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9.-]/g, '_')
+    }
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setError('Vous devez être connecté.'); setLoading(false); return }
@@ -58,7 +64,8 @@ export default function NewProjectClient() {
     // Upload files
     const mediaUrls: string[] = []
     for (const file of files) {
-      const fileName = `${user.id}/${Date.now()}_${file.name}`
+      const sanitizedName = sanitizeFilename(file.name)
+      const fileName = `${user.id}/${Date.now()}_${sanitizedName}`
       const { error: uploadError } = await supabase.storage
         .from('project-media')
         .upload(fileName, file)

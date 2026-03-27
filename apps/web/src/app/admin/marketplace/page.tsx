@@ -1,0 +1,175 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase'
+import Link from 'next/link'
+import { 
+  ChevronLeft, ShoppingBag, Users, 
+  Package, DollarSign, Loader2, ArrowRight,
+  TrendingUp, Clock, ShieldCheck
+} from 'lucide-react'
+import AdminGuard from '@/components/AdminGuard'
+
+interface Entrepreneur {
+  id: string
+  full_name: string
+  email: string
+  is_entrepreneur: boolean
+}
+
+interface Listing {
+  id: string
+  title: string
+  price_fcfa: number
+  status: string
+  created_at: string
+  seller_id: string
+}
+
+export default function AdminMarketplacePage() {
+  const [entrepreneurs, setEntrepreneurs] = useState<Entrepreneur[]>([])
+  const [recentListings, setRecentListings] = useState<Listing[]>([])
+  const [loading, setLoading] = useState(true)
+  const supabase = createClient()
+
+  useEffect(() => {
+    fetchData()
+  }, [])
+
+  const fetchData = async () => {
+    setLoading(true)
+    
+    // Fetch entrepreneurs
+    const { data: entData } = await supabase
+      .from('users')
+      .select('id, full_name, email, is_entrepreneur')
+      .eq('is_entrepreneur', true)
+      .limit(10)
+
+    // Fetch recent listings
+    const { data: listData } = await supabase
+      .from('listings')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(10)
+
+    if (entData) setEntrepreneurs(entData)
+    if (listData) setRecentListings(listData)
+    setLoading(false)
+  }
+
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('fr-FR').format(price) + ' FCFA'
+  }
+
+  return (
+    <AdminGuard>
+      <div className="min-h-screen bg-slate-950 pt-24 pb-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+            <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+            <span className="text-xs font-black uppercase tracking-widest">Retour Dashboard</span>
+          </Link>
+
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+            <div>
+              <h1 className="text-3xl font-bold text-white mb-2">Gestion Marketplace</h1>
+              <p className="text-white/40 text-sm">Supervisez l'activité commerciale des étudiants sur le campus.</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="px-5 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-3">
+                <ShoppingBag className="w-6 h-6 text-amber-500" />
+                <div>
+                  <p className="text-[10px] font-black text-amber-500/60 uppercase tracking-widest">Revenus Plateforme</p>
+                  <p className="text-lg font-bold text-white">0 FCFA</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="flex flex-col items-center justify-center py-32 gap-4">
+              <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+              <p className="text-white/20 text-[10px] font-black uppercase tracking-widest">Analyse des flux commerciaux...</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Entrepreneurs Section */}
+              <div className="space-y-6">
+                <div className="flex items-center justify-between mb-2 px-2">
+                  <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] flex items-center gap-2">
+                    <Users className="w-4 h-4" /> Entrepreneurs Actifs
+                  </h2>
+                  <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2 py-0.5 rounded-md">
+                    {entrepreneurs.length} Stars
+                  </span>
+                </div>
+                
+                <div className="space-y-3">
+                  {entrepreneurs.length === 0 ? (
+                    <div className="p-12 text-center bg-white/[0.02] border border-white/5 rounded-[2rem]">
+                      <p className="text-white/20 text-xs font-bold italic">Aucun entrepreneur pour le moment</p>
+                    </div>
+                  ) : (
+                    entrepreneurs.map(e => (
+                      <div key={e.id} className="bg-white/[0.02] border border-white/5 p-4 rounded-3xl flex items-center justify-between hover:bg-white/[0.04] transition-all group">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border border-white/5 flex items-center justify-center text-blue-400 font-bold">
+                            {e.full_name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">{e.full_name}</p>
+                            <p className="text-[10px] text-white/30 truncate max-w-[150px]">{e.email}</p>
+                          </div>
+                        </div>
+                        <Link href={`/profile/${e.id}`} className="p-2.5 rounded-xl bg-white/5 text-white/20 hover:text-white transition-all">
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              {/* Recent Listings Section */}
+              <div className="space-y-6">
+                <div className="flex items-center justify-between mb-2 px-2">
+                  <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] flex items-center gap-2">
+                    <Package className="w-4 h-4" /> Dernières Annonces
+                  </h2>
+                </div>
+
+                <div className="space-y-3">
+                  {recentListings.length === 0 ? (
+                    <div className="p-12 text-center bg-white/[0.02] border border-white/5 rounded-[2rem]">
+                      <p className="text-white/20 text-xs font-bold italic">Aucun article en vente</p>
+                    </div>
+                  ) : (
+                    recentListings.map(l => (
+                      <div key={l.id} className="bg-white/[0.02] border border-white/5 p-5 rounded-3xl flex items-center gap-6 hover:bg-white/[0.04] transition-all relative overflow-hidden group">
+                        <div className={`absolute top-0 right-0 w-24 h-24 blur-[40px] -z-10 opacity-0 group-hover:opacity-10 transition-opacity ${l.status === 'sold' ? 'bg-emerald-500' : 'bg-blue-500'}`} />
+                        
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-sm font-bold text-white truncate mb-1">{l.title}</h3>
+                          <p className="text-xs text-blue-400 font-black">{formatPrice(l.price_fcfa)}</p>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                          <span className={`px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-widest border ${
+                            l.status === 'active' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                          }`}>
+                            {l.status === 'active' ? 'En vente' : 'Vendu'}
+                          </span>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </AdminGuard>
+  )
+}

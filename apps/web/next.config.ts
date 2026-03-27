@@ -1,7 +1,38 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Compression Gzip / Brotli
+  compress: true,
+
+  // Supprime le header "X-Powered-By: Next.js" (sécurité + légèreté)
+  poweredByHeader: false,
+
+  // Optimisation des images (WebP + AVIF automatique)
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'xoaydtprtfgullkvecbe.supabase.co',
+        port: '',
+        pathname: '/storage/v1/object/public/**',
+      },
+    ],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60,
+  },
+
+  // En-têtes de cache agressifs pour les assets statiques
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
