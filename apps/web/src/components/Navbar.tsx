@@ -7,7 +7,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import {
   Home, Search, MessageCircle, Plus, Users, ShoppingBag,
   Bell, User as UserIcon, LogOut, ChevronDown, Settings,
-  BookOpen, Briefcase, LayoutDashboard, Menu, X, Calendar as CalendarIcon, Compass
+  BookOpen, Briefcase, LayoutDashboard, Menu, X, Calendar as CalendarIcon, Compass, GraduationCap
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 const NotificationDropdown = dynamic(() => import('./NotificationDropdown'), {
@@ -89,6 +89,8 @@ export default function Navbar() {
       : [
           { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
           { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
+          { href: '/tutoring', label: 'Tutorat Pair-à-Pair', icon: <GraduationCap className="w-4 h-4" /> },
+          { href: '/wiki', label: 'Wiki Campus', icon: <BookOpen className="w-4 h-4" /> },
           { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
           { href: '/careers', label: 'Carrière & Emplois', icon: <Briefcase className="w-4 h-4" /> },
         ]

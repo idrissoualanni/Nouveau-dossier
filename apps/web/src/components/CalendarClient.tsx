@@ -8,6 +8,7 @@ import {
   Loader2, Filter, Calendar as CalendarIcon
 } from 'lucide-react'
 import NewEventModal from './NewEventModal'
+import TicketModal from './TicketModal'
 
 interface Event {
   id: string
@@ -32,11 +33,15 @@ export default function CalendarClient() {
   const [events, setEvents] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
   const [filterType, setFilterType] = useState('all')
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   
   const supabase = createClient()
 
   useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (user) setCurrentUserId(user.id)
+    })
     fetchEvents()
   }, [])
 
@@ -172,7 +177,8 @@ export default function CalendarClient() {
                     {getEventsForDay(day).map(event => (
                       <div 
                         key={event.id}
-                        className={`px-2 py-1.5 rounded-lg text-[10px] font-bold text-white transition-all cursor-pointer hover:brightness-125 ${
+                        onClick={() => setSelectedEvent(event)}
+                        className={`px-2 py-1.5 rounded-lg text-[10px] font-bold text-white transition-all cursor-pointer hover:brightness-125 hover:scale-105 active:scale-95 ${
                           EVENT_TYPES.find(t => t.id === event.type)?.color || 'bg-slate-700'
                         }`}
                         title={event.title}
@@ -195,6 +201,13 @@ export default function CalendarClient() {
         isOpen={isModalOpen} 
         onClose={() => setIsModalOpen(false)} 
         onSuccess={fetchEvents} 
+      />
+
+      <TicketModal 
+        isOpen={!!selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        event={selectedEvent}
+        userId={currentUserId}
       />
     </div>
   )

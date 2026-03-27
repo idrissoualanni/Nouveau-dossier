@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import { 
   Search, FileText, Download, Filter, 
-  Loader2, BookOpen, GraduationCap, Clock
+  Loader2, BookOpen, GraduationCap, Clock, Eye
 } from 'lucide-react'
+import PdfPreview from './PdfPreview'
 
 interface DocumentWithUser {
   id: string
@@ -31,6 +32,7 @@ export default function DocumentBrowser() {
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('Tous')
+  const [selectedPdf, setSelectedPdf] = useState<{ url: string; title: string } | null>(null)
   
   const supabase = createClient()
 
@@ -165,18 +167,35 @@ export default function DocumentBrowser() {
                   </div>
                 </div>
 
-                <a 
-                  href={doc.file_url.includes('/v1/object/user-documents/') ? doc.file_url.replace('/v1/object/user-documents/', '/v1/object/public/user-documents/') : doc.file_url}
-                  target="_blank"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-600/20"
-                >
-                  <Download className="w-4 h-4" />
-                  PDF
-                </a>
+                <div className="flex items-center gap-2">
+                  <button 
+                    onClick={() => setSelectedPdf({ url: doc.file_url, title: doc.title })}
+                    className="flex items-center justify-center p-2 rounded-xl bg-white/5 text-white/40 hover:text-white hover:bg-white/10 transition-all"
+                    title="Aperçu"
+                  >
+                    <Eye className="w-4 h-4" />
+                  </button>
+                  <a 
+                    href={doc.file_url.includes('/v1/object/user-documents/') ? doc.file_url.replace('/v1/object/user-documents/', '/v1/object/public/user-documents/') : doc.file_url}
+                    target="_blank"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-600/20"
+                  >
+                    <Download className="w-4 h-4" />
+                    PDF
+                  </a>
+                </div>
               </div>
             </div>
           ))}
         </div>
+      )}
+
+      {selectedPdf && (
+        <PdfPreview 
+          url={selectedPdf.url}
+          title={selectedPdf.title}
+          onClose={() => setSelectedPdf(null)}
+        />
       )}
     </div>
   )

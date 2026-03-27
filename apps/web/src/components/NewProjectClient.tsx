@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { Rocket } from 'lucide-react'
+import { projectSchema } from '@/lib/validations'
 
 export default function NewProjectClient() {
   const [title, setTitle] = useState('')
@@ -60,6 +61,19 @@ export default function NewProjectClient() {
 
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { setError('Vous devez être connecté.'); setLoading(false); return }
+
+    // Validate with Zod
+    const validation = projectSchema.safeParse({
+      title,
+      description,
+      skills,
+    })
+
+    if (!validation.success) {
+      setError(validation.error.errors[0].message)
+      setLoading(false)
+      return
+    }
 
     // Upload files
     const mediaUrls: string[] = []
