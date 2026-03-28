@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
-import { MessageSquare, Handshake, Share2 } from 'lucide-react'
+import { MessageSquare, Handshake, Share2, Loader2, Send } from 'lucide-react'
 import HelpRequestModal from './HelpRequestModal'
+import { toast } from 'sonner'
 
 interface Project {
   id: string
@@ -22,11 +23,30 @@ interface Project {
   }
 }
 
+interface Comment {
+  id: string
+  content: string
+  created_at: string
+  users: {
+    full_name: string
+    avatar_url: string | null
+  }
+}
+
 export default function ProjectCard({ project, showAuthor = true }: { project: Project; showAuthor?: boolean }) {
   const [showHelpModal, setShowHelpModal] = useState(false)
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   const [liked, setLiked] = useState(false)
   const [likesCount, setLikesCount] = useState(project.likes_count || 0)
+  
+  // Comments state
+  const [showComments, setShowComments] = useState(false)
+  const [comments, setComments] = useState<Comment[]>([])
+  const [newComment, setNewComment] = useState('')
+  const [loadingComments, setLoadingComments] = useState(false)
+  const [postingComment, setPostingComment] = useState(false)
+  const [commentsCount, setCommentsCount] = useState(0)
+
   const supabase = createClient()
 
   useEffect(() => {
@@ -39,12 +59,80 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           .select('id')
           .eq('project_id', project.id)
           .eq('user_id', user.id)
-          .single()
+          .maybeSingle()
         if (data) setLiked(true)
       }
+
+      // Fetch comments count
+      const { count } = await supabase
+        .from('project_comments')
+        .select('*', { count: 'exact', head: true })
+        .eq('project_id', project.id)
+      
+      if (count !== null) setCommentsCount(count)
     }
     checkUser()
   }, [project.id])
+
+  const fetchComments = async () => {
+    setLoadingComments(true)
+    const { data } = await supabase
+      .from('project_comments')
+      .select(`
+        id, content, created_at,
+        users (full_name, avatar_url)
+      `)
+      .eq('project_id', project.id)
+      .order('created_at', { ascending: true })
+    
+    if (data) setComments(data as any)
+    setLoadingComments(false)
+  }
+
+  const handleToggleComments = () => {
+    if (!showComments && comments.length === 0) {
+      fetchComments()
+    }
+    setShowComments(!showComments)
+  }
+
+  const handlePostComment = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!newComment.trim() || !currentUserId) return
+
+    setPostingComment(true)
+    const { data, error } = await supabase
+      .from('project_comments')
+      .insert({
+        project_id: project.id,
+        user_id: currentUserId,
+        content: newComment.trim()
+      })
+      .select(`
+        id, content, created_at,
+        users (full_name, avatar_url)
+      `)
+      .single()
+
+    if (!error && data) {
+      setComments([...comments, data as any])
+      setNewComment('')
+      setCommentsCount(c => c + 1)
+      
+      // Notify author mapping (except if commenting own post)
+      if (project.user_id !== currentUserId) {
+        await supabase.from('notifications').insert({
+          user_id: project.user_id,
+          title: 'Nouveau commentaire',
+          content: `Quelqu'un a commenté votre projet "${project.title}"`,
+          type: 'info'
+        })
+      }
+    } else {
+      toast.error("Erreur lors de l'envoi du commentaire.")
+    }
+    setPostingComment(false)
+  }
 
   const handleLike = async () => {
     if (!currentUserId) return
@@ -167,11 +255,13 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             </button>
 
             <button
-              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-indigo-400 transition-all duration-300"
+              onClick={handleToggleComments}
+              className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
+                showComments ? 'text-indigo-400' : 'text-white/30 hover:text-indigo-400'
+              }`}
             >
               <MessageSquare className="w-4 h-4" />
-              {/* On pourrait ajouter un count ici plus tard */}
-              Commenter
+              {commentsCount > 0 ? commentsCount : 'Commenter'}
             </button>
 
             {!isAuthor && (
@@ -184,6 +274,68 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             )}
           </div>
         </div>
+
+        {/* Comment Section (Expandable) */}
+        {showComments && (
+          <div className="mt-6 pt-6 border-t border-white/5 animate-fade-in-up">
+            {loadingComments ? (
+              <div className="flex justify-center py-4">
+                <Loader2 className="w-5 h-5 animate-spin text-white/20" />
+              </div>
+            ) : (
+              <div className="space-y-4 mb-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                {comments.length === 0 ? (
+                  <p className="text-center text-xs text-white/30 italic py-2">Soyez le premier à commenter !</p>
+                ) : (
+                  comments.map(comment => (
+                    <div key={comment.id} className="flex gap-3 group">
+                      <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex-shrink-0 flex justify-center items-center text-xs font-bold text-indigo-300 overflow-hidden">
+                        {comment.users.avatar_url ? (
+                            <img src={comment.users.avatar_url} alt="avatar" className="w-full h-full object-cover" />
+                        ) : (
+                            comment.users.full_name?.charAt(0) || 'U'
+                        )}
+                      </div>
+                      <div className="bg-white/5 rounded-2xl rounded-tl-sm px-4 py-3 flex-1">
+                        <div className="flex justify-between items-baseline mb-1">
+                          <span className="font-bold text-sm text-white/90">{comment.users.full_name}</span>
+                          <span className="text-[10px] text-white/30">
+                             {new Date(comment.created_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <p className="text-sm text-white/60">{comment.content}</p>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+
+            {currentUserId ? (
+              <form onSubmit={handlePostComment} className="flex gap-2 relative mt-4">
+                <input
+                  type="text"
+                  value={newComment}
+                  onChange={(e) => setNewComment(e.target.value)}
+                  placeholder="Écrire un commentaire..."
+                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-500/50 transition-colors"
+                />
+                <button
+                  type="submit"
+                  disabled={!newComment.trim() || postingComment}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-indigo-500/10 text-indigo-400 rounded-lg hover:bg-indigo-500/20 disabled:opacity-50 disabled:hover:bg-indigo-500/10 transition-colors"
+                >
+                  {postingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                </button>
+              </form>
+            ) : (
+              <div className="text-center text-xs text-white/40 mt-4 p-3 bg-white/5 rounded-xl border border-white/5">
+                Connectez-vous pour participer à la discussion.
+              </div>
+            )}
+          </div>
+        )}
+
       </div>
 
       {showHelpModal && (

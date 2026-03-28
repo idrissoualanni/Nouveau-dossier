@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
-import { Rocket } from 'lucide-react'
+import { Rocket, AlertTriangle } from 'lucide-react'
 import { projectSchema } from '@/lib/validations'
+import { toast } from 'sonner'
 
 export default function NewProjectClient() {
   const [title, setTitle] = useState('')
@@ -15,6 +16,7 @@ export default function NewProjectClient() {
   const [previews, setPreviews] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const supabase = createClient()
   const router = useRouter()
 
@@ -111,6 +113,7 @@ export default function NewProjectClient() {
     } catch (err: any) {
       console.error('Project creation failed:', err)
       setError(err.message || 'Une erreur inattendue est survenue.')
+      toast.error(err.message || 'Une erreur est survenue lors de la création du projet.')
       setLoading(false)
     }
   }
@@ -144,6 +147,13 @@ export default function NewProjectClient() {
         </div>
 
         <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8">
+          {error && (
+            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-500 rounded-xl flex items-center gap-3">
+              <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+              <p className="text-sm">{error}</p>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-6">
 
             {/* Title */}

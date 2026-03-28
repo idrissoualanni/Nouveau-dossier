@@ -106,8 +106,8 @@ export default function CalendarClient() {
           </div>
 
           <div className="grid grid-cols-7 gap-1 mb-2 text-center">
-            {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => (
-              <div key={d} className="text-[10px] font-black text-white/20 uppercase tracking-widest h-8 flex items-center justify-center">
+            {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, index) => (
+              <div key={index} className="text-[10px] font-black text-white/20 uppercase tracking-widest h-8 flex items-center justify-center">
                 {d}
               </div>
             ))}

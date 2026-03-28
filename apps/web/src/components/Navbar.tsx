@@ -7,13 +7,14 @@ import { useRouter, usePathname } from 'next/navigation'
 import {
   Home, Search, MessageCircle, Plus, Users, ShoppingBag,
   Bell, User as UserIcon, LogOut, ChevronDown, Settings,
-  BookOpen, Briefcase, LayoutDashboard, Menu, X as XIcon, Calendar as CalendarIcon, Compass, GraduationCap
+  BookOpen, Briefcase, LayoutDashboard, Menu, X as XIcon, Calendar as CalendarIcon, Compass, GraduationCap, Video
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 const NotificationDropdown = dynamic(() => import('./NotificationDropdown'), {
   ssr: false,
   loading: () => <div className="w-8 h-8 rounded-full bg-white/5 animate-pulse" />
 })
+import SearchModal from './SearchModal'
 import { ROLE_LABELS } from '@/lib/constants'
 
 interface UserProfile {
@@ -31,6 +32,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [exploreOpen, setExploreOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
   const exploreRef = useRef<HTMLDivElement>(null)
   
   // Close Explorer on outside click
@@ -93,7 +95,6 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const exploreLinks = isLoggedIn && user
     ? user.role === 'admin'
       ? [
-          { href: '/admin', label: 'Console Admin', icon: <Settings className="w-4 h-4" /> },
           { href: '/clubs', label: 'Clubs', icon: <Users className="w-4 h-4" /> },
           { href: '/marketplace', label: 'Boutique', icon: <ShoppingBag className="w-4 h-4" /> },
           { href: '/documents', label: 'Documents', icon: <BookOpen className="w-4 h-4" /> },
@@ -105,6 +106,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
       : [
           { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
           { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
+          { href: '/rooms', label: 'Coworking Virtuel', icon: <Video className="w-4 h-4 text-indigo-400" /> },
           { href: '/tutoring', label: 'Tutorat Pair-à-Pair', icon: <GraduationCap className="w-4 h-4" /> },
           { href: '/wiki', label: 'Wiki Campus', icon: <BookOpen className="w-4 h-4" /> },
           { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
@@ -201,6 +203,14 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
           <div className="flex items-center gap-3">
             {isLoggedIn ? (
               <>
+                <button 
+                  onClick={() => setIsSearchOpen(true)}
+                  className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-all hidden md:flex items-center gap-2 border border-white/5"
+                  title="Rechercher (Ctrl+K)"
+                >
+                  <Search className="w-5 h-5" />
+                  <span className="text-xs font-medium mr-2 hidden lg:inline border border-white/10 bg-white/5 px-2 py-0.5 rounded-md text-white/40">Ctrl K</span>
+                </button>
                 <NotificationDropdown />
                 {/* Profile menu */}
                 <div className="relative">
@@ -220,11 +230,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                       <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                         <UserIcon className="w-4 h-4" /> Mon profil
                       </Link>
-                      {user?.role === 'admin' && (
-                        <Link href="/admin/dashboard" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
-                          <Settings className="w-4 h-4" /> Administration
-                        </Link>
-                      )}
+
                       <hr className="my-1 border-white/5" />
                       <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-400/80 hover:text-red-300 hover:bg-red-500/5 transition-all">
                         <LogOut className="w-4 h-4" /> Se déconnecter
@@ -258,7 +264,22 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
           <div className="md:hidden pb-6 border-t border-white/5 mt-2 pt-4 px-2 space-y-6">
             <div className="space-y-1">
               <p className="px-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Navigation</p>
-              {primaryLinks.map((link) => (
+              <button 
+              onClick={() => {
+                setMenuOpen(false)
+                setIsSearchOpen(true)
+              }}
+              className="w-full text-left py-3 text-2xl font-black text-white/50 flex items-center justify-between group hover:text-white transition-colors"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-white/5 shrink-0 rounded-2xl flex items-center justify-center group-hover:bg-indigo-500/20 group-hover:text-indigo-400 group-hover:scale-110 transition-all duration-300">
+                  <Search className="w-6 h-6" />
+                </div>
+                Recherche
+              </div>
+            </button>
+
+            {primaryLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -302,7 +323,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
           </div>
         )}
       </div>
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </nav>
   )
 }
-

@@ -1,0 +1,157 @@
+'use client'
+
+import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
+import { algoliasearch } from 'algoliasearch'
+import { Search, Loader2, X, FileText, User, Building } from 'lucide-react'
+
+// Initialize Algolia Client
+const client = algoliasearch(
+  process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || '',
+  process.env.NEXT_PUBLIC_ALGOLIA_SEARCH_KEY || ''
+)
+
+export default function SearchModal({ 
+  isOpen, 
+  onClose 
+}: { 
+  isOpen: boolean
+  onClose: () => void 
+}) {
+  const [query, setQuery] = useState('')
+  const [results, setResults] = useState<any[]>([])
+  const [loading, setLoading] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const router = useRouter()
+
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 100)
+    } else {
+      setQuery('')
+      setResults([])
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
+
+  useEffect(() => {
+    if (!query.trim()) {
+      setResults([])
+      return
+    }
+
+    const fetchSearch = async () => {
+      setLoading(true)
+      try {
+        // Recherche dans l'index 'projects'
+        const searchResults = await client.search({
+          requests: [
+            { indexName: 'projects', query },
+          ]
+        })
+        
+        // On récupère les hits
+        const hits = (searchResults.results[0] as any)?.hits || []
+        setResults(hits)
+      } catch (error) {
+        console.error("Erreur de recherche Algolia :", error)
+        // Fallback silencieux si l'index n'existe pas encore
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    const debounceId = setTimeout(fetchSearch, 300)
+    return () => clearTimeout(debounceId)
+  }, [query])
+
+  if (!isOpen) return null
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] px-4">
+      {/* Backdrop */}
+      <div 
+        className="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity"
+        onClick={onClose}
+      />
+
+      {/* Modal / Command Palette */}
+      <div className="relative w-full max-w-2xl bg-[#020617]/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
+        
+        {/* Search Input */}
+        <div className="flex items-center px-4 py-4 border-b border-white/5 bg-white/[0.02]">
+          <Search className="w-5 h-5 text-indigo-400 mr-3 hidden sm:block" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Rechercher des projets, clubs, étudiants..."
+            className="flex-1 bg-transparent border-none outline-none text-white text-lg placeholder-white/30"
+          />
+          {loading && <Loader2 className="w-5 h-5 text-indigo-400 animate-spin ml-3" />}
+          <button 
+            onClick={onClose}
+            className="ml-3 p-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/50 hover:text-white transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Results Area */}
+        <div className="max-h-[60vh] overflow-y-auto custom-scrollbar p-2">
+          {!query.trim() ? (
+            <div className="p-8 text-center text-white/30 text-sm">
+              Commencez à taper pour lancer la recherche via <span className="text-indigo-400 font-bold">Algolia</span>...
+            </div>
+          ) : results.length === 0 && !loading ? (
+            <div className="p-8 text-center">
+              <p className="text-white/50 font-medium">Aucun résultat trouvé pour "{query}"</p>
+              <p className="text-white/30 text-xs mt-2">Assurez-vous que l'index Algolia 'projects' est configuré.</p>
+            </div>
+          ) : (
+            <div className="space-y-1">
+              {results.map((hit: any) => (
+                <button
+                  key={hit.objectID}
+                  onClick={() => {
+                    onClose()
+                    router.push(`/projects/${hit.objectID}`)
+                  }}
+                  className="w-full flex items-center text-left p-3 hover:bg-white/5 rounded-xl transition-colors group"
+                >
+                  <div className="w-10 h-10 bg-indigo-500/10 rounded-lg border border-indigo-500/20 flex items-center justify-center text-indigo-400 mr-4 group-hover:scale-105 transition-transform">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 overflow-hidden">
+                    <h4 className="text-white font-bold text-sm truncate">{hit.title || hit.name}</h4>
+                    <p className="text-white/40 text-xs line-clamp-1">{hit.description}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        
+        {/* Footer */}
+        <div className="px-4 py-3 bg-white/[0.01] border-t border-white/5 flex items-center justify-between text-[10px] text-white/30 uppercase tracking-widest font-bold">
+          <div className="flex items-center gap-2">
+            <span>Navigation Rapide</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span>Powered by</span>
+            <span className="text-[#003dff]">Algolia</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  )
+}

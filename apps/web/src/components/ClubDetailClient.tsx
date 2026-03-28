@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2 } from 'lucide-react'
+import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2, UserPlus, UserMinus, Check } from 'lucide-react'
+import { toast } from 'sonner'
 import Link from 'next/link'
 import MapComponent from './MapComponent'
 
@@ -51,30 +52,55 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       .select('id')
       .eq('club_id', clubId)
       .eq('user_id', user.id)
-      .single()
+      .maybeSingle()
     
     if (data) setIsMember(true)
   }
 
   const handleJoinLeave = async () => {
     const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return // Should redirect to login ideally
+    if (!user) {
+      toast.error("Veuillez vous connecter pour rejoindre un club")
+      return
+    }
 
     setJoining(true)
     if (isMember) {
-      await supabase
+      const { error } = await supabase
         .from('club_members')
         .delete()
         .eq('club_id', clubId)
         .eq('user_id', user.id)
-      setIsMember(false)
+      
+      if (!error) {
+        setIsMember(false)
+        toast.info("Vous avez quitté le club")
+      }
     } else {
-      await supabase
+      const { error } = await supabase
         .from('club_members')
         .insert({ club_id: clubId, user_id: user.id })
-      setIsMember(true)
+      
+      if (!error) {
+        setIsMember(true)
+        toast.success("Bienvenue dans le club !")
+        
+        // Notify club admin (optional but good)
+        await supabase.from('notifications').insert({
+          user_id: club?.created_by,
+          title: "Nouveau membre !",
+          content: "Un étudiant vient de rejoindre votre club.",
+          type: 'success'
+        })
+      }
     }
     setJoining(false)
+  }
+
+  const handleShare = () => {
+    const url = window.location.href
+    navigator.clipboard.writeText(url)
+    toast.success("Lien du club copié !")
   }
 
   if (loading) {
@@ -132,20 +158,26 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 min-w-[200px]">
+            <div className="flex gap-3">
               <button 
                 onClick={handleJoinLeave}
                 disabled={joining}
-                className={`w-full py-4 rounded-2xl font-bold transition-all shadow-xl ${
+                title={isMember ? "Quitter le club" : "Rejoindre le club"}
+                className={`w-14 h-14 rounded-2xl font-bold transition-all shadow-xl flex items-center justify-center ${
                   isMember 
-                    ? 'bg-white/5 text-white/40 border border-white/10 hover:bg-white/10' 
+                    ? 'bg-white/5 text-rose-400 border border-white/10 hover:bg-rose-500/10' 
                     : 'bg-primary text-white hover:bg-primary/90 shadow-primary/20'
-                } flex items-center justify-center gap-2`}
+                }`}
               >
-                {joining ? <Loader2 className="w-5 h-5 animate-spin" /> : isMember ? 'Quitter le club' : 'Rejoindre le club'}
+                {joining ? <Loader2 className="w-5 h-5 animate-spin" /> : isMember ? <UserMinus className="w-6 h-6" /> : <UserPlus className="w-6 h-6" />}
               </button>
-              <button className="w-full py-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-white/60 font-medium hover:bg-white/[0.05] flex items-center justify-center gap-2 transition-all">
-                <Share2 className="w-5 h-5" /> Partager
+              
+              <button 
+                onClick={handleShare}
+                title="Partager le club"
+                className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-all"
+              >
+                <Share2 className="w-5 h-5" />
               </button>
             </div>
           </div>

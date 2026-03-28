@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "predev": "npx rimraf .next",
-    "dev": "next dev --turbo=false -p 3005",
+    "dev": "next dev -p 3005",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
