@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import MessagesClient from '@/components/MessagesClient'
 
 export const metadata = {
@@ -6,5 +7,9 @@ export const metadata = {
 }
 
 export default function MessagesPage() {
-  return <MessagesClient />
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#020617] flex items-center justify-center text-white/50">Chargement...</div>}>
+      <MessagesClient />
+    </Suspense>
+  )
 }
