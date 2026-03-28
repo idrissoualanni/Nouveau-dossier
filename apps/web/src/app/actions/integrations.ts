@@ -56,31 +56,37 @@ export async function syncAlgolia() {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
     )
 
-    // On récupère les Projets
+    let allObjects: any[] = []
+
+    // Récupérer les Projets
     const { data: projects } = await supabase.from('projects').select('id, title, description, skills')
-    if (projects && projects.length > 0) {
-      const algoliaProjects = projects.map(p => ({ ...p, objectID: p.id, type: 'project' }))
-      await client.saveObjects({ indexName: 'projects', objects: algoliaProjects })
+    if (projects) {
+      allObjects = [...allObjects, ...projects.map(p => ({ ...p, objectID: `project-${p.id}`, type: 'project' }))]
     }
 
-    // On récupère les Étudiants (Users)
-    const { data: users } = await supabase.from('users').select('id, full_name, role, university, field_of_study')
-    if (users && users.length > 0) {
-       const algoliaUsers = users.map(u => ({ ...u, objectID: u.id, name: u.full_name, type: 'user' }))
-       await client.saveObjects({ indexName: 'users', objects: algoliaUsers })
+    // Récupérer les Étudiants
+    const { data: users } = await supabase.from('users').select('id, full_name, university, field_of_study')
+    if (users) {
+      allObjects = [...allObjects, ...users.map(u => ({ ...u, objectID: `user-${u.id}`, name: u.full_name, type: 'user' }))]
     }
 
-    // On récupère les Clubs (si la table existe, on attrape l'erreur si elle n'existe pas)
+    // Récupérer les Clubs
     try {
       const { data: clubs } = await supabase.from('clubs').select('id, name, description, university')
-      if (clubs && clubs.length > 0) {
-         const algoliaClubs = clubs.map(c => ({ ...c, objectID: c.id, type: 'club' }))
-         await client.saveObjects({ indexName: 'clubs', objects: algoliaClubs })
+      if (clubs) {
+        allObjects = [...allObjects, ...clubs.map(c => ({ ...c, objectID: `club-${c.id}`, type: 'club' }))]
       }
-    } catch(e) { /* ignore si table club absente */ }
+    } catch(e) {}
 
-    // Succès
-    return { success: true, message: 'Base de données synchronisée sur Algolia avec succès !' }
+    // Envoi groupé vers l'index unique 'campus'
+    if (allObjects.length > 0) {
+      await client.saveObjects({ 
+        indexName: 'campus', 
+        objects: allObjects 
+      })
+    }
+
+    return { success: true, message: `Synchronisation réussie (${allObjects.length} éléments dans l'index 'campus') !` }
   } catch (err: any) {
     return { success: false, error: err.message }
   }

@@ -50,24 +50,17 @@ export default function SearchModal({
     const fetchSearch = async () => {
       setLoading(true)
       try {
-        // Recherche multi-index
+        // Recherche multi-index dans l'index unique 'campus'
         const searchResults = await client.search({
           requests: [
-            { indexName: 'projects', query },
-            { indexName: 'users', query },
-            { indexName: 'clubs', query }
+            { indexName: 'campus', query }
           ]
         })
         
-        // On fusionne les hits de tous les index retournés
-        let allHits: any[] = []
-        searchResults.results.forEach((res: any) => {
-          if (res.hits) {
-            allHits = [...allHits, ...res.hits]
-          }
-        })
+        // On récupère les hits du premier (et seul) résultat
+        const hits = (searchResults.results[0] as any)?.hits || []
         
-        setResults(allHits)
+        setResults(hits)
       } catch (error) {
         console.error("Erreur de recherche Algolia :", error)
         // Fallback silencieux si l'index n'existe pas encore
