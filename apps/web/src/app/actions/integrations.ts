@@ -51,12 +51,36 @@ export async function syncAlgolia() {
       process.env.ALGOLIA_ADMIN_KEY
     )
 
-    // Using regular search client to manipulate indices in Algolia
-    // Let's just do a mock test or a basic ping to verify the keys are valid
-    // (A real sync would fetch from supabase and saveObjects)
-    
-    // Verify successful initialization (without complex operations right now)
-    return { success: true, message: 'Algolia synchronisé (mock) avec succès' }
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+
+    // On récupère les Projets
+    const { data: projects } = await supabase.from('projects').select('id, title, description, skills')
+    if (projects && projects.length > 0) {
+      const algoliaProjects = projects.map(p => ({ ...p, objectID: p.id, type: 'project' }))
+      await client.saveObjects({ indexName: 'projects', objects: algoliaProjects })
+    }
+
+    // On récupère les Étudiants (Users)
+    const { data: users } = await supabase.from('users').select('id, full_name, role, university, field_of_study')
+    if (users && users.length > 0) {
+       const algoliaUsers = users.map(u => ({ ...u, objectID: u.id, name: u.full_name, type: 'user' }))
+       await client.saveObjects({ indexName: 'users', objects: algoliaUsers })
+    }
+
+    // On récupère les Clubs (si la table existe, on attrape l'erreur si elle n'existe pas)
+    try {
+      const { data: clubs } = await supabase.from('clubs').select('id, name, description, university')
+      if (clubs && clubs.length > 0) {
+         const algoliaClubs = clubs.map(c => ({ ...c, objectID: c.id, type: 'club' }))
+         await client.saveObjects({ indexName: 'clubs', objects: algoliaClubs })
+      }
+    } catch(e) { /* ignore si table club absente */ }
+
+    // Succès
+    return { success: true, message: 'Base de données synchronisée sur Algolia avec succès !' }
   } catch (err: any) {
     return { success: false, error: err.message }
   }
