@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
-import { MessageSquare, Handshake } from 'lucide-react'
+import { MessageSquare, Handshake, Share2 } from 'lucide-react'
 import HelpRequestModal from './HelpRequestModal'
 
 interface Project {
@@ -145,7 +145,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           <div className="flex items-center gap-4 pt-4 border-t border-white/5">
             <button
               onClick={handleLike}
-              className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest transition-all duration-200 ${
+              className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
                 liked ? 'text-rose-400' : 'text-white/30 hover:text-rose-400'
               }`}
             >
@@ -155,17 +155,29 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
               {likesCount}
             </button>
 
-            <Link
-              href={`/messages?user=${project.user_id}`}
-              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-primary transition-all duration-200"
+            <button
+               onClick={() => {
+                 navigator.clipboard.writeText(`${window.location.origin}/projects/${project.id}`)
+                 alert("Lien du projet copié !")
+               }}
+               className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-blue-400 transition-all duration-300"
             >
-              <MessageSquare className="w-4 h-4" /> Discuter
-            </Link>
+              <Share2 className="w-4 h-4" />
+              Partager
+            </button>
+
+            <button
+              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-indigo-400 transition-all duration-300"
+            >
+              <MessageSquare className="w-4 h-4" />
+              {/* On pourrait ajouter un count ici plus tard */}
+              Commenter
+            </button>
 
             {!isAuthor && (
               <button
                 onClick={() => setShowHelpModal(true)}
-                className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-emerald-400 transition-all duration-200"
+                className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-emerald-400 transition-all duration-300"
               >
                 <Handshake className="w-4 h-4" /> Entraide
               </button>

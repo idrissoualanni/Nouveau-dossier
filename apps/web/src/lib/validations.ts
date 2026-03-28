@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const projectSchema = z.object({
   title: z.string().min(3, "Le titre doit faire au moins 3 caractères").max(100, "Le titre est trop long"),
   description: z.string().max(2000, "La description est trop longue").optional(),
-  skills: z.array(z.string()).min(1, "Ajoutez au moins une compétence"),
+  skills: z.array(z.string()).max(20, "Trop de compétences").default([]).optional(),
   media_urls: z.array(z.string().url()).optional(),
 })
 

@@ -143,10 +143,9 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
 
             {isLoggedIn && exploreLinks.length > 0 && (
               <div className="relative">
-                <button
-                  onClick={() => setExploreOpen(!exploreOpen)}
-                  onBlur={() => setTimeout(() => setExploreOpen(false), 200)}
-                  className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
+                  <button
+                    onClick={() => setExploreOpen(!exploreOpen)}
+                    className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
                     exploreLinks.some(link => pathname === link.href) || exploreOpen
                       ? 'bg-white/10 text-white'
                       : 'text-white/50 hover:text-white hover:bg-white/5'
@@ -243,22 +242,44 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
 
         {/* Mobile Nav */}
         {isLoggedIn && menuOpen && (
-          <div className="md:hidden pb-4 border-t border-white/5 mt-2 pt-3 space-y-1">
-            {[...primaryLinks, ...exploreLinks].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className={`flex items-center px-4 py-3 rounded-xl text-sm font-bold transition-all ${
-                  pathname === link.href
-                    ? 'bg-primary/15 text-primary'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                <span className="mr-3">{link.icon}</span>
-                {link.label}
-              </Link>
-            ))}
+          <div className="md:hidden pb-6 border-t border-white/5 mt-2 pt-4 px-2 space-y-6">
+            <div className="space-y-1">
+              <p className="px-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Navigation</p>
+              {primaryLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center px-4 py-3 rounded-xl text-sm font-bold transition-all ${
+                    pathname === link.href
+                      ? 'bg-primary/15 text-primary'
+                      : 'text-white/60 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="mr-3">{link.icon}</span>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-1">
+              <p className="px-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em] mb-2">Explorer</p>
+              {exploreLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center px-4 py-3 rounded-xl text-sm font-bold transition-all ${
+                    pathname === link.href
+                      ? 'bg-primary/15 text-primary'
+                      : 'text-white/60 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="mr-3 opacity-50">{link.icon}</span>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
             {user?.role === 'student' && (
                <Link href="/projects/new" className="flex items-center px-4 py-3 rounded-xl text-sm font-bold text-white/60 hover:text-white hover:bg-white/5 transition-all">
                  <Plus className="w-5 h-5 mr-3" />

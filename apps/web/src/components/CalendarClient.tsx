@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import { 
   ChevronLeft, ChevronRight, Plus, 
-  MapPin, Clock, Users, BookOpen, 
-  Loader2, Filter, Calendar as CalendarIcon
+  MapPin, Clock, Calendar as CalendarIcon,
+  Loader2, MoreHorizontal
 } from 'lucide-react'
 import NewEventModal from './NewEventModal'
 import TicketModal from './TicketModal'
@@ -22,7 +22,7 @@ interface Event {
 }
 
 const EVENT_TYPES = [
-  { id: 'general', label: 'Général', color: 'bg-primary/90' },
+  { id: 'general', label: 'Général', color: 'bg-primary' },
   { id: 'academic', label: 'Académique', color: 'bg-emerald-500' },
   { id: 'club', label: 'Club', color: 'bg-indigo-500' },
   { id: 'social', label: 'Social', color: 'bg-amber-500' },
@@ -30,12 +30,12 @@ const EVENT_TYPES = [
 
 export default function CalendarClient() {
   const [currentDate, setCurrentDate] = useState(new Date())
+  const [selectedDate, setSelectedDate] = useState(new Date())
   const [events, setEvents] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
-  const [filterType, setFilterType] = useState('all')
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
-  const [isModalOpen, setIsModalOpen] = useState(false)
   
   const supabase = createClient()
 
@@ -48,7 +48,7 @@ export default function CalendarClient() {
 
   const fetchEvents = async () => {
     setLoading(true)
-    const { data, error } = await supabase
+    const { data } = await supabase
       .from('events')
       .select('*')
       .order('start_date', { ascending: true })
@@ -57,186 +57,142 @@ export default function CalendarClient() {
     setLoading(false)
   }
 
-  const prevMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
+  const daysInMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
+  const firstDayOfMonth = (date: Date) => {
+    const day = new Date(date.getFullYear(), date.getMonth(), 1).getDay()
+    return day === 0 ? 6 : day - 1 // Adjust for Monday start
   }
 
-  const nextMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
-  }
+  const prevMonth = () => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))
+  const nextMonth = () => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1))
 
-  const getDaysInMonth = (date: Date) => {
-    const year = date.getFullYear()
-    const month = date.getMonth()
-    const firstDay = new Date(year, month, 1).getDay()
-    const daysInMonth = new Date(year, month + 1, 0).getDate()
-    
-    const days = []
-    // Add empty slots for the first week
-    for (let i = 0; i < (firstDay === 0 ? 6 : firstDay - 1); i++) {
-      days.push(null)
-    }
-    // Add days of the month
-    for (let i = 1; i <= daysInMonth; i++) {
-      days.push(new Date(year, month, i))
-    }
-    return days
-  }
-
-  const days = getDaysInMonth(currentDate)
   const monthName = currentDate.toLocaleString('fr-FR', { month: 'long', year: 'numeric' })
+  
+  const calendarDays = []
+  const firstDay = firstDayOfMonth(currentDate)
+  const totalDays = daysInMonth(currentDate)
 
-  const filteredEvents = events.filter(e => filterType === 'all' || e.type === filterType)
+  for (let i = 0; i < firstDay; i++) calendarDays.push(null)
+  for (let i = 1; i <= totalDays; i++) calendarDays.push(new Date(currentDate.getFullYear(), currentDate.getMonth(), i))
 
-  const getEventsForDay = (date: Date) => {
-    return filteredEvents.filter(e => {
-      const start = new Date(e.start_date)
-      return start.getDate() === date.getDate() && 
-             start.getMonth() === date.getMonth() && 
-             start.getFullYear() === date.getFullYear()
-    })
-  }
-
-  const handleExportICS = () => {
-    if (events.length === 0) return
-
-    let icsContent = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//CampusConnect//NONSGML v1.0//FR\n'
-    
-    events.forEach(event => {
-      const start = new Date(event.start_date).toISOString().replace(/-|:|\.\d+/g, '')
-      const end = new Date(event.end_date || event.start_date).toISOString().replace(/-|:|\.\d+/g, '')
-      
-      icsContent += 'BEGIN:VEVENT\n'
-      icsContent += `UID:${event.id}@campusconnect.com\n`
-      icsContent += `DTSTAMP:${start}\n`
-      icsContent += `DTSTART:${start}\n`
-      icsContent += `DTEND:${end}\n`
-      icsContent += `SUMMARY:${event.title}\n`
-      icsContent += `DESCRIPTION:${event.description || ''}\n`
-      icsContent += `LOCATION:${event.location || ''}\n`
-      icsContent += 'END:VEVENT\n'
-    })
-    
-    icsContent += 'END:VCALENDAR'
-    
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' })
-    const url = window.URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', 'campus-connect-agenda.ics')
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
+  const eventsForSelectedDate = events.filter(e => {
+    const d = new Date(e.start_date)
+    return d.toDateString() === selectedDate.toDateString()
+  })
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
-        <div>
-          <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3 capitalize">
-            {monthName}
-          </h1>
-          <p className="text-white/40 text-sm">
-            Retrouvez tous les événements et rendez-vous du campus.
-          </p>
-        </div>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="flex flex-col md:flex-row gap-8 items-start">
+        
+        {/* Left: Compact Calendar Picker */}
+        <div className="w-full md:w-[320px] bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-5 shrink-0 shadow-2xl">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-sm font-black text-white uppercase tracking-widest">{monthName}</h2>
+            <div className="flex gap-1">
+              <button onClick={prevMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-white/40 hover:text-white transition-all">
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button onClick={nextMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-white/40 hover:text-white transition-all">
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          
-          <button 
-            onClick={handleExportICS}
-            className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white rounded-xl text-sm font-bold border border-white/5 transition-all"
-          >
-            <CalendarIcon className="w-4 h-4" />
-            <span className="hidden sm:inline">Exporter .ics</span>
-          </button>
-
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 transition-all"
-          >
-            <Plus className="w-4 h-4" />
-            <span className="hidden sm:inline">Créer</span>
-          </button>
-
-          <div className="flex bg-white/[0.03] border border-white/10 rounded-xl overflow-hidden p-1">
-            <button onClick={prevMonth} className="p-2 hover:bg-white/5 text-white/60 hover:text-white transition-all">
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button onClick={() => setCurrentDate(new Date())} className="px-4 py-2 text-xs font-bold text-white/60 hover:text-white uppercase tracking-widest border-x border-white/5">
-              Aujourd'hui
-            </button>
-            <button onClick={nextMonth} className="p-2 hover:bg-white/5 text-white/60 hover:text-white transition-all">
-              <ChevronRight className="w-5 h-5" />
-            </button>
+          <div className="grid grid-cols-7 gap-1 mb-2 text-center">
+            {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => (
+              <div key={d} className="text-[10px] font-black text-white/20 uppercase tracking-widest h-8 flex items-center justify-center">
+                {d}
+              </div>
+            ))}
+            {calendarDays.map((date, i) => (
+              <button
+                key={i}
+                disabled={!date}
+                onClick={() => date && setSelectedDate(date)}
+                className={`h-9 w-9 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition-all relative ${
+                  !date ? 'opacity-0' : 
+                  date.toDateString() === selectedDate.toDateString() 
+                    ? 'bg-primary text-white shadow-lg shadow-primary/20 scale-110 z-10' 
+                    : 'text-white/60 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                {date?.getDate()}
+                {date && events.some(e => new Date(e.start_date).toDateString() === date.toDateString()) && (
+                  <div className={`absolute bottom-1 w-1 h-1 rounded-full ${date.toDateString() === selectedDate.toDateString() ? 'bg-white' : 'bg-primary'}`} />
+                )}
+              </button>
+            ))}
           </div>
           
-          <select 
-            value={filterType}
-            onChange={(e) => setFilterType(e.target.value)}
-            className="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none pr-10 relative cursor-pointer"
+          <button 
+            onClick={() => setIsModalOpen(true)}
+            className="w-full mt-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all"
           >
-            <option value="all" className="bg-slate-900">Tous les types</option>
-            {EVENT_TYPES.map(t => (
-              <option key={t.id} value={t.id} className="bg-slate-900">{t.label}</option>
-            ))}
-          </select>
+            <Plus className="w-4 h-4" /> Créer un événement
+          </button>
+        </div>
+
+        {/* Right: Events List */}
+        <div className="flex-1 w-full space-y-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xl font-bold text-white">
+              {selectedDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+            </h3>
+            <span className="text-[10px] font-black text-white/20 uppercase tracking-widest">
+              {eventsForSelectedDate.length} Événement{eventsForSelectedDate.length > 1 ? 's' : ''}
+            </span>
+          </div>
+
+          {loading ? (
+             <div className="flex py-20 items-center justify-center">
+                <Loader2 className="w-6 h-6 text-primary/40 animate-spin" />
+             </div>
+          ) : eventsForSelectedDate.length === 0 ? (
+            <div className="bg-white/[0.02] border border-dashed border-white/10 rounded-[2.5rem] p-12 text-center">
+               <CalendarIcon className="w-10 h-10 text-white/5 mx-auto mb-4" />
+               <p className="text-sm text-white/20 font-medium italic">Rien de prévu pour cette journée.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {eventsForSelectedDate.map(event => (
+                <div 
+                  key={event.id}
+                  onClick={() => setSelectedEvent(event)}
+                  className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6 hover:border-white/20 hover:bg-white/[0.05] transition-all cursor-pointer group"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className={`w-2 h-2 rounded-full ${EVENT_TYPES.find(t => t.id === event.type)?.color || 'bg-slate-500'}`} />
+                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">
+                          {EVENT_TYPES.find(t => t.id === event.type)?.label || 'Événement'}
+                        </span>
+                      </div>
+                      <h4 className="text-lg font-bold text-white group-hover:text-primary transition-colors mb-4">{event.title}</h4>
+                      
+                      <div className="flex flex-wrap gap-4">
+                        <div className="flex items-center gap-2 text-xs text-white/40">
+                          <Clock className="w-3.5 h-3.5" />
+                          {new Date(event.start_date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                        </div>
+                        {event.location && (
+                          <div className="flex items-center gap-2 text-xs text-white/40">
+                            <MapPin className="w-3.5 h-3.5" />
+                            {event.location}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <button className="p-2 rounded-xl bg-white/5 text-white/20 group-hover:text-white transition-all">
+                      <MoreHorizontal className="w-5 h-5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-
-      {loading ? (
-        <div className="flex flex-col items-center justify-center py-32 gap-4">
-          <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
-          <p className="text-white/20 text-xs font-bold uppercase tracking-widest">Mise à jour du calendrier...</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-7 gap-[1px] bg-white/5 border border-white/5 rounded-3xl overflow-hidden shadow-2xl">
-          {['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(day => (
-            <div key={day} className="bg-slate-900/40 p-4 text-center text-[10px] font-black uppercase tracking-[0.2em] text-white/30 border-b border-white/5">
-              {day}
-            </div>
-          ))}
-          
-          {days.map((day, i) => (
-            <div 
-              key={i} 
-              className={`min-h-[140px] bg-slate-900/60 p-3 flex flex-col gap-2 transition-colors hover:bg-white/[0.02] ${!day ? 'bg-background/20' : ''}`}
-            >
-              {day && (
-                <>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className={`text-sm font-bold ${
-                      day.toDateString() === new Date().toDateString() 
-                        ? 'w-7 h-7 bg-primary text-white rounded-lg flex items-center justify-center ring-4 ring-primary/20' 
-                        : 'text-white/40'
-                    }`}>
-                      {day.getDate()}
-                    </span>
-                  </div>
-                  
-                  <div className="space-y-1.5 overflow-y-auto max-h-[100px] scrollbar-hide">
-                    {getEventsForDay(day).map(event => (
-                      <div 
-                        key={event.id}
-                        onClick={() => setSelectedEvent(event)}
-                        className={`px-2 py-1.5 rounded-lg text-[10px] font-bold text-white transition-all cursor-pointer hover:brightness-125 hover:scale-105 active:scale-95 ${
-                          EVENT_TYPES.find(t => t.id === event.type)?.color || 'bg-slate-700'
-                        }`}
-                        title={event.title}
-                      >
-                        <div className="flex items-center gap-1">
-                          <Clock className="w-3 h-3 opacity-50" />
-                          <span className="truncate">{new Date(event.start_date).getHours()}:00 - {event.title}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
 
       <NewEventModal 
         isOpen={isModalOpen} 
@@ -253,5 +209,3 @@ export default function CalendarClient() {
     </div>
   )
 }
-
-
