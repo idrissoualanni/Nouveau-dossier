@@ -14,7 +14,7 @@ export default function NewProjectClient() {
   const [files, setFiles] = useState<File[]>([])
   const [previews, setPreviews] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [isSuccess, setIsSuccess] = useState(false)
   const supabase = createClient()
   const router = useRouter()
 
@@ -49,6 +49,7 @@ export default function NewProjectClient() {
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     setLoading(true)
     setError(null)
     
@@ -59,60 +60,79 @@ export default function NewProjectClient() {
         .replace(/[^a-zA-Z0-9.-]/g, '_')
     }
 
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) { setError('Vous devez être connecté.'); setLoading(false); return }
+    try {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) throw new Error('Vous devez être connecté.')
 
-    // Validate with Zod
-    const validation = projectSchema.safeParse({
-      title,
-      description,
-      skills,
-    })
+      // Validate with Zod
+      const validation = projectSchema.safeParse({
+        title,
+        description,
+        skills,
+      })
 
-    if (!validation.success) {
-      setError(validation.error.errors[0].message)
-      setLoading(false)
-      return
-    }
-
-    // Upload files
-    const mediaUrls: string[] = []
-    for (const file of files) {
-      const sanitizedName = sanitizeFilename(file.name)
-      const fileName = `${user.id}/${Date.now()}_${sanitizedName}`
-      const { error: uploadError } = await supabase.storage
-        .from('project-media')
-        .upload(fileName, file)
-
-      if (uploadError) {
-        setError('Erreur lors de l\'upload: ' + uploadError.message)
-        setLoading(false)
-        return
+      if (!validation.success) {
+        throw new Error(validation.error.errors[0].message)
       }
 
-      const { data: urlData } = supabase.storage
-        .from('project-media')
-        .getPublicUrl(fileName)
+      // Upload files
+      const mediaUrls: string[] = []
+      for (const file of files) {
+        const sanitizedName = sanitizeFilename(file.name)
+        const fileName = `${user.id}/${Date.now()}_${sanitizedName}`
+        const { error: uploadError } = await supabase.storage
+          .from('project-media')
+          .upload(fileName, file)
 
-      mediaUrls.push(urlData.publicUrl)
-    }
+        if (uploadError) throw new Error('Erreur lors de l\'upload: ' + uploadError.message)
 
-    // Create project
-    const { error: insertError } = await supabase.from('projects').insert({
-      user_id: user.id,
-      title,
-      description,
-      skills,
-      media_urls: mediaUrls,
-    })
+        const { data: urlData } = supabase.storage
+          .from('project-media')
+          .getPublicUrl(fileName)
 
-    if (insertError) {
-      setError(insertError.message)
+        mediaUrls.push(urlData.publicUrl)
+      }
+
+      // Create project
+      const { error: insertError } = await supabase.from('projects').insert({
+        user_id: user.id,
+        title,
+        description,
+        skills: skills || [],
+        media_urls: mediaUrls,
+      })
+
+      if (insertError) throw insertError
+
+      setIsSuccess(true)
+      setTimeout(() => {
+        router.push('/feed')
+      }, 2000)
+    } catch (err: any) {
+      console.error('Project creation failed:', err)
+      setError(err.message || 'Une erreur inattendue est survenue.')
       setLoading(false)
-      return
     }
+  }
 
-    router.push('/feed')
+  if (isSuccess) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <div className="max-w-md w-full text-center space-y-6 animate-zoom-in">
+          <div className="w-24 h-24 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-8 ring-8 ring-emerald-500/10">
+            <CheckCircle2 className="w-12 h-12 text-emerald-500 animate-fade-in-up" />
+          </div>
+          <h2 className="text-3xl font-black text-white">🎉 Projet publié !</h2>
+          <p className="text-white/40 leading-relaxed font-medium">Félicitations ! Votre projet est maintenant visible par toute la communauté Campus Connect.</p>
+          <div className="pt-4">
+            <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+               <div className="h-full bg-emerald-500 animate-[progress_2s_ease-in-out]" />
+            </div>
+            <p className="text-[10px] text-white/20 uppercase tracking-[0.2em] font-bold mt-4">Redirection vers le feed...</p>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (

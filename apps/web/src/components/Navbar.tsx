@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
@@ -31,6 +31,18 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [exploreOpen, setExploreOpen] = useState(false)
+  const exploreRef = useRef<HTMLDivElement>(null)
+  
+  // Close Explorer on outside click
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (exploreRef.current && !exploreRef.current.contains(event.target as Node)) {
+        setExploreOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
   const supabase = createClient()
   const router = useRouter()
   const pathname = usePathname()
@@ -142,7 +154,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
             ))}
 
             {isLoggedIn && exploreLinks.length > 0 && (
-              <div className="relative">
+              <div className="relative" ref={exploreRef}>
                   <button
                     onClick={() => setExploreOpen(!exploreOpen)}
                     className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
@@ -162,6 +174,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                       <Link
                         key={link.href}
                         href={link.href}
+                        onClick={() => setExploreOpen(false)}
                         className={`flex items-center px-4 py-3 text-sm transition-all ${
                           pathname === link.href ? 'text-primary bg-primary/5 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
                         }`}

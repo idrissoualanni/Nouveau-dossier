@@ -36,13 +36,20 @@ export default function CalendarClient() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
+  const [userRole, setUserRole] = useState<string | null>(null)
   
   const supabase = createClient()
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) setCurrentUserId(user.id)
-    })
+    const checkUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) {
+        setCurrentUserId(user.id)
+        const { data: userData } = await supabase.from('users').select('role').eq('id', user.id).single()
+        if (userData) setUserRole(userData.role)
+      }
+    }
+    checkUser()
     fetchEvents()
   }, [])
 
@@ -124,12 +131,14 @@ export default function CalendarClient() {
             ))}
           </div>
           
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="w-full mt-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all"
-          >
-            <Plus className="w-4 h-4" /> Créer un événement
-          </button>
+          {(userRole === 'admin' || userRole === 'club_admin') && (
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="w-full mt-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all group"
+            >
+              <Plus className="w-4 h-4 text-primary group-hover:scale-125 transition-transform" /> Créer un événement
+            </button>
+          )}
         </div>
 
         {/* Right: Events List */}
