@@ -119,24 +119,59 @@ export default function SearchModal({
             </div>
           ) : (
             <div className="space-y-1">
-              {results.map((hit: any) => (
-                <button
-                  key={hit.objectID}
-                  onClick={() => {
-                    onClose()
-                    router.push(`/projects/${hit.objectID}`)
-                  }}
-                  className="w-full flex items-center text-left p-3 hover:bg-white/5 rounded-xl transition-colors group"
-                >
-                  <div className="w-10 h-10 bg-indigo-500/10 rounded-lg border border-indigo-500/20 flex items-center justify-center text-indigo-400 mr-4 group-hover:scale-105 transition-transform">
-                    <FileText className="w-5 h-5" />
-                  </div>
-                  <div className="flex-1 overflow-hidden">
-                    <h4 className="text-white font-bold text-sm truncate">{hit.title || hit.name}</h4>
-                    <p className="text-white/40 text-xs line-clamp-1">{hit.description}</p>
-                  </div>
-                </button>
-              ))}
+              {results.map((hit: any) => {
+                // Déterminer le type et l'ID réel
+                const type = hit.type || 'project'
+                const realId = hit.objectID.split('-').slice(1).join('-') || hit.objectID
+                
+                // Configurer l'icône et le lien
+                let Icon = FileText
+                let href = `/projects/${realId}`
+                let typeLabel = 'Projet'
+                let typeColor = 'text-indigo-400'
+                let bgColor = 'bg-indigo-500/10'
+                let borderColor = 'border-indigo-500/20'
+
+                if (type === 'club') {
+                  Icon = Building
+                  href = `/clubs/${realId}`
+                  typeLabel = 'Club'
+                  typeColor = 'text-emerald-400'
+                  bgColor = 'bg-emerald-500/10'
+                  borderColor = 'border-emerald-500/20'
+                } else if (type === 'user') {
+                  Icon = User
+                  href = `/profile/${realId}`
+                  typeLabel = 'Étudiant'
+                  typeColor = 'text-amber-400'
+                  bgColor = 'bg-amber-500/10'
+                  borderColor = 'border-amber-500/20'
+                }
+
+                return (
+                  <button
+                    key={hit.objectID}
+                    onClick={() => {
+                      onClose()
+                      router.push(href)
+                    }}
+                    className="w-full flex items-center text-left p-3 hover:bg-white/5 rounded-xl transition-colors group"
+                  >
+                    <div className={`w-10 h-10 ${bgColor} rounded-lg border ${borderColor} flex items-center justify-center ${typeColor} mr-4 group-hover:scale-105 transition-transform`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 overflow-hidden">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <h4 className="text-white font-bold text-sm truncate">{hit.title || hit.name}</h4>
+                        <span className={`text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded ${bgColor} ${typeColor} border ${borderColor}`}>
+                          {typeLabel}
+                        </span>
+                      </div>
+                      <p className="text-white/40 text-[11px] line-clamp-1">{hit.description || hit.university || 'Aucune description'}</p>
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           )}
         </div>
