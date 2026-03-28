@@ -231,6 +231,12 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                         <UserIcon className="w-4 h-4" /> Mon profil
                       </Link>
 
+                      {user?.role === 'admin' && (
+                        <Link href="/admin" className="flex items-center gap-3 px-4 py-2.5 text-sm text-indigo-400 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
+                          <div className="w-4 h-4 flex items-center justify-center">🛡️</div> Administration
+                        </Link>
+                      )}
+
                       <hr className="my-1 border-white/5" />
                       <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-400/80 hover:text-red-300 hover:bg-red-500/5 transition-all">
                         <LogOut className="w-4 h-4" /> Se déconnecter
