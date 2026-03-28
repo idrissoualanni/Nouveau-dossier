@@ -50,16 +50,24 @@ export default function SearchModal({
     const fetchSearch = async () => {
       setLoading(true)
       try {
-        // Recherche dans l'index 'projects'
+        // Recherche multi-index
         const searchResults = await client.search({
           requests: [
             { indexName: 'projects', query },
+            { indexName: 'users', query },
+            { indexName: 'clubs', query }
           ]
         })
         
-        // On récupère les hits
-        const hits = (searchResults.results[0] as any)?.hits || []
-        setResults(hits)
+        // On fusionne les hits de tous les index retournés
+        let allHits: any[] = []
+        searchResults.results.forEach((res: any) => {
+          if (res.hits) {
+            allHits = [...allHits, ...res.hits]
+          }
+        })
+        
+        setResults(allHits)
       } catch (error) {
         console.error("Erreur de recherche Algolia :", error)
         // Fallback silencieux si l'index n'existe pas encore
@@ -109,12 +117,12 @@ export default function SearchModal({
         <div className="max-h-[60vh] overflow-y-auto custom-scrollbar p-2">
           {!query.trim() ? (
             <div className="p-8 text-center text-white/30 text-sm">
-              Commencez à taper pour lancer la recherche via <span className="text-indigo-400 font-bold">Algolia</span>...
+              Commencez à taper pour lancer la recherche...
             </div>
           ) : results.length === 0 && !loading ? (
             <div className="p-8 text-center">
               <p className="text-white/50 font-medium">Aucun résultat trouvé pour "{query}"</p>
-              <p className="text-white/30 text-xs mt-2">Assurez-vous que l'index Algolia 'projects' est configuré.</p>
+              <p className="text-white/30 text-xs mt-2">Vérifiez l'orthographe ou essayez un autre mot.</p>
             </div>
           ) : (
             <div className="space-y-1">
@@ -146,8 +154,7 @@ export default function SearchModal({
             <span>Navigation Rapide</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span>Powered by</span>
-            <span className="text-[#003dff]">Algolia</span>
+            <span>Recherche Optimisée</span>
           </div>
         </div>
 
