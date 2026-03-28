@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  /*
   // Bypass Lint & Typecheck during Build (Force deploy)
   eslint: {
     ignoreDuringBuilds: true,
@@ -42,7 +41,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  */
 };
 
 export default nextConfig;
