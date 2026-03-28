@@ -64,7 +64,7 @@ export default function AdminMarketplacePage() {
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-slate-950 pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -89,7 +89,7 @@ export default function AdminMarketplacePage() {
 
           {loading ? (
             <div className="flex flex-col items-center justify-center py-32 gap-4">
-              <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+              <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
               <p className="text-white/20 text-[10px] font-black uppercase tracking-widest">Analyse des flux commerciaux...</p>
             </div>
           ) : (
@@ -100,7 +100,7 @@ export default function AdminMarketplacePage() {
                   <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] flex items-center gap-2">
                     <Users className="w-4 h-4" /> Entrepreneurs Actifs
                   </h2>
-                  <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest bg-primary/10 px-2 py-0.5 rounded-md">
                     {entrepreneurs.length} Stars
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export default function AdminMarketplacePage() {
                     entrepreneurs.map(e => (
                       <div key={e.id} className="bg-white/[0.02] border border-white/5 p-4 rounded-3xl flex items-center justify-between hover:bg-white/[0.04] transition-all group">
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border border-white/5 flex items-center justify-center text-blue-400 font-bold">
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-indigo-600/20 border border-white/5 flex items-center justify-center text-blue-400 font-bold">
                             {e.full_name.charAt(0)}
                           </div>
                           <div>
@@ -147,7 +147,7 @@ export default function AdminMarketplacePage() {
                   ) : (
                     recentListings.map(l => (
                       <div key={l.id} className="bg-white/[0.02] border border-white/5 p-5 rounded-3xl flex items-center gap-6 hover:bg-white/[0.04] transition-all relative overflow-hidden group">
-                        <div className={`absolute top-0 right-0 w-24 h-24 blur-[40px] -z-10 opacity-0 group-hover:opacity-10 transition-opacity ${l.status === 'sold' ? 'bg-emerald-500' : 'bg-blue-500'}`} />
+                        <div className={`absolute top-0 right-0 w-24 h-24 blur-[40px] -z-10 opacity-0 group-hover:opacity-10 transition-opacity ${l.status === 'sold' ? 'bg-emerald-500' : 'bg-primary/90'}`} />
                         
                         <div className="flex-1 min-w-0">
                           <h3 className="text-sm font-bold text-white truncate mb-1">{l.title}</h3>
@@ -156,7 +156,7 @@ export default function AdminMarketplacePage() {
 
                         <div className="flex items-center gap-3">
                           <span className={`px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-widest border ${
-                            l.status === 'active' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
+                            l.status === 'active' ? 'bg-primary/10 border-primary/20 text-blue-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
                           }`}>
                             {l.status === 'active' ? 'En vente' : 'Vendu'}
                           </span>
@@ -173,3 +173,4 @@ export default function AdminMarketplacePage() {
     </AdminGuard>
   )
 }
+

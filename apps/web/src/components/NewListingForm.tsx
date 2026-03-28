@@ -121,7 +121,7 @@ export default function NewListingForm() {
 
       <div className="bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 shadow-2xl">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-blue-600/20 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center">
             <ShoppingBag className="w-6 h-6 text-blue-400" />
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function NewListingForm() {
                 </div>
               ))}
               {previews.length < 4 && (
-                <label className="aspect-square rounded-2xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center gap-2 hover:bg-white/[0.02] hover:border-blue-500/50 cursor-pointer transition-all">
+                <label className="aspect-square rounded-2xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center gap-2 hover:bg-white/[0.02] hover:border-primary/50 cursor-pointer transition-all">
                   <Upload className="w-6 h-6 text-white/20" />
                   <span className="text-[10px] font-bold text-white/20 uppercase">Ajouter</span>
                   <input type="file" className="hidden" accept="image/*" multiple onChange={handleImageChange} />
@@ -167,7 +167,7 @@ export default function NewListingForm() {
                 placeholder="Ex: iPhone 12, Aide cours de Maths..."
                 value={formData.title}
                 onChange={e => setFormData({...formData, title: e.target.value})}
-                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -179,7 +179,7 @@ export default function NewListingForm() {
                   type="button"
                   onClick={() => setFormData({...formData, type: 'product'})}
                   className={`flex-1 py-4 rounded-xl border font-bold text-sm transition-all ${
-                    formData.type === 'product' ? 'bg-blue-600/10 border-blue-500 text-blue-400' : 'bg-white/[0.02] border-white/10 text-white/30'
+                    formData.type === 'product' ? 'bg-primary/10 border-primary/90 text-blue-400' : 'bg-white/[0.02] border-white/10 text-white/30'
                   }`}
                 >
                   Produit
@@ -188,7 +188,7 @@ export default function NewListingForm() {
                   type="button"
                   onClick={() => setFormData({...formData, type: 'service'})}
                   className={`flex-1 py-4 rounded-xl border font-bold text-sm transition-all ${
-                    formData.type === 'service' ? 'bg-blue-600/10 border-blue-500 text-blue-400' : 'bg-white/[0.02] border-white/10 text-white/30'
+                    formData.type === 'service' ? 'bg-primary/10 border-primary/90 text-blue-400' : 'bg-white/[0.02] border-white/10 text-white/30'
                   }`}
                 >
                   Service
@@ -207,7 +207,7 @@ export default function NewListingForm() {
                 placeholder="0"
                 value={formData.price}
                 onChange={e => setFormData({...formData, price: e.target.value})}
-                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none"
+                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
               />
               <span className="absolute right-5 top-1/2 -translate-y-1/2 text-white/20 font-bold">FCFA</span>
             </div>
@@ -222,14 +222,14 @@ export default function NewListingForm() {
               placeholder="Décris ton article ou service en quelques lignes..."
               value={formData.description}
               onChange={e => setFormData({...formData, description: e.target.value})}
-              className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+              className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
             />
           </div>
 
           <button
             disabled={loading}
             type="submit"
-            className="w-full py-5 rounded-2xl bg-blue-600 text-white font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-3"
+            className="w-full py-5 rounded-2xl bg-primary text-white font-black uppercase tracking-widest hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-3"
           >
             {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : 'Publier l\'annonce'}
           </button>
@@ -238,3 +238,4 @@ export default function NewListingForm() {
     </div>
   )
 }
+

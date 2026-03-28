@@ -116,7 +116,7 @@ export default function NewProjectClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/30 to-slate-950 pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-gradient-to-br from-background via-blue-950/30 to-background pt-24 pb-12 px-4 sm:px-6">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">Publier un projet</h1>
@@ -138,7 +138,7 @@ export default function NewProjectClient() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex: Application mobile de livraison"
                 required
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
               />
             </div>
 
@@ -153,7 +153,7 @@ export default function NewProjectClient() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="Décris ton projet, le contexte, ce que tu as appris..."
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
               />
             </div>
 
@@ -169,9 +169,9 @@ export default function NewProjectClient() {
                   onChange={(e) => setSkillsInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSkill() } }}
                   placeholder="Ex: React, Python, Design..."
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all text-sm"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
                 />
-                <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-blue-600/20 text-blue-300 text-sm font-medium hover:bg-blue-600/30 transition-all">
+                <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-primary/20 text-blue-300 text-sm font-medium hover:bg-primary/30 transition-all">
                   Ajouter
                 </button>
               </div>
@@ -180,7 +180,7 @@ export default function NewProjectClient() {
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-blue-500/10 text-blue-300 text-xs font-medium"
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-primary/10 text-blue-300 text-xs font-medium"
                     >
                       {skill}
                       <button type="button" onClick={() => removeSkill(skill)} className="text-blue-300/50 hover:text-blue-300 ml-1">×</button>
@@ -195,7 +195,7 @@ export default function NewProjectClient() {
               <label className="block text-sm font-medium text-blue-200/80 mb-1.5">
                 Médias (photos, vidéos)
               </label>
-              <label className="flex flex-col items-center justify-center w-full h-32 rounded-xl bg-white/[0.02] border-2 border-dashed border-white/10 hover:border-blue-500/30 hover:bg-white/[0.04] transition-all cursor-pointer">
+              <label className="flex flex-col items-center justify-center w-full h-32 rounded-xl bg-white/[0.02] border-2 border-dashed border-white/10 hover:border-primary/30 hover:bg-white/[0.04] transition-all cursor-pointer">
                 <svg className="w-8 h-8 text-white/20 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
                 </svg>
@@ -230,7 +230,7 @@ export default function NewProjectClient() {
             <button
               type="submit"
               disabled={loading || !title}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-600/25"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold hover:from-primary/90 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-primary/25"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -252,3 +252,4 @@ export default function NewProjectClient() {
     </div>
   )
 }
+

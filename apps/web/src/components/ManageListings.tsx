@@ -94,13 +94,13 @@ export default function ManageListings() {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <h1 className="text-3xl font-bold text-white">Espace Entrepreneur</h1>
-            <span className="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-500/30 text-blue-400 text-[10px] font-black uppercase tracking-widest">Étudiant Entrepreneur</span>
+            <span className="px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-blue-400 text-[10px] font-black uppercase tracking-widest">Étudiant Entrepreneur</span>
           </div>
           <p className="text-white/40 text-sm">Gère ta boutique et suis la progression de tes ventes sur le campus.</p>
         </div>
         <Link 
           href="/marketplace/new"
-          className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold hover:from-blue-500 hover:to-indigo-500 transition-all shadow-xl shadow-blue-600/20"
+          className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold hover:from-primary/90 hover:to-indigo-500 transition-all shadow-xl shadow-primary/20"
         >
           <Package className="w-5 h-5" />
           Ajouter un produit
@@ -110,7 +110,7 @@ export default function ManageListings() {
       {/* Quick Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
         {[
-          { label: 'Total Produits', value: stats.total, icon: <Package className="w-5 h-5 text-blue-400" />, bg: 'bg-blue-500/5' },
+          { label: 'Total Produits', value: stats.total, icon: <Package className="w-5 h-5 text-blue-400" />, bg: 'bg-primary/5' },
           { label: 'En Vente', value: stats.active, icon: <TrendingUp className="w-5 h-5 text-emerald-400" />, bg: 'bg-emerald-500/5' },
           { label: 'Vendus', value: stats.sold, icon: <CheckCircle2 className="w-5 h-5 text-purple-400" />, bg: 'bg-purple-500/5' },
           { label: 'Chiffre d\'Affaires', value: formatPrice(stats.revenue), icon: <DollarSign className="w-5 h-5 text-amber-400" />, bg: 'bg-amber-500/5' },
@@ -131,7 +131,7 @@ export default function ManageListings() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-32 gap-4">
-          <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+          <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
           <p className="text-white/20 text-[10px] font-black uppercase tracking-widest">Chargement de votre inventaire...</p>
         </div>
       ) : products.length > 0 ? (
@@ -139,7 +139,7 @@ export default function ManageListings() {
           {products.map((p) => (
             <div key={p.id} className="group bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-5 flex flex-col sm:flex-row items-center gap-8 hover:bg-white/[0.05] transition-all relative overflow-hidden">
               {/* Background Glow */}
-              <div className={`absolute top-0 right-0 w-32 h-32 blur-[60px] -z-10 transition-opacity opacity-0 group-hover:opacity-20 ${p.status === 'sold' ? 'bg-emerald-600' : 'bg-blue-600'}`} />
+              <div className={`absolute top-0 right-0 w-32 h-32 blur-[60px] -z-10 transition-opacity opacity-0 group-hover:opacity-20 ${p.status === 'sold' ? 'bg-emerald-600' : 'bg-primary'}`} />
               
               <div className="relative w-32 h-32 rounded-[1.5rem] overflow-hidden bg-slate-900 flex-shrink-0 shadow-2xl">
                 {p.images && p.images[0] ? (
@@ -150,7 +150,7 @@ export default function ManageListings() {
                   </div>
                 )}
                 <div className={`absolute top-3 left-3 px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-widest backdrop-blur-md border ${
-                  p.status === 'active' ? 'bg-blue-500/20 border-blue-500/30 text-blue-400' : 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400'
+                  p.status === 'active' ? 'bg-primary/20 border-primary/30 text-blue-400' : 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400'
                 }`}>
                   {p.status === 'active' ? 'En vente' : 'Vendu'}
                 </div>
@@ -205,7 +205,7 @@ export default function ManageListings() {
         </div>
       ) : (
         <div className="text-center py-32 bg-white/[0.02] border border-white/5 rounded-[3rem] relative overflow-hidden group">
-          <div className="absolute inset-0 bg-blue-600/5 blur-[120px] group-hover:bg-blue-600/10 transition-all" />
+          <div className="absolute inset-0 bg-primary/5 blur-[120px] group-hover:bg-primary/10 transition-all" />
           <div className="relative z-10">
             <div className="w-20 h-20 rounded-[2rem] bg-white/5 flex items-center justify-center mx-auto mb-6">
               <ShoppingBag className="w-10 h-10 text-white/10" />
@@ -214,7 +214,7 @@ export default function ManageListings() {
             <p className="text-white/30 mb-10 max-w-xs mx-auto text-sm">Deviens Étudiant Entrepreneur en publiant tes premiers articles sur le marketplace.</p>
             <Link 
               href="/marketplace/new"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-blue-600 text-white font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-2xl shadow-blue-600/40"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-primary text-white font-black uppercase tracking-widest hover:bg-primary/90 transition-all shadow-2xl shadow-primary/40"
             >
               Lancer ma boutique
               <ArrowUpRight className="w-5 h-5" />
@@ -243,3 +243,4 @@ export default function ManageListings() {
     </div>
   )
 }
+

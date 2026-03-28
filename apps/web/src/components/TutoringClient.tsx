@@ -121,21 +121,21 @@ export default function TutoringClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 pt-24 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+      <div className="min-h-screen bg-background pt-24 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/20 to-slate-950 pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <GraduationCap className="w-8 h-8 text-blue-500" />
+              <GraduationCap className="w-8 h-8 text-primary/90" />
               Tutorat Pair-à-Pair
             </h1>
             <p className="text-white/40 mt-1">Apprenez de vos pairs ou partagez votre savoir pour gagner de la réputation.</p>
@@ -144,19 +144,19 @@ export default function TutoringClient() {
           <div className="flex gap-2 p-1 bg-white/5 rounded-2xl border border-white/5">
             <button 
               onClick={() => setActiveTab('browse')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'browse' ? 'bg-blue-600 text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'browse' ? 'bg-primary text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
             >
               Explorer
             </button>
             <button 
               onClick={() => setActiveTab('my-requests')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'my-requests' ? 'bg-blue-600 text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'my-requests' ? 'bg-primary text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
             >
               Mes Demandes
             </button>
             <button 
               onClick={() => setActiveTab('my-mentoring')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'my-mentoring' ? 'bg-blue-600 text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'my-mentoring' ? 'bg-primary text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
             >
               Mon Mentorat
             </button>
@@ -173,16 +173,16 @@ export default function TutoringClient() {
                 placeholder="Rechercher une compétence ou un mentor..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all font-medium"
+                className="w-full pl-12 pr-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium"
               />
             </div>
 
             {/* Mentors Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredMentors.map(mentor => (
-                <div key={mentor.id} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6 hover:border-blue-500/30 transition-all group">
+                <div key={mentor.id} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6 hover:border-primary/30 transition-all group">
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xl font-bold text-white shadow-xl overflow-hidden shadow-blue-500/10">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center text-xl font-bold text-white shadow-xl overflow-hidden shadow-primary/10">
                       {mentor.avatar_url ? <img src={mentor.avatar_url} className="w-full h-full object-cover" /> : mentor.full_name.charAt(0)}
                     </div>
                     <div className="flex-1">
@@ -206,7 +206,7 @@ export default function TutoringClient() {
 
                     <button 
                       onClick={() => handleRequestTutoring(mentor.id)}
-                      className="w-full py-3 rounded-2xl bg-blue-600/10 border border-blue-500/20 text-blue-400 text-sm font-bold hover:bg-blue-600 hover:text-white transition-all shadow-lg"
+                      className="w-full py-3 rounded-2xl bg-primary/10 border border-primary/20 text-blue-400 text-sm font-bold hover:bg-primary hover:text-white transition-all shadow-lg"
                     >
                       Demander un tutorat
                     </button>
@@ -269,7 +269,7 @@ export default function TutoringClient() {
                              <Video className="w-4 h-4" />
                              Rejoindre l'appel
                            </button>
-                           <button onClick={() => handleUpdateStatus(session.id, 'completed')} className="px-4 py-2 rounded-xl bg-blue-600/10 text-blue-400 text-xs font-bold hover:bg-blue-600 hover:text-white transition-all">
+                           <button onClick={() => handleUpdateStatus(session.id, 'completed')} className="px-4 py-2 rounded-xl bg-primary/10 text-blue-400 text-xs font-bold hover:bg-primary hover:text-white transition-all">
                              Marquer fini
                            </button>
                          </>
@@ -302,3 +302,4 @@ export default function TutoringClient() {
     </div>
   )
 }
+

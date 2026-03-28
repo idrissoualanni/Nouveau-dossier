@@ -43,7 +43,7 @@ export default function JitsiMeeting({ roomName, userName, onClose }: JitsiMeeti
   }, [roomName, userName])
 
   return (
-    <div className="fixed inset-0 z-[110] bg-slate-950 flex flex-col">
+    <div className="fixed inset-0 z-[110] bg-background flex flex-col">
       <div className="p-4 bg-slate-900 border-b border-white/5 flex items-center justify-between">
         <h2 className="text-white font-bold">Session de Tutorat : {roomName}</h2>
         <button 
@@ -57,3 +57,4 @@ export default function JitsiMeeting({ roomName, userName, onClose }: JitsiMeeti
     </div>
   )
 }
+

@@ -102,13 +102,13 @@ END:VCALENDAR`
   if (!isOpen || !event) return null
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
       <div className="relative w-full max-w-lg bg-slate-900 border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
         
         {/* Header */}
         <div className="p-6 border-b border-white/5 flex items-center justify-between">
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Ticket className="w-6 h-6 text-blue-500" />
+            <Ticket className="w-6 h-6 text-primary/90" />
             Détails de l'événement
           </h2>
           <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-white/40 transition-all">
@@ -119,7 +119,7 @@ END:VCALENDAR`
         <div className="p-8 space-y-6">
           {/* Event Info */}
           <div>
-            <span className="px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-[10px] font-black uppercase tracking-widest mb-3 inline-block">
+            <span className="px-3 py-1 rounded-lg bg-primary/10 text-blue-400 text-[10px] font-black uppercase tracking-widest mb-3 inline-block">
               {event.type}
             </span>
             <h3 className="text-2xl font-bold text-white mb-2">{event.title}</h3>
@@ -127,11 +127,11 @@ END:VCALENDAR`
             
             <div className="grid grid-cols-2 gap-4">
               <div className="flex items-center gap-3 text-white/40 text-sm">
-                <Calendar className="w-4 h-4 text-blue-500" />
+                <Calendar className="w-4 h-4 text-primary/90" />
                 {new Date(event.start_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}
               </div>
               <div className="flex items-center gap-3 text-white/40 text-sm">
-                <MapPin className="w-4 h-4 text-blue-500" />
+                <MapPin className="w-4 h-4 text-primary/90" />
                 {event.location || 'Campus Principal'}
               </div>
             </div>
@@ -151,10 +151,10 @@ END:VCALENDAR`
           <div className="pt-6 border-t border-white/5">
             {loading ? (
               <div className="flex items-center justify-center py-10">
-                <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+                <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
               </div>
             ) : registration ? (
-              <div className="bg-gradient-to-br from-blue-600/10 to-indigo-600/10 border border-blue-500/20 rounded-3xl p-6 text-center">
+              <div className="bg-gradient-to-br from-primary/10 to-indigo-600/10 border border-primary/20 rounded-3xl p-6 text-center">
                 <div className="flex items-center justify-center gap-2 text-emerald-400 font-bold mb-4">
                   <CheckCircle2 className="w-5 h-5" />
                   Inscription Validée
@@ -189,7 +189,7 @@ END:VCALENDAR`
             ) : (
               <button 
                 onClick={handleRegister}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/20 transition-all active:scale-95"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold text-lg hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/20 transition-all active:scale-95"
               >
                 Réserver mon ticket gratuit
               </button>
@@ -206,3 +206,4 @@ END:VCALENDAR`
     </div>
   )
 }
+

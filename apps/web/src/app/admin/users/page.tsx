@@ -65,7 +65,7 @@ export default function AdminUsersPage() {
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-slate-950 pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
           <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
@@ -91,13 +91,13 @@ export default function AdminUsersPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Rechercher par nom ou email..."
-              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
             />
           </div>
 
           {loading ? (
             <div className="flex justify-center py-20">
-              <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+              <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
             </div>
           ) : (
             <div className="bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden">
@@ -115,7 +115,7 @@ export default function AdminUsersPage() {
                     <tr key={user.id} className="group hover:bg-white/[0.02] transition-all">
                       <td className="p-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-white">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center font-bold text-white">
                             {user.full_name?.charAt(0)}
                           </div>
                           <div>
@@ -128,7 +128,7 @@ export default function AdminUsersPage() {
                         <select 
                           value={user.role}
                           onChange={(e) => updateRole(user.id, e.target.value)}
-                          className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-white/60 uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all cursor-pointer"
+                          className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-white/60 uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
                         >
                           <option value="student" className="bg-slate-900">Étudiant</option>
                           <option value="club_admin" className="bg-slate-900">Resp. Club</option>
@@ -176,3 +176,4 @@ export default function AdminUsersPage() {
     </AdminGuard>
   )
 }
+

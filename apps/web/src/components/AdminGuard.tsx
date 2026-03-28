@@ -36,8 +36,8 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   if (isAdmin === null) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center gap-4">
-        <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
+        <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
         <p className="text-white/20 font-bold uppercase tracking-widest text-xs">Vérification des accès...</p>
       </div>
     )
@@ -45,7 +45,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   if (isAdmin === false) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center">
         <div className="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center mb-6">
           <ShieldAlert className="w-10 h-10 text-red-500" />
         </div>
@@ -59,3 +59,4 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
 
   return <>{children}</>
 }
+

@@ -76,15 +76,15 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
       </div>
     )
   }
 
   if (!club) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-center">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 text-center">
         <h1 className="text-2xl font-bold text-white mb-4">Club introuvable</h1>
         <Link href="/clubs" className="text-blue-400 hover:underline">Retour à la liste</Link>
       </div>
@@ -92,7 +92,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 pt-24 pb-20">
+    <div className="min-h-screen bg-background pt-24 pb-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         
         {/* Back link */}
@@ -102,17 +102,17 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
         </Link>
 
         {/* Hero Section */}
-        <div className="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-indigo-900/40 via-blue-900/20 to-slate-950 border border-white/5 mb-12">
+        <div className="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-indigo-900/40 via-blue-900/20 to-background border border-white/5 mb-12">
           <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:32px_32px]" />
           
           <div className="relative p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center md:items-end">
-            <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-4xl font-bold text-white shadow-2xl shadow-blue-500/20">
+            <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center text-4xl font-bold text-white shadow-2xl shadow-primary/20">
               {club.name.charAt(0)}
             </div>
             
             <div className="flex-1 text-center md:text-left">
               <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-4">
-                <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold uppercase tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-blue-400 text-xs font-bold uppercase tracking-wider">
                   {club.university || "Université Générale"}
                 </span>
                 {club.status === 'active' && (
@@ -136,7 +136,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 className={`w-full py-4 rounded-2xl font-bold transition-all shadow-xl ${
                   isMember 
                     ? 'bg-white/5 text-white/40 border border-white/10 hover:bg-white/10' 
-                    : 'bg-blue-600 text-white hover:bg-blue-500 shadow-blue-600/20'
+                    : 'bg-primary text-white hover:bg-primary/90 shadow-primary/20'
                 } flex items-center justify-center gap-2`}
               >
                 {joining ? <Loader2 className="w-5 h-5 animate-spin" /> : isMember ? 'Quitter le club' : 'Rejoindre le club'}
@@ -179,7 +179,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 font-bold">A</div>
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-blue-400 font-bold">A</div>
                     <div>
                       <div className="text-sm font-bold text-white">Admin Club</div>
                       <div className="text-[10px] text-white/40 uppercase tracking-widest">Président</div>
@@ -191,7 +191,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 </button>
              </div>
 
-             <div className="bg-gradient-to-br from-blue-600/20 to-indigo-600/5 border border-blue-500/20 rounded-3xl p-6">
+             <div className="bg-gradient-to-br from-primary/20 to-indigo-600/5 border border-primary/20 rounded-3xl p-6">
                 <h3 className="text-sm font-bold text-blue-300 mb-4 flex items-center gap-2">
                   <MessageSquare className="w-4 h-4" /> Espace de discussion
                 </h3>
@@ -200,7 +200,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 </p>
                 <button 
                   disabled={!isMember}
-                  className="w-full py-3 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                    Ouvrir le chat
                 </button>
@@ -212,3 +212,4 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
     </div>
   )
 }
+

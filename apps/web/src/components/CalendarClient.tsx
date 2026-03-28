@@ -22,7 +22,7 @@ interface Event {
 }
 
 const EVENT_TYPES = [
-  { id: 'general', label: 'Général', color: 'bg-blue-500' },
+  { id: 'general', label: 'Général', color: 'bg-primary/90' },
   { id: 'academic', label: 'Académique', color: 'bg-emerald-500' },
   { id: 'club', label: 'Club', color: 'bg-indigo-500' },
   { id: 'social', label: 'Social', color: 'bg-amber-500' },
@@ -35,6 +35,7 @@ export default function CalendarClient() {
   const [filterType, setFilterType] = useState('all')
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   
   const supabase = createClient()
 
@@ -112,7 +113,7 @@ export default function CalendarClient() {
           
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-bold shadow-lg shadow-blue-500/20 transition-all"
+            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 transition-all"
           >
             <Plus className="w-4 h-4" />
             <span className="hidden sm:inline">Créer</span>
@@ -133,7 +134,7 @@ export default function CalendarClient() {
           <select 
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none pr-10 relative cursor-pointer"
+            className="bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none pr-10 relative cursor-pointer"
           >
             <option value="all" className="bg-slate-900">Tous les types</option>
             {EVENT_TYPES.map(t => (
@@ -145,7 +146,7 @@ export default function CalendarClient() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-32 gap-4">
-          <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+          <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
           <p className="text-white/20 text-xs font-bold uppercase tracking-widest">Mise à jour du calendrier...</p>
         </div>
       ) : (
@@ -159,14 +160,14 @@ export default function CalendarClient() {
           {days.map((day, i) => (
             <div 
               key={i} 
-              className={`min-h-[140px] bg-slate-900/60 p-3 flex flex-col gap-2 transition-colors hover:bg-white/[0.02] ${!day ? 'bg-slate-950/20' : ''}`}
+              className={`min-h-[140px] bg-slate-900/60 p-3 flex flex-col gap-2 transition-colors hover:bg-white/[0.02] ${!day ? 'bg-background/20' : ''}`}
             >
               {day && (
                 <>
                   <div className="flex items-center justify-between mb-1">
                     <span className={`text-sm font-bold ${
                       day.toDateString() === new Date().toDateString() 
-                        ? 'w-7 h-7 bg-blue-600 text-white rounded-lg flex items-center justify-center ring-4 ring-blue-500/20' 
+                        ? 'w-7 h-7 bg-primary text-white rounded-lg flex items-center justify-center ring-4 ring-primary/20' 
                         : 'text-white/40'
                     }`}>
                       {day.getDate()}
@@ -212,3 +213,4 @@ export default function CalendarClient() {
     </div>
   )
 }
+

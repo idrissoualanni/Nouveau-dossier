@@ -93,8 +93,8 @@ export default function CreateClubForm() {
   if (success) {
     return (
       <div className="flex flex-col items-center justify-center py-20 animate-fade-in-up">
-        <div className="w-20 h-20 rounded-full bg-blue-500/20 flex items-center justify-center mb-6">
-          <CheckCircle2 className="w-10 h-10 text-blue-500" />
+        <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+          <CheckCircle2 className="w-10 h-10 text-primary/90" />
         </div>
         <h2 className="text-2xl font-bold text-white mb-2">Demande envoyée !</h2>
         <p className="text-white/40 text-center max-w-xs">Ton club a été créé avec le statut "En attente". Un administrateur va le valider prochainement.</p>
@@ -161,7 +161,7 @@ export default function CreateClubForm() {
                 placeholder="Ex: Club Robotique, BDE Eco..."
                 value={formData.name}
                 onChange={e => setFormData({...formData, name: e.target.value})}
-                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
 
@@ -174,7 +174,7 @@ export default function CreateClubForm() {
                 placeholder="Ex: UCAD, ESATIC, INP-HB..."
                 value={formData.university}
                 onChange={e => setFormData({...formData, university: e.target.value})}
-                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function CreateClubForm() {
               placeholder="Décris l'ambition de ce club et ce que vous y faites..."
               value={formData.description}
               onChange={e => setFormData({...formData, description: e.target.value})}
-              className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+              className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
             />
           </div>
 
@@ -210,3 +210,4 @@ export default function CreateClubForm() {
     </div>
   )
 }
+

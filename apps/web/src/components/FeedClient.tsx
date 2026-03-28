@@ -70,7 +70,7 @@ export default function FeedClient() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/30 to-slate-950 pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
@@ -92,7 +92,7 @@ export default function FeedClient() {
                 onClick={() => setFilter(f.key as any)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                   filter === f.key
-                    ? 'bg-blue-600/15 text-blue-300 border border-blue-500/20'
+                    ? 'bg-primary/15 text-primary border border-primary/20 shadow-lg shadow-primary/5'
                     : 'bg-white/5 text-white/40 hover:text-white/60 border border-white/5'
                 }`}
               >
@@ -127,7 +127,7 @@ export default function FeedClient() {
             <p className="text-white/40 mb-6">Sois le premier à publier un projet !</p>
             <a
               href="/projects/new"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5"
             >
               <Plus className="w-5 h-5" /> Publier mon premier projet
             </a>
@@ -143,3 +143,4 @@ export default function FeedClient() {
     </div>
   )
 }
+

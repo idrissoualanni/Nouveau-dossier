@@ -13,7 +13,7 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
   const [loading, setLoading] = useState(true)
 
   return (
-    <div className="fixed inset-0 z-[120] bg-slate-950/90 backdrop-blur-xl flex flex-col pt-16">
+    <div className="fixed inset-0 z-[120] bg-background/90 backdrop-blur-xl flex flex-col pt-16">
       <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col bg-slate-900 rounded-t-[2.5rem] border-x border-t border-white/10 overflow-hidden shadow-2xl animate-fade-in-up">
         
         {/* Toolbar */}
@@ -48,7 +48,7 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
         <div className="flex-1 relative bg-slate-800/20">
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center z-10">
-              <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+              <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
             </div>
           )}
           <iframe 
@@ -62,3 +62,4 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
     </div>
   )
 }
+

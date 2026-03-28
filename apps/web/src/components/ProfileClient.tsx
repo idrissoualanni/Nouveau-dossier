@@ -78,7 +78,7 @@ interface Project {
 }
 
 const BANNER_COLORS = [
-  { id: 'blue', from: 'from-blue-600', to: 'to-indigo-700', label: 'Bleu' },
+  { id: 'blue', from: 'from-primary', to: 'to-indigo-700', label: 'Bleu' },
   { id: 'emerald', from: 'from-emerald-600', to: 'to-teal-700', label: 'Vert' },
   { id: 'violet', from: 'from-violet-600', to: 'to-purple-700', label: 'Violet' },
   { id: 'amber', from: 'from-amber-500', to: 'to-orange-600', label: 'Orange' },
@@ -88,7 +88,7 @@ const BANNER_COLORS = [
 
 function getBannerClasses(colorId: string) {
   const found = BANNER_COLORS.find(c => c.id === colorId)
-  return found ? `${found.from} ${found.to}` : 'from-blue-600 to-indigo-700'
+  return found ? `${found.from} ${found.to}` : 'from-primary to-indigo-700'
 }
 
 export default function ProfileClient() {
@@ -448,8 +448,8 @@ export default function ProfileClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/30 to-slate-950 pt-24 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+      <div className="min-h-screen bg-gradient-to-br from-background via-blue-950/30 to-background pt-24 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
       </div>
     )
   }
@@ -458,7 +458,7 @@ export default function ProfileClient() {
   const bannerGradient = getBannerClasses(profile?.banner_color || 'blue')
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/30 to-slate-950 pt-16 pb-12">
+    <div className="min-h-screen bg-gradient-to-br from-background via-blue-950/30 to-background pt-16 pb-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
         {/* Banner */}
@@ -511,7 +511,7 @@ export default function ProfileClient() {
           {/* Avatar */}
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 -mt-12 mb-6">
             <div className="relative w-fit">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-slate-900 overflow-hidden bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-xl">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-slate-900 overflow-hidden bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center shadow-xl">
                 {profile?.avatar_url ? (
                   <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
@@ -525,7 +525,7 @@ export default function ProfileClient() {
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={avatarUploading}
-                    className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center shadow-lg transition-all border-2 border-slate-900"
+                    className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-primary hover:bg-primary/90 flex items-center justify-center shadow-lg transition-all border-2 border-slate-900"
                   >
                     {avatarUploading ? <Loader2 className="w-3.5 h-3.5 text-white animate-spin" /> : <Camera className="w-3.5 h-3.5 text-white" />}
                   </button>
@@ -542,7 +542,7 @@ export default function ProfileClient() {
                 </div>
               )}
               {saveSuccess && (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-xs font-medium animate-fade-in-up">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-blue-300 text-xs font-medium animate-fade-in-up">
                   <CheckCircle className="w-3.5 h-3.5" /> Profil sauvegardé
                 </div>
               )}
@@ -554,7 +554,7 @@ export default function ProfileClient() {
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-1 flex-wrap">
               <h1 className="text-2xl font-bold text-white">{profile?.full_name}</h1>
-              <span className="px-2.5 py-0.5 rounded-lg bg-blue-500/10 text-blue-300 text-xs font-medium capitalize">
+              <span className="px-2.5 py-0.5 rounded-lg bg-primary/10 text-blue-300 text-xs font-medium capitalize">
                 {profile?.role ? (ROLE_LABELS[profile.role] || profile.role) : ''}
               </span>
               {profile?.is_entrepreneur && (
@@ -591,7 +591,7 @@ export default function ProfileClient() {
               <p className="text-xs text-white/30 uppercase tracking-wider mb-3 font-black">Compétences</p>
               <div className="flex flex-wrap gap-2">
                 {profile!.skills.map(skill => (
-                  <span key={skill} className="px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/15 text-blue-300 text-xs font-bold">
+                  <span key={skill} className="px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/15 text-blue-300 text-xs font-bold">
                     {skill}
                   </span>
                 ))}
@@ -640,7 +640,7 @@ export default function ProfileClient() {
           {/* Action Button */}
           {!isOwner && (
             <div className="flex flex-wrap gap-3 mb-6">
-              <Link href={`/messages?user=${profile?.id}`} className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-500 transition-all shadow-lg shadow-blue-500/20">
+              <Link href={`/messages?user=${profile?.id}`} className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
                 <MessageCircle className="w-4 h-4" /> Envoyer un message
               </Link>
               
@@ -676,7 +676,7 @@ export default function ProfileClient() {
           >
             Projets ({projects.length})
             {activeTab === 'projects' && (
-              <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+              <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
             )}
           </button>
 
@@ -689,7 +689,7 @@ export default function ProfileClient() {
             >
               Entraide ({helpRequests.length})
               {activeTab === 'requests' && (
-                <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+                <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
               )}
             </button>
           )}
@@ -703,7 +703,7 @@ export default function ProfileClient() {
             >
               Bibliothèque ({userDocs.length})
               {activeTab === 'documents' && (
-                <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+                <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
               )}
             </button>
           )}
@@ -715,7 +715,7 @@ export default function ProfileClient() {
           >
             Mon Agenda
             {activeTab === 'agenda' && (
-              <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-blue-500 rounded-full" />
+              <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
             )}
           </button>
         </div>
@@ -725,7 +725,7 @@ export default function ProfileClient() {
             {/* ... same projects rendering ... */}
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-white">Mes projets</h2>
-              <Link href="/projects/new" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-medium hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/20 transition-all">
+              <Link href="/projects/new" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white text-sm font-medium hover:from-primary/90 hover:to-indigo-500 shadow-lg shadow-primary/20 transition-all">
                 <Plus className="w-4 h-4" /> Nouveau projet
               </Link>
             </div>
@@ -815,7 +815,7 @@ export default function ProfileClient() {
                       // Reward reputation for accepting help
                       await supabase.rpc('increment_reputation', { user_id: profile?.id, amount: 20 });
                     }}
-                    className="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20"
+                    className="px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
                   >
                     Accepter l&apos;aide (+20 pts)
                   </button>
@@ -846,7 +846,7 @@ export default function ProfileClient() {
                   <input 
                     value={docTitle}
                     onChange={e => setDocTitle(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                     placeholder="Ex: Examen de Mathématiques 2023..."
                   />
                 </div>
@@ -857,7 +857,7 @@ export default function ProfileClient() {
                     <select 
                       value={docCategory}
                       onChange={e => setDocCategory(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer"
+                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none cursor-pointer"
                     >
                       <option value="Cours" className="bg-slate-900">Cours</option>
                       <option value="Examen" className="bg-slate-900">Examen</option>
@@ -887,7 +887,7 @@ export default function ProfileClient() {
                     value={docDescription}
                     onChange={e => setDocDescription(e.target.value)}
                     rows={3}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
                     placeholder="Quelques mots sur le document..."
                   />
                 </div>
@@ -913,7 +913,7 @@ export default function ProfileClient() {
                   <button 
                     onClick={handleDocUpload}
                     disabled={docUploading || !docTitle || !docFile}
-                    className="flex-1 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="flex-1 py-4 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold text-sm hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {docUploading ? <><Loader2 className="w-4 h-4 animate-spin" /> Envoi...</> : 'Publier le document'}
                   </button>
@@ -941,14 +941,14 @@ export default function ProfileClient() {
                   <div>
                     <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Nom complet</label>
                     <input value={fullName} onChange={e => setFullName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                       placeholder="Ton nom..." />
                   </div>
                   {profile?.role === 'student' && (
                     <div>
                       <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Filière / Spécialisation</label>
                       <input value={major} onChange={e => setMajor(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                        className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                         placeholder="Ex: Informatique, Droit..." />
                     </div>
                   )}
@@ -958,7 +958,7 @@ export default function ProfileClient() {
                 <div>
                   <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Ville / Pays</label>
                   <input value={location} onChange={e => setLocation(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                     placeholder="Ex: Dakar, Sénégal" />
                 </div>
 
@@ -966,7 +966,7 @@ export default function ProfileClient() {
                 <div>
                   <label className="text-xs text-white/40 uppercase tracking-wider mb-1.5 block">Bio</label>
                   <textarea value={bio} onChange={e => setBio(e.target.value)} rows={3}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
                     placeholder="Parle de toi en quelques mots..." />
                 </div>
 
@@ -979,16 +979,16 @@ export default function ProfileClient() {
                       <div className="flex gap-2 mb-2">
                         <input value={skillInput} onChange={e => setSkillInput(e.target.value)}
                           onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addSkill())}
-                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                           placeholder="Ex: React, Python, Design..." />
-                        <button onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition-all">
+                        <button onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-all">
                           Ajouter
                         </button>
                       </div>
                       {skills.length > 0 && (
                         <div className="flex flex-wrap gap-2">
                           {skills.map(skill => (
-                            <span key={skill} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/15 text-blue-300 text-xs">
+                            <span key={skill} className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/15 text-blue-300 text-xs">
                               {skill}
                               <button onClick={() => removeSkill(skill)} className="text-blue-300/50 hover:text-blue-200">
                                 <X className="w-3 h-3" />
@@ -1005,19 +1005,19 @@ export default function ProfileClient() {
                       <div className="flex items-center gap-3">
                         <Github className="w-4 h-4 text-white/30 flex-shrink-0" />
                         <input value={githubUrl} onChange={e => setGithubUrl(e.target.value)}
-                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                           placeholder="https://github.com/..." />
                       </div>
                       <div className="flex items-center gap-3">
                         <Linkedin className="w-4 h-4 text-white/30 flex-shrink-0" />
                         <input value={linkedinUrl} onChange={e => setLinkedinUrl(e.target.value)}
-                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                           placeholder="https://linkedin.com/in/..." />
                       </div>
                       <div className="flex items-center gap-3">
                         <Globe className="w-4 h-4 text-white/30 flex-shrink-0" />
                         <input value={portfolioUrl} onChange={e => setPortfolioUrl(e.target.value)}
-                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                          className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                           placeholder="https://mon-portfolio.com" />
                       </div>
                     </div>
@@ -1057,7 +1057,7 @@ export default function ProfileClient() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm hover:from-blue-500 hover:to-indigo-500 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold text-sm hover:from-primary/90 hover:to-indigo-500 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement...</> : 'Enregistrer le profil'}
                 </button>
@@ -1072,3 +1072,4 @@ export default function ProfileClient() {
       </div>
   )
 }
+

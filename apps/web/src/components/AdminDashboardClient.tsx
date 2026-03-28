@@ -6,6 +6,7 @@ import { Users, Rocket, ShoppingBag, ShieldCheck, Flag, BarChart3, Loader2, Arro
 import Link from 'next/link'
 import { checkIntegrationsStatus, testResendEmail, syncAlgolia } from '@/app/actions/integrations'
 import { toast } from 'sonner'
+import { Card, CardContent } from "@/components/ui/card"
 
 interface Stats {
   usersCount: number
@@ -93,7 +94,7 @@ export default function AdminDashboardClient() {
       {/* Welcome Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div>
-          <div className="flex items-center gap-3 text-blue-500 font-bold tracking-widest uppercase text-xs mb-1">
+          <div className="flex items-center gap-3 text-primary font-bold tracking-widest uppercase text-xs mb-1">
             <BarChart3 className="w-4 h-4" />
             <span>Console Administration</span>
           </div>
@@ -105,7 +106,7 @@ export default function AdminDashboardClient() {
           </p>
         </div>
         <div className="flex items-center gap-4 p-4 rounded-3xl bg-white/[0.03] border border-white/[0.06]">
-          <div className="w-10 h-10 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400">
+          <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-blue-400">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
@@ -120,33 +121,37 @@ export default function AdminDashboardClient() {
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {[1, 2, 3, 4, 5].map(i => (
-            <div key={i} className="h-40 rounded-3xl bg-white/[0.02] border border-white/5 animate-pulse" />
+            <Card key={i} className="h-40 bg-white/[0.02] border-white/5 animate-pulse rounded-[2rem]" />
           ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
           {statCards.map((card) => (
-            <Link key={card.label} href={card.link} className="group relative block p-6 rounded-3xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 overflow-hidden">
-               {/* Background Icon */}
-              <div className="absolute -right-4 -bottom-4 w-24 h-24 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity rotate-12">
-                {card.icon}
-              </div>
-              
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform group-hover:scale-110 duration-300 ${
-                card.color === 'blue' ? 'bg-blue-600/10 text-blue-400 shadow-blue-600/5' :
-                card.color === 'indigo' ? 'bg-indigo-600/10 text-indigo-400 shadow-indigo-600/5' :
-                card.color === 'emerald' ? 'bg-emerald-600/10 text-emerald-400 shadow-emerald-600/5' :
-                card.color === 'amber' ? 'bg-amber-600/10 text-amber-400 shadow-amber-600/5' :
-                'bg-red-600/10 text-red-400 shadow-red-600/5'
-              }`}>
-                {card.icon}
-              </div>
-              
-              <div className="text-3xl font-black text-white mb-1">{card.value}</div>
-              <div className="flex items-center justify-between">
-                <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">{card.label}</div>
-                <ArrowUpRight className="w-3 h-3 text-white/10 group-hover:text-white/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </div>
+            <Link key={card.label} href={card.link} className="group relative block transition-all duration-300">
+              <Card className="p-6 bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 overflow-hidden rounded-[2rem] border-none shadow-2xl h-full">
+                <CardContent className="p-0 relative h-full">
+                  {/* Background Icon */}
+                  <div className="absolute -right-4 -bottom-4 w-24 h-24 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity rotate-12">
+                    {card.icon}
+                  </div>
+                  
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform group-hover:scale-110 duration-300 ${
+                    card.color === 'blue' ? 'bg-primary/10 text-primary shadow-primary/5' :
+                    card.color === 'indigo' ? 'bg-indigo-600/10 text-indigo-400 shadow-indigo-600/5' :
+                    card.color === 'emerald' ? 'bg-emerald-600/10 text-emerald-400 shadow-emerald-600/5' :
+                    card.color === 'amber' ? 'bg-amber-600/10 text-amber-400 shadow-amber-600/5' :
+                    'bg-red-600/10 text-red-400 shadow-red-600/5'
+                  }`}>
+                    {card.icon}
+                  </div>
+                  
+                  <div className="text-3xl font-black text-white mb-1">{card.value}</div>
+                  <div className="flex items-center justify-between">
+                    <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">{card.label}</div>
+                    <ArrowUpRight className="w-3 h-3 text-white/10 group-hover:text-white/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+                </CardContent>
+              </Card>
             </Link>
           ))}
         </div>
@@ -244,7 +249,7 @@ export default function AdminDashboardClient() {
                 <button 
                   onClick={handleTestResend}
                   disabled={!apiStatus.resend || testingResend}
-                  className="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50 border border-blue-500/20"
+                  className="px-3 py-1.5 rounded-full bg-primary/10 text-blue-400 hover:bg-primary/20 text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50 border border-primary/20"
                  >
                    {testingResend ? 'Envoi...' : 'Tester'}
                 </button>
@@ -255,3 +260,4 @@ export default function AdminDashboardClient() {
     </div>
   )
 }
+

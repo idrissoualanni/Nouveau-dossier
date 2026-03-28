@@ -132,7 +132,7 @@ export default function CompanyDashboardClient() {
 
   if (loading) return (
     <div className="min-h-screen bg-[#020617] pt-32 flex justify-center">
-      <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+      <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
     </div>
   )
 
@@ -143,14 +143,14 @@ export default function CompanyDashboardClient() {
         <div className="flex justify-between items-center mb-10">
           <div>
             <h1 className="text-3xl font-black text-white flex items-center gap-3">
-              <LayoutDashboard className="w-8 h-8 text-blue-500" />
+              <LayoutDashboard className="w-8 h-8 text-primary/90" />
               Espace Recruteur
             </h1>
             <p className="text-slate-500 mt-1">Gérez vos opportunités et trouvez vos futurs talents.</p>
           </div>
           <button 
             onClick={() => setShowOfferForm(true)}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-2xl font-bold transition-all shadow-xl shadow-blue-600/20"
+            className="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-2xl font-bold transition-all shadow-xl shadow-primary/20"
           >
             <Plus className="w-5 h-5" /> Publier une offre
           </button>
@@ -167,7 +167,7 @@ export default function CompanyDashboardClient() {
                 onClick={() => setActiveOfferId(offer.id === activeOfferId ? null : offer.id)}
                 className={`w-full text-left p-5 rounded-3xl border transition-all ${
                   activeOfferId === offer.id 
-                  ? 'bg-blue-600/10 border-blue-500/50 shadow-lg shadow-blue-500/5' 
+                  ? 'bg-primary/10 border-primary/50 shadow-lg shadow-primary/5' 
                   : 'bg-slate-900/40 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -259,7 +259,7 @@ export default function CompanyDashboardClient() {
             <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setShowOfferForm(false)} />
             <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl animate-fade-in-up">
               <h2 className="text-2xl font-black text-white mb-6 flex items-center gap-2">
-                <Send className="w-6 h-6 text-blue-500" />
+                <Send className="w-6 h-6 text-primary/90" />
                 Publier une opportunité
               </h2>
               
@@ -271,7 +271,7 @@ export default function CompanyDashboardClient() {
                       required
                       value={newOffer.title}
                       onChange={e => setNewOffer({...newOffer, title: e.target.value})}
-                      className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-primary/50"
                       placeholder="e.g. Stage Développeur React"
                     />
                   </div>
@@ -280,7 +280,7 @@ export default function CompanyDashboardClient() {
                     <select 
                       value={newOffer.type}
                       onChange={e => setNewOffer({...newOffer, type: e.target.value})}
-                      className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-primary/50"
                     >
                       <option>Stage</option>
                       <option>Alternance</option>
@@ -298,7 +298,7 @@ export default function CompanyDashboardClient() {
                     <input 
                       value={newOffer.location}
                       onChange={e => setNewOffer({...newOffer, location: e.target.value})}
-                      className="w-full bg-slate-800 border-none rounded-2xl p-4 pl-12 text-white focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full bg-slate-800 border-none rounded-2xl p-4 pl-12 text-white focus:ring-2 focus:ring-primary/50"
                       placeholder="Paris, Remote..."
                     />
                   </div>
@@ -311,7 +311,7 @@ export default function CompanyDashboardClient() {
                     value={newOffer.description}
                     onChange={e => setNewOffer({...newOffer, description: e.target.value})}
                     rows={4}
-                    className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-primary/50"
                     placeholder="Missions, environnement technique..."
                   />
                 </div>
@@ -321,7 +321,7 @@ export default function CompanyDashboardClient() {
                   <input 
                     value={newOffer.skills_required}
                     onChange={e => setNewOffer({...newOffer, skills_required: e.target.value})}
-                    className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full bg-slate-800 border-none rounded-2xl p-4 text-white focus:ring-2 focus:ring-primary/50"
                     placeholder="React, TypeScript, Figma..."
                   />
                 </div>
@@ -337,7 +337,7 @@ export default function CompanyDashboardClient() {
                   <button 
                     type="submit"
                     disabled={saving}
-                    className="flex-1 bg-blue-600 text-white p-4 rounded-2xl font-bold hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20 disabled:opacity-50"
+                    className="flex-1 bg-primary text-white p-4 rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Publier maintenant'}
                   </button>
@@ -351,3 +351,4 @@ export default function CompanyDashboardClient() {
     </div>
   )
 }
+

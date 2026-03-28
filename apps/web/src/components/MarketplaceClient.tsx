@@ -95,18 +95,18 @@ export default function MarketplaceClient() {
   })
 
   return (
-    <div className="min-h-screen bg-slate-950 pt-24 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-background pt-24 pb-20 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-2">
-            <div className="flex items-center gap-3 text-blue-500 font-bold tracking-widest uppercase text-xs">
+            <div className="flex items-center gap-3 text-primary font-bold tracking-widest uppercase text-xs">
               <ShoppingBag className="w-4 h-4" />
               <span>Marketplace Étudiante</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight">
-              Trouve tout sur ton <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Campus</span>
+              Trouve tout sur ton <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-indigo-500">Campus</span>
             </h1>
             <p className="text-white/40 max-w-lg">
               Achète et vends des objets, livres, ou propose tes services à la communauté étudiante en toute sécurité.
@@ -123,7 +123,7 @@ export default function MarketplaceClient() {
             </Link>
             <Link 
               href="/marketplace/new"
-              className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold hover:from-blue-500 hover:to-indigo-500 transition-all shadow-xl shadow-blue-600/20 group"
+              className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 group"
             >
               <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform" />
               <span>Vendre un article</span>
@@ -140,7 +140,7 @@ export default function MarketplaceClient() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Que cherches-tu aujourd'hui ?"
-              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
             />
           </div>
           <div className="lg:col-span-4 flex gap-2">
@@ -148,7 +148,7 @@ export default function MarketplaceClient() {
               onClick={() => setFilterType('all')}
               className={`flex-1 py-4 px-4 rounded-2xl border transition-all text-sm font-bold ${
                 filterType === 'all' 
-                ? 'bg-blue-600/10 border-blue-500/50 text-blue-400' 
+                ? 'bg-primary/10 border-primary/50 text-primary' 
                 : 'bg-white/[0.03] border-white/10 text-white/40 hover:bg-white/[0.05]'
               }`}
             >
@@ -158,7 +158,7 @@ export default function MarketplaceClient() {
               onClick={() => setFilterType('product')}
               className={`flex-1 py-4 px-4 rounded-2xl border transition-all text-sm font-bold ${
                 filterType === 'product' 
-                ? 'bg-blue-600/10 border-blue-500/50 text-blue-400' 
+                ? 'bg-primary/10 border-primary/50 text-primary' 
                 : 'bg-white/[0.03] border-white/10 text-white/40 hover:bg-white/[0.05]'
               }`}
             >
@@ -168,7 +168,7 @@ export default function MarketplaceClient() {
               onClick={() => setFilterType('service')}
               className={`flex-1 py-4 px-4 rounded-2xl border transition-all text-sm font-bold ${
                 filterType === 'service' 
-                ? 'bg-blue-600/10 border-blue-500/50 text-blue-400' 
+                ? 'bg-primary/10 border-primary/50 text-primary' 
                 : 'bg-white/[0.03] border-white/10 text-white/40 hover:bg-white/[0.05]'
               }`}
             >
@@ -180,7 +180,7 @@ export default function MarketplaceClient() {
         {/* Main Grid */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-32 gap-4">
-            <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+            <Loader2 className="w-10 h-10 text-primary animate-spin" />
             <p className="text-white/20 font-medium">Chargement du campus...</p>
           </div>
         ) : filteredProducts.length > 0 ? (
@@ -230,3 +230,4 @@ export default function MarketplaceClient() {
     </div>
   )
 }
+

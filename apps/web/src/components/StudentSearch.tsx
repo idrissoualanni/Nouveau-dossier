@@ -159,9 +159,9 @@ export default function StudentSearch() {
             onChange={(e) => setSelectedSkill(e.target.value)}
             className="w-full px-5 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white/70 appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium cursor-pointer"
           >
-            <option value="" className="bg-slate-950">Toutes les compétences</option>
+            <option value="" className="bg-background">Toutes les compétences</option>
             {allSkills.map(skill => (
-              <option key={skill} value={skill} className="bg-slate-950">{skill}</option>
+              <option key={skill} value={skill} className="bg-background">{skill}</option>
             ))}
           </select>
         </div>
@@ -266,7 +266,7 @@ export default function StudentSearch() {
       {/* Contact Modal */}
       {showContactModal && selectedStudent && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onClick={() => setShowContactModal(false)} />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowContactModal(false)} />
           <div className="relative w-full max-w-md bg-slate-900 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-up">
             <h2 className="text-xl font-bold text-white mb-2">Contacter {selectedStudent.full_name}</h2>
             <p className="text-white/40 text-sm mb-6">Proposez une opportunité ou discutez d'un de ses projets.</p>
@@ -301,3 +301,4 @@ export default function StudentSearch() {
     </div>
   )
 }
+

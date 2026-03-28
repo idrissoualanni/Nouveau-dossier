@@ -119,21 +119,21 @@ export default function WikiClient() {
 
   if (loading && articles.length === 0) {
     return (
-      <div className="min-h-screen bg-slate-950 pt-24 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+      <div className="min-h-screen bg-background pt-24 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950/20 to-slate-950 pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <BookOpen className="w-8 h-8 text-blue-500" />
+              <BookOpen className="w-8 h-8 text-primary/90" />
               Wiki Campus
             </h1>
             <p className="text-white/40 mt-1">La base de connaissances collaborative par et pour les étudiants.</p>
@@ -141,7 +141,7 @@ export default function WikiClient() {
           
           <button 
             onClick={() => { setIsEditing(true); setCurrentArticle({ category: 'Général' }) }}
-            className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl font-bold shadow-lg shadow-blue-500/20 transition-all active:scale-95"
+            className="flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-white rounded-2xl font-bold shadow-lg shadow-primary/20 transition-all active:scale-95"
           >
             <Plus className="w-5 h-5" />
             Contribuer
@@ -158,7 +158,7 @@ export default function WikiClient() {
                   type="text"
                   value={currentArticle?.title || ''}
                   onChange={e => setCurrentArticle({ ...currentArticle, title: e.target.value })}
-                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
                   placeholder="Ex: Guide de survie en L1 Informatique"
                 />
               </div>
@@ -168,7 +168,7 @@ export default function WikiClient() {
                   <select 
                     value={currentArticle?.category || ''}
                     onChange={e => setCurrentArticle({ ...currentArticle, category: e.target.value })}
-                    className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none"
+                    className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 appearance-none"
                   >
                     {CATEGORIES.map(c => <option key={c} value={c} className="bg-slate-900">{c}</option>)}
                   </select>
@@ -180,14 +180,14 @@ export default function WikiClient() {
                   rows={12}
                   value={currentArticle?.content || ''}
                   onChange={e => setCurrentArticle({ ...currentArticle, content: e.target.value })}
-                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none"
+                  className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
                   placeholder="Partagez vos connaissances ici..."
                 />
               </div>
               <div className="flex gap-4 pt-4">
                 <button 
                   onClick={handleSave}
-                  className="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20"
+                  className="flex-1 py-4 bg-primary text-white rounded-2xl font-bold hover:bg-primary/90 transition-all shadow-xl shadow-primary/20"
                 >
                   Publier l'article
                 </button>
@@ -207,7 +207,7 @@ export default function WikiClient() {
             <div className="lg:col-span-1 space-y-6">
               <div className="bg-white/[0.02] border border-white/5 rounded-3xl p-6">
                 <h3 className="text-white font-bold mb-4 flex items-center gap-2">
-                  <Search className="w-4 h-4 text-blue-500" />
+                  <Search className="w-4 h-4 text-primary/90" />
                   Filtrer
                 </h3>
                 <input 
@@ -215,13 +215,13 @@ export default function WikiClient() {
                   placeholder="Rechercher..."
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 text-sm rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all mb-6"
+                  className="w-full px-4 py-2 text-sm rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all mb-6"
                 />
                 
                 <div className="space-y-1">
                   <button 
                     onClick={() => setSelectedCategory('all')}
-                    className={`w-full text-left px-4 py-2 rounded-xl text-sm transition-all ${selectedCategory === 'all' ? 'bg-blue-600/10 text-blue-400 font-bold' : 'text-white/40 hover:text-white/60'}`}
+                    className={`w-full text-left px-4 py-2 rounded-xl text-sm transition-all ${selectedCategory === 'all' ? 'bg-primary/10 text-blue-400 font-bold' : 'text-white/40 hover:text-white/60'}`}
                   >
                     Toutes les catégories
                   </button>
@@ -229,7 +229,7 @@ export default function WikiClient() {
                     <button 
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`w-full text-left px-4 py-2 rounded-xl text-sm transition-all ${selectedCategory === cat ? 'bg-blue-600/10 text-blue-400 font-bold' : 'text-white/40 hover:text-white/60'}`}
+                      className={`w-full text-left px-4 py-2 rounded-xl text-sm transition-all ${selectedCategory === cat ? 'bg-primary/10 text-blue-400 font-bold' : 'text-white/40 hover:text-white/60'}`}
                     >
                       {cat}
                     </button>
@@ -247,7 +247,7 @@ export default function WikiClient() {
                     <div className="flex flex-col items-center gap-1 bg-white/[0.03] rounded-2xl p-2 min-w-[3.5rem]">
                       <button 
                         onClick={() => handleVote(article.id, 1)}
-                        className={`p-1.5 rounded-lg transition-all ${article.user_vote === 1 ? 'text-blue-500 bg-blue-500/10' : 'text-white/20 hover:text-white/40'}`}
+                        className={`p-1.5 rounded-lg transition-all ${article.user_vote === 1 ? 'text-primary/90 bg-primary/10' : 'text-white/20 hover:text-white/40'}`}
                       >
                         <ThumbsUp className="w-5 h-5" />
                       </button>
@@ -265,7 +265,7 @@ export default function WikiClient() {
                     {/* Article Info */}
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 text-[10px] font-black uppercase tracking-widest">
+                        <span className="px-2 py-0.5 rounded-md bg-primary/10 text-blue-400 text-[10px] font-black uppercase tracking-widest">
                           {article.category}
                         </span>
                         <span className="text-[10px] text-white/20 flex items-center gap-1">
@@ -283,7 +283,7 @@ export default function WikiClient() {
                           </div>
                           <span className="text-xs text-white/30 font-medium">Par {article.author?.full_name || 'Anonyme'}</span>
                         </div>
-                        <button className="flex items-center gap-1 text-xs font-bold text-blue-500 hover:text-blue-400 transition-all">
+                        <button className="flex items-center gap-1 text-xs font-bold text-primary/90 hover:text-blue-400 transition-all">
                           Lire la suite
                           <ChevronRight className="w-4 h-4" />
                         </button>
@@ -307,3 +307,4 @@ export default function WikiClient() {
     </div>
   )
 }
+

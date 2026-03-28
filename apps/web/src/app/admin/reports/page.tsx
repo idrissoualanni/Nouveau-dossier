@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { Flag, Trash2, CheckCircle, AlertTriangle, Loader2, ChevronLeft, X } from 'lucide-react'
+import { Flag, Trash2, CheckCircle, AlertTriangle, Loader2, ChevronLeft, X as XIcon } from 'lucide-react'
 import Link from 'next/link'
 import AdminGuard from '@/components/AdminGuard'
 
@@ -49,7 +49,7 @@ export default function AdminReportsPage() {
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-slate-950 pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           
           <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
@@ -64,7 +64,7 @@ export default function AdminReportsPage() {
 
           {loading ? (
             <div className="flex justify-center py-20">
-              <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
+              <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
             </div>
           ) : (
             <div className="space-y-4">
@@ -98,7 +98,7 @@ export default function AdminReportsPage() {
                           onClick={() => resolveReport(report.id, 'dismissed')}
                           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 text-white/40 text-xs font-bold hover:bg-white/10 transition-all border border-white/10"
                         >
-                          <X className="w-4 h-4" /> Ignorer
+                          <XIcon className="w-4 h-4" /> Ignorer
                         </button>
                       </>
                     ) : (
@@ -126,3 +126,4 @@ export default function AdminReportsPage() {
     </AdminGuard>
   )
 }
+

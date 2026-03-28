@@ -7,7 +7,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import {
   Home, Search, MessageCircle, Plus, Users, ShoppingBag,
   Bell, User as UserIcon, LogOut, ChevronDown, Settings,
-  BookOpen, Briefcase, LayoutDashboard, Menu, X, Calendar as CalendarIcon, Compass, GraduationCap
+  BookOpen, Briefcase, LayoutDashboard, Menu, X as XIcon, Calendar as CalendarIcon, Compass, GraduationCap
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 const NotificationDropdown = dynamic(() => import('./NotificationDropdown'), {
@@ -22,7 +22,11 @@ interface UserProfile {
   avatar_url: string | null
 }
 
-export default function Navbar() {
+interface NavbarProps {
+  showAdminLink?: boolean
+}
+
+export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -106,17 +110,17 @@ export default function Navbar() {
   ]
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-2xl border-b border-white/5 supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
           <Link href={isLoggedIn ? '/feed' : '/'} className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
-              <span className="text-sm font-bold text-white">C</span>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-indigo-500 to-primary flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-primary/40 group-hover:scale-105 transition-all duration-300">
+              <span className="text-base font-black text-white italic tracking-tighter">C</span>
             </div>
-            <span className="text-lg font-bold text-white hidden sm:block">
-              Campus<span className="text-blue-400">Connect</span>
+            <span className="text-xl font-black text-white hidden sm:block tracking-tight">
+              Campus<span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-indigo-400">Connect</span>
             </span>
           </Link>
 
@@ -128,7 +132,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`flex items-center px-4 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
                   pathname === link.href
-                    ? 'bg-blue-600/15 text-blue-400'
+                    ? 'bg-primary/15 text-primary'
                     : 'text-white/50 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -154,13 +158,13 @@ export default function Navbar() {
                 </button>
                 
                 {exploreOpen && (
-                  <div className="absolute top-full left-0 mt-3 w-64 bg-slate-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up origin-top-left">
+                  <div className="absolute top-full left-0 mt-3 w-64 bg-background/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up origin-top-left ring-1 ring-white/5">
                     {exploreLinks.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
                         className={`flex items-center px-4 py-3 text-sm transition-all ${
-                          pathname === link.href ? 'text-blue-400 bg-blue-500/5 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
+                          pathname === link.href ? 'text-primary bg-primary/5 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
                         }`}
                       >
                         <span className="mr-3 p-1.5 rounded-lg bg-white/[0.03] border border-white/5">{link.icon}</span>
@@ -174,7 +178,7 @@ export default function Navbar() {
             
             {/* Publish Button for students */}
             {isLoggedIn && user?.role === 'student' && (
-               <Link href="/projects/new" className="flex items-center ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-600/20">
+               <Link href="/projects/new" className="flex items-center ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-primary hover:bg-primary/90 text-white transition-all shadow-lg shadow-primary/20">
                  <Plus className="w-5 h-5 mr-1.5" />
                  Publier
                </Link>
@@ -190,17 +194,17 @@ export default function Navbar() {
                 <div className="relative">
                   <button
                     onClick={() => setMenuOpen(!menuOpen)}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/5 transition-all duration-200"
+                    className="flex items-center gap-2 px-1.5 py-1.5 rounded-full hover:bg-white/5 transition-all duration-200 border border-transparent hover:border-white/5"
                   >
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-sm font-bold text-white">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center text-sm font-black text-white border border-white/10 shadow-inner">
                       {user?.full_name?.charAt(0)?.toUpperCase() || '?'}
                     </div>
-                    <span className="text-sm text-white/80 hidden sm:block">{user?.full_name || 'Profil'}</span>
+                    <span className="text-sm font-bold text-white/80 hidden lg:block">{user?.full_name || 'Profil'}</span>
                     <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {menuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up">
+                    <div className="absolute right-0 mt-2 w-60 bg-background/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up ring-1 ring-white/5">
                       <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                         <UserIcon className="w-4 h-4" /> Mon profil
                       </Link>
@@ -222,7 +226,7 @@ export default function Navbar() {
                 <Link href="/login" className="px-4 py-2 rounded-xl text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all">
                   Connexion
                 </Link>
-                <Link href="/signup" className="px-4 py-2 rounded-xl text-sm font-medium bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 shadow-lg shadow-blue-600/20 transition-all">
+                <Link href="/signup" className="px-4 py-2 rounded-xl text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all font-bold">
                   S&apos;inscrire
                 </Link>
               </div>
@@ -231,7 +235,7 @@ export default function Navbar() {
             {/* Mobile menu toggle */}
             {isLoggedIn && (
               <button className="md:hidden p-2 text-white/60 hover:text-white" onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {menuOpen ? <XIcon className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             )}
           </div>
@@ -247,7 +251,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                   pathname === link.href
-                    ? 'bg-blue-600/15 text-blue-400'
+                    ? 'bg-primary/15 text-primary'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -267,3 +271,4 @@ export default function Navbar() {
     </nav>
   )
 }
+

@@ -76,9 +76,9 @@ export default function NotificationDropdown() {
       case 'success': return <CheckCircle className="w-4 h-4 text-emerald-400" />
       case 'warning': return <AlertTriangle className="w-4 h-4 text-amber-400" />
       case 'error': return <X className="w-4 h-4 text-rose-400" />
-      case 'message': return <MessageCircle className="w-4 h-4 text-blue-400" />
-      case 'event': return <CalendarIcon className="w-4 h-4 text-indigo-400" />
-      default: return <Info className="w-4 h-4 text-blue-400" />
+      case 'message': return <MessageCircle className="w-4 h-4 text-primary" />
+      case 'event': return <CalendarIcon className="w-4 h-4 text-primary" />
+      default: return <Info className="w-4 h-4 text-primary" />
     }
   }
 
@@ -90,7 +90,7 @@ export default function NotificationDropdown() {
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-blue-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-slate-950">
+          <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-primary text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-background">
             {unreadCount}
           </span>
         )}
@@ -118,7 +118,7 @@ export default function NotificationDropdown() {
                   {notifications.map((n) => (
                     <div 
                       key={n.id} 
-                      className={`p-4 hover:bg-white/[0.02] transition-colors relative group ${!n.is_read ? 'bg-blue-500/5' : ''}`}
+                      className={`p-4 hover:bg-white/[0.02] transition-colors relative group ${!n.is_read ? 'bg-primary/5' : ''}`}
                     >
                       <div className="flex gap-3">
                         <div className="mt-0.5">{getIcon(n.type)}</div>
@@ -132,7 +132,7 @@ export default function NotificationDropdown() {
                       {!n.is_read && (
                         <button 
                           onClick={(e) => { e.stopPropagation(); markAsRead(n.id) }}
-                          className="absolute top-4 right-4 text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="absolute top-4 right-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity"
                           title="Marquer comme lu"
                         >
                           <Check className="w-4 h-4" />
@@ -157,3 +157,4 @@ export default function NotificationDropdown() {
     </div>
   )
 }
+

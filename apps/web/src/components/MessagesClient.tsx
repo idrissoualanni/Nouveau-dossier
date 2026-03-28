@@ -63,7 +63,7 @@ export default function MessagesClient() {
   if (loading) return null
 
   return (
-    <div className="min-h-screen bg-slate-950 pt-16 flex overflow-hidden">
+    <div className="min-h-screen bg-background pt-16 flex overflow-hidden">
       {/* Sidebar - Conversations List */}
       <div className={`w-full md:w-80 lg:w-96 flex-shrink-0 border-r border-white/5 bg-slate-900/40 ${activeTab ? 'hidden md:flex' : 'flex'} flex-col`}>
         <div className="p-6 border-b border-white/5">
@@ -86,10 +86,10 @@ export default function MessagesClient() {
                 key={conv.user_id}
                 onClick={() => setActiveTab(conv.user_id)}
                 className={`w-full p-4 flex items-center gap-4 hover:bg-white/5 transition-all text-left ${
-                  activeTab === conv.user_id ? 'bg-blue-600/10 border-r-2 border-blue-500' : ''
+                  activeTab === conv.user_id ? 'bg-primary/10 border-r-2 border-primary/90' : ''
                 }`}
               >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-lg font-bold text-white flex-shrink-0 shadow-lg shadow-blue-500/10">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center text-lg font-bold text-white flex-shrink-0 shadow-lg shadow-primary/10">
                   {conv.full_name?.charAt(0)?.toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -114,7 +114,7 @@ export default function MessagesClient() {
             onClose={() => setActiveTab(null)}
           />
         ) : (
-          <div className="flex-1 flex flex-col items-center justify-center p-12 text-center bg-slate-950/20">
+          <div className="flex-1 flex flex-col items-center justify-center p-12 text-center bg-background/20">
             <div className="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center mb-6">
               <MessageSquare className="w-10 h-10 text-white/20" />
             </div>
@@ -128,3 +128,4 @@ export default function MessagesClient() {
     </div>
   )
 }
+

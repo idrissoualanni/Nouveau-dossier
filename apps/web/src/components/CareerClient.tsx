@@ -111,7 +111,7 @@ export default function CareerClient() {
         {/* Header Section */}
         <div className="mb-12">
           <h1 className="text-4xl font-black text-white mb-4 tracking-tight">
-            Propulsez votre <span className="text-blue-500">Carrière</span>
+            Propulsez votre <span className="text-primary/90">Carrière</span>
           </h1>
           <p className="text-slate-400 text-lg max-w-2xl">
             Trouvez les meilleures opportunités de stages et d'emplois au sein du réseau CampusConnect.
@@ -127,7 +127,7 @@ export default function CareerClient() {
               placeholder="Rechercher un poste, une compétence..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-900/50 border border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all font-medium"
+              className="w-full bg-slate-900/50 border border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all font-medium"
             />
           </div>
           
@@ -138,7 +138,7 @@ export default function CareerClient() {
                 onClick={() => setTypeFilter(t)}
                 className={`px-6 py-2 rounded-xl text-sm font-bold transition-all ${
                   typeFilter === t 
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
+                  ? 'bg-primary text-white shadow-lg shadow-primary/20' 
                   : 'text-slate-500 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -160,11 +160,11 @@ export default function CareerClient() {
             {filteredOffers.map((offer) => (
               <div 
                 key={offer.id}
-                className="group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-blue-500/30 rounded-3xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/5"
+                className="group bg-slate-900/40 backdrop-blur-sm border border-slate-800 hover:border-primary/30 rounded-3xl p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5"
               >
                 <div className="flex justify-between items-start mb-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-xl font-black text-white shadow-xl shadow-blue-500/20">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-indigo-700 flex items-center justify-center text-xl font-black text-white shadow-xl shadow-primary/20">
                       {offer.users?.full_name?.charAt(0) || <Building2 />}
                     </div>
                     <div>
@@ -174,7 +174,7 @@ export default function CareerClient() {
                       </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-black uppercase tracking-widest">
+                  <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-blue-400 text-[10px] font-black uppercase tracking-widest">
                     {offer.type}
                   </span>
                 </div>
@@ -213,7 +213,7 @@ export default function CareerClient() {
                     <button
                       onClick={() => handleApply(offer.id)}
                       disabled={applying === offer.id}
-                      className="group/btn flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-blue-600/20 disabled:opacity-50"
+                      className="group/btn flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
                     >
                       {applying === offer.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -238,3 +238,4 @@ export default function CareerClient() {
     </div>
   )
 }
+

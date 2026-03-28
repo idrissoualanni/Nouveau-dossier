@@ -1,8 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { X, CheckCircle2, Loader2, CreditCard, Smartphone, ShieldCheck } from 'lucide-react'
-import Image from 'next/image'
+import { CheckCircle2, Loader2, Smartphone, ShieldCheck } from 'lucide-react'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
 
 interface PaymentSimulationProps {
   product: {
@@ -33,28 +39,19 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onClick={onClose} />
-      
-      {/* Modal */}
-      <div className="relative w-full max-w-md bg-slate-900 border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
-        
-        {/* Header */}
-        <div className="p-8 pb-4 flex justify-between items-center">
-          <h2 className="text-xl font-bold text-white">Finaliser l&apos;achat</h2>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-white/40 hover:text-white transition-all">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+    <Dialog open={true} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[425px] bg-slate-900 border-white/10 text-white rounded-[2.5rem]">
+        <DialogHeader className="p-4 pb-0 items-start">
+          <DialogTitle className="text-xl font-bold">Finaliser l&apos;achat</DialogTitle>
+        </DialogHeader>
 
-        <div className="px-8 pb-8">
+        <div className="p-4">
           {step === 'method' && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
                 <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">Article</span>
                 <p className="text-white font-medium truncate">{product.title}</p>
-                <p className="text-blue-400 font-black text-xl">{formatPrice(product.price_fcfa)}</p>
+                <p className="text-primary font-black text-xl">{formatPrice(product.price_fcfa)}</p>
               </div>
 
               <div className="space-y-3">
@@ -64,11 +61,11 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
                 <button 
                   onClick={() => setMethod('wave')}
                   className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                    method === 'wave' ? 'bg-blue-500/10 border-blue-500 text-blue-400' : 'bg-white/5 border-white/5 text-white/60 hover:bg-white/10'
+                    method === 'wave' ? 'bg-primary/10 border-primary text-primary' : 'bg-white/5 border-white/5 text-white/60 hover:bg-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center font-black text-white italic">W</div>
+                    <div className="w-10 h-10 rounded-xl bg-primary/90 flex items-center justify-center font-black text-white italic">W</div>
                     <span className="font-bold">Wave</span>
                   </div>
                   {method === 'wave' && <CheckCircle2 className="w-5 h-5" />}
@@ -89,13 +86,13 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
                 </button>
               </div>
 
-              <button 
+              <Button 
                 disabled={!method}
                 onClick={handlePay}
-                className="w-full py-4 rounded-2xl bg-blue-600 text-white font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20 disabled:opacity-50 disabled:shadow-none"
+                className="w-full py-6 rounded-2xl bg-primary text-white font-black uppercase tracking-widest hover:bg-primary/90 shadow-xl shadow-primary/20 disabled:opacity-50"
               >
                 Payer {formatPrice(product.price_fcfa)}
-              </button>
+              </Button>
 
               <div className="flex items-center justify-center gap-2 text-[10px] text-white/20 font-bold uppercase tracking-widest">
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -107,7 +104,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
           {step === 'processing' && (
             <div className="py-12 flex flex-col items-center justify-center text-center space-y-6">
               <div className="relative">
-                <Loader2 className="w-16 h-16 text-blue-500 animate-spin" />
+                <Loader2 className="w-16 h-16 text-primary animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <Smartphone className="w-6 h-6 text-white/40" />
                 </div>
@@ -123,8 +120,8 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
 
           {step === 'success' && (
             <div className="py-12 flex flex-col items-center justify-center text-center space-y-6 animate-fade-in-up">
-              <div className="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center">
-                <CheckCircle2 className="w-10 h-10 text-green-500" />
+              <div className="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                <CheckCircle2 className="w-10 h-10 text-emerald-500" />
               </div>
               <div>
                 <h3 className="text-2xl font-black text-white mb-2">Paiement Réussi !</h3>
@@ -135,7 +132,8 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }
+

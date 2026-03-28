@@ -101,7 +101,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           {/* Author info */}
           {showAuthor && project.users && (
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-xs font-bold text-white">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-sm shadow-primary/20">
                 {project.users.full_name?.charAt(0)?.toUpperCase()}
               </div>
               <div className="flex-1">
@@ -115,7 +115,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           )}
 
           {/* Title & Description */}
-          <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-blue-300 transition-colors line-clamp-1">
+          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
             {project.title}
           </h3>
           {project.description && (
@@ -130,7 +130,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
               {project.skills.slice(0, 3).map((skill, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-300/60 text-[10px] font-bold uppercase tracking-wider border border-blue-500/10"
+                  className="px-2 py-0.5 rounded-lg bg-primary/10 text-primary/80 text-[10px] font-bold uppercase tracking-wider border border-primary/10"
                 >
                   {skill}
                 </span>
@@ -157,7 +157,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
             <Link
               href={`/messages?user=${project.user_id}`}
-              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-blue-400 transition-all duration-200"
+              className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/30 hover:text-primary transition-all duration-200"
             >
               <MessageSquare className="w-4 h-4" /> Discuter
             </Link>
@@ -185,3 +185,4 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
     </>
   )
 }
+

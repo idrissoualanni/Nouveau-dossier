@@ -6,8 +6,8 @@ const features = [
     icon: Palette,
     title: 'Portfolio de projets',
     description: 'Publie tes travaux avec photos, vidéos et PDF. Montre tes compétences réelles au monde entier.',
-    color: 'from-blue-500/20 to-cyan-500/20',
-    border: 'border-blue-500/10',
+    color: 'from-primary/20 to-cyan-500/20',
+    border: 'border-primary/10',
     iconColor: 'text-blue-400',
   },
   {
@@ -46,7 +46,7 @@ const features = [
     icon: Rocket,
     title: 'Entrepreneuriat',
     description: 'Lance ta micro-boutique, trouve tes premiers clients et sois mis en avant.',
-    color: 'from-indigo-500/20 to-blue-500/20',
+    color: 'from-indigo-500/20 to-primary/20',
     border: 'border-indigo-500/10',
     iconColor: 'text-indigo-400',
   },
@@ -61,15 +61,15 @@ const stats = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-background via-blue-950 to-background overflow-hidden">
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-blue-600/8 blur-[150px] animate-float" />
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/8 blur-[150px] animate-float" />
         <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-indigo-500/8 blur-[130px] animate-float animation-delay-200" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm font-medium mb-8 animate-fade-in-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-blue-300 text-sm font-medium mb-8 animate-fade-in-up">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             Réseau social étudiant · Afrique francophone
           </div>
@@ -86,7 +86,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up animation-delay-600">
             <Link
               href="/signup"
-              className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg hover:from-blue-500 hover:to-indigo-500 shadow-2xl shadow-blue-600/25 hover:shadow-blue-500/40 transition-all duration-300 hover:-translate-y-0.5"
+              className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold text-lg hover:from-primary/90 hover:to-indigo-500 shadow-2xl shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-0.5"
             >
               Créer mon compte gratuitement
             </Link>
@@ -165,7 +165,7 @@ export default function HomePage() {
               { step: '03', title: 'Sois découvert', desc: 'Les entreprises et recruteurs te contactent directement.' },
             ].map((step, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/20 flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/20 flex items-center justify-center mx-auto mb-4">
                   <span className="text-blue-400 font-bold text-sm">{step.step}</span>
                 </div>
                 <h3 className="text-white font-semibold mb-2">{step.title}</h3>
@@ -179,7 +179,7 @@ export default function HomePage() {
       {/* CTA Section */}
       <section className="relative py-24 px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="bg-gradient-to-br from-blue-600/10 to-indigo-600/10 border border-blue-500/10 rounded-3xl p-12 backdrop-blur-sm">
+          <div className="bg-gradient-to-br from-primary/10 to-indigo-600/10 border border-primary/10 rounded-3xl p-12 backdrop-blur-sm">
             <TrendingUp className="w-10 h-10 text-blue-400 mx-auto mb-6" />
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
               Prêt(e) à te lancer ?
@@ -189,7 +189,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/signup"
-              className="inline-block px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-lg hover:from-blue-500 hover:to-indigo-500 shadow-2xl shadow-blue-600/25 transition-all duration-300 hover:-translate-y-0.5"
+              className="inline-block px-8 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-indigo-600 text-white font-semibold text-lg hover:from-primary/90 hover:to-indigo-500 shadow-2xl shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5"
             >
               Commencer maintenant
             </Link>
@@ -201,7 +201,7 @@ export default function HomePage() {
       <footer className="border-t border-white/5 py-8 px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center">
               <span className="text-xs font-bold text-white">C</span>
             </div>
             <span className="text-sm text-white/40">Campus Connect © 2026</span>
@@ -214,3 +214,4 @@ export default function HomePage() {
     </div>
   )
 }
+
