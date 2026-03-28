@@ -97,6 +97,38 @@ export default function CalendarClient() {
     })
   }
 
+  const handleExportICS = () => {
+    if (events.length === 0) return
+
+    let icsContent = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//CampusConnect//NONSGML v1.0//FR\n'
+    
+    events.forEach(event => {
+      const start = new Date(event.start_date).toISOString().replace(/-|:|\.\d+/g, '')
+      const end = new Date(event.end_date || event.start_date).toISOString().replace(/-|:|\.\d+/g, '')
+      
+      icsContent += 'BEGIN:VEVENT\n'
+      icsContent += `UID:${event.id}@campusconnect.com\n`
+      icsContent += `DTSTAMP:${start}\n`
+      icsContent += `DTSTART:${start}\n`
+      icsContent += `DTEND:${end}\n`
+      icsContent += `SUMMARY:${event.title}\n`
+      icsContent += `DESCRIPTION:${event.description || ''}\n`
+      icsContent += `LOCATION:${event.location || ''}\n`
+      icsContent += 'END:VEVENT\n'
+    })
+    
+    icsContent += 'END:VCALENDAR'
+    
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', 'campus-connect-agenda.ics')
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
@@ -111,6 +143,14 @@ export default function CalendarClient() {
 
         <div className="flex flex-wrap items-center gap-3">
           
+          <button 
+            onClick={handleExportICS}
+            className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white/60 hover:text-white rounded-xl text-sm font-bold border border-white/5 transition-all"
+          >
+            <CalendarIcon className="w-4 h-4" />
+            <span className="hidden sm:inline">Exporter .ics</span>
+          </button>
+
           <button 
             onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 transition-all"
@@ -213,4 +253,5 @@ export default function CalendarClient() {
     </div>
   )
 }
+
 

@@ -8,11 +8,13 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "clean": "turbo run clean && npx rimraf .turbo node_modules",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\""
   },
   "devDependencies": {
     "turbo": "latest",
     "prettier": "^3.0.0"
-  }
+  },
+  "packageManager": "npm@10.2.4"
 }

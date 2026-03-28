@@ -58,6 +58,7 @@ interface Profile {
   is_open_to_work: boolean
   is_entrepreneur: boolean
   reputation_points: number
+  streak_days: number
 }
 
 interface Badge {
@@ -457,6 +458,16 @@ export default function ProfileClient() {
   const isOwner = profile?.id === currentUserId
   const bannerGradient = getBannerClasses(profile?.banner_color || 'blue')
 
+  const getReputationTitle = (points: number) => {
+    if (points >= 1000) return { label: 'Légende du Campus', color: 'text-rose-400 bg-rose-500/10 border-rose-500/20' }
+    if (points >= 500) return { label: 'Mentor Élite', color: 'text-amber-400 bg-amber-500/10 border-amber-500/20' }
+    if (points >= 200) return { label: 'Expert', color: 'text-blue-400 bg-blue-500/10 border-blue-500/20' }
+    if (points >= 50) return { label: 'Contributeur', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' }
+    return { label: 'Novice', color: 'text-white/40 bg-white/5 border-white/10' }
+  }
+
+  const repTitle = getReputationTitle(profile?.reputation_points || 0)
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-blue-950/30 to-background pt-16 pb-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -565,9 +576,20 @@ export default function ProfileClient() {
               <span className="text-[10px] font-black uppercase tracking-widest text-white/20 bg-white/5 px-2.5 py-1 rounded-lg">
                 <span className="text-blue-400">{followersCount}</span> Abonnés
               </span>
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/20 bg-white/5 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+              <span className="text-[10px] font-black uppercase tracking-widest text-white/20 bg-white/5 px-2.5 py-1 rounded-lg flex items-center gap-1.5 ring-1 ring-white/5 transition-all hover:bg-white/10">
                 <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
                 <span className="text-amber-400">{profile?.reputation_points || 0}</span> Points
+              </span>
+
+              {profile?.streak_days > 0 && (
+                <span className="text-[10px] font-black uppercase tracking-widest text-white/20 bg-white/5 px-2.5 py-1 rounded-lg flex items-center gap-1.5 ring-1 ring-orange-500/20 transition-all hover:bg-orange-500/5 group/streak">
+                  <span className="text-lg group-hover/streak:animate-bounce transition-all">🔥</span>
+                  <span className="text-orange-400">{profile.streak_days}</span> Jours de série
+                </span>
+              )}
+
+              <span className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border ${repTitle.color}`}>
+                {repTitle.label}
               </span>
             </div>
             {profile?.major && (

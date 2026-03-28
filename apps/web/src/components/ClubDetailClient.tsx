@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2 } from 'lucide-react'
 import Link from 'next/link'
+import MapComponent from './MapComponent'
 
 interface Club {
   id: string
@@ -157,6 +158,21 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 <p className="text-white/60 leading-relaxed text-lg">
                   {club.description || "Ce club n'a pas encore ajouté de description détaillée. Contactez les administrateurs pour plus d'informations."}
                 </p>
+              </div>
+            </section>
+
+            <section>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-white">Localisation</h2>
+                <div className="px-3 py-1 rounded-full bg-white/5 border border-white/5 text-[10px] font-bold text-white/40 uppercase tracking-widest">Campus Principal</div>
+              </div>
+              <div className="h-[300px] w-full rounded-[2.5rem] overflow-hidden border border-white/5 shadow-2xl relative group">
+                <MapComponent 
+                  lat={4.0511} 
+                  lng={9.7679} 
+                  zoom={15} 
+                  message={`Retrouvez le club ${club.name} au campus !`} 
+                />
               </div>
             </section>
 
