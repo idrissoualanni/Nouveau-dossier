@@ -92,7 +92,7 @@ function getBannerClasses(colorId: string) {
   return found ? `${found.from} ${found.to}` : 'from-primary to-indigo-700'
 }
 
-export default function ProfileClient() {
+export default function ProfileClient({ targetUserId }: { targetUserId?: string }) {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [projects, setProjects] = useState<Project[]>([])
   const [editing, setEditing] = useState(false)
@@ -102,8 +102,9 @@ export default function ProfileClient() {
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   const [skillInput, setSkillInput] = useState('')
   const [saveSuccess, setSaveSuccess] = useState(false)
-  const [activeTab, setActiveTab] = useState<'projects' | 'documents' | 'requests' | 'agenda'>('projects')
+  const [activeTab, setActiveTab] = useState<'projects' | 'documents' | 'requests' | 'agenda' | 'clubs'>('projects')
   const [userDocs, setUserDocs] = useState<UserDocument[]>([])
+  const [userClubs, setUserClubs] = useState<any[]>([])
   const [helpRequests, setHelpRequests] = useState<any[]>([])
   const [docLoading, setDocLoading] = useState(false)
   const [isFollowing, setIsFollowing] = useState(false)
@@ -142,13 +143,18 @@ export default function ProfileClient() {
   useEffect(() => {
     const load = async () => {
       const { data: { user } } = await supabase.auth.getUser()
-      if (!user) { router.push('/login'); return }
-      setCurrentUserId(user.id)
+      setCurrentUserId(user?.id || null)
 
+      const profileId = targetUserId || user?.id
+      if (!profileId) { router.push('/login'); return }
+
+      const is_owner = profileId === user?.id
+
+      // Fetch Profile
       const { data } = await supabase
         .from('users')
         .select('*, is_entrepreneur')
-        .eq('id', user.id)
+        .eq('id', profileId)
         .single()
 
       if (data) {
@@ -168,19 +174,47 @@ export default function ProfileClient() {
       }
 
       // Determine if the current user is the owner of this profile
-      const isOwner = data?.id === user.id
+      // (Calculated in render)
 
       // Fetch user projects
-      const { data: projectsData, error: projectsError } = await supabase
+      const { data: projectsData } = await supabase
         .from('projects')
         .select('*, users(full_name, avatar_url, university)')
-        .eq('user_id', user.id)
+        .eq('user_id', profileId)
         .order('created_at', { ascending: false })
       
       if (projectsData) setProjects(projectsData as any)
 
+      // Initial check for follow status
+      if (user?.id && !is_owner) {
+        const { data: followData } = await supabase
+          .from('follows')
+          .select('*')
+          .eq('follower_id', user.id)
+          .eq('following_id', profileId)
+          .single()
+        setIsFollowing(!!followData)
+      }
+
+      // Fetch followers count
+      const { count: fCount } = await supabase
+        .from('follows')
+        .select('*', { count: 'exact', head: true })
+        .eq('following_id', profileId)
+      
+      setFollowersCount(fCount || 0)
+
+      // Fetch User's Clubs
+      const { data: clubsData } = await supabase
+        .from('club_members')
+        .select('id, status, clubs(id, name, description, university)')
+        .eq('user_id', profileId)
+        .eq('status', 'active')
+      
+      setUserClubs(clubsData?.map(m => m.clubs) || [])
+
       // Fetch help requests if owner
-      if (isOwner) {
+      if (is_owner) {
         const { data: requests } = await supabase
           .from('help_requests')
           .select(`
@@ -198,7 +232,7 @@ export default function ProfileClient() {
       const { data: docsData } = await supabase
         .from('user_documents')
         .select('*')
-        .eq('user_id', user.id)
+        .eq('user_id', profileId)
         .order('created_at', { ascending: false })
       
       setUserDocs(docsData || [])
@@ -207,7 +241,7 @@ export default function ProfileClient() {
       const { data: badgesData } = await supabase
         .from('user_badges')
         .select('*')
-        .eq('user_id', user.id)
+        .eq('user_id', profileId)
         .order('awarded_at', { ascending: false })
       
       setBadges(badgesData || [])
@@ -365,7 +399,7 @@ export default function ProfileClient() {
         .eq('following_id', profile.id)
       if (!error) {
         setIsFollowing(false)
-        setFollowersCount(prev => prev - 1)
+        setFollowersCount((prev: number) => prev - 1)
       }
     } else {
       const { error } = await supabase
@@ -376,7 +410,7 @@ export default function ProfileClient() {
         })
       if (!error) {
         setIsFollowing(true)
-        setFollowersCount(prev => prev + 1)
+        setFollowersCount((prev: number) => prev + 1)
         
         // Notify the user being followed
         await supabase.from('notifications').insert({
@@ -455,7 +489,15 @@ export default function ProfileClient() {
     )
   }
 
-  const isOwner = profile?.id === currentUserId
+  if (!profile) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-background via-blue-950/30 to-background pt-24 flex items-center justify-center">
+        <p className="text-white/40">Utilisateur non trouvé</p>
+      </div>
+    )
+  }
+
+  const isOwner = profile.id === currentUserId
   const bannerGradient = getBannerClasses(profile?.banner_color || 'blue')
 
   const getReputationTitle = (points: number) => {
@@ -581,7 +623,7 @@ export default function ProfileClient() {
                 <span className="text-amber-400">{profile?.reputation_points || 0}</span> Points
               </span>
 
-              {profile?.streak_days > 0 && (
+              {profile && profile.streak_days > 0 && (
                 <span className="text-[10px] font-black uppercase tracking-widest text-white/20 bg-white/5 px-2.5 py-1 rounded-lg flex items-center gap-1.5 ring-1 ring-orange-500/20 transition-all hover:bg-orange-500/5 group/streak">
                   <span className="text-lg group-hover/streak:animate-bounce transition-all">🔥</span>
                   <span className="text-orange-400">{profile.streak_days}</span> Jours de série
@@ -740,16 +782,31 @@ export default function ProfileClient() {
               <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
             )}
           </button>
+          
+          <button
+            onClick={() => setActiveTab('clubs')}
+            className={`px-6 py-2 text-sm font-semibold transition-all relative ${
+              activeTab === 'clubs' ? 'text-blue-400' : 'text-white/40 hover:text-white/60'
+            }`}
+          >
+            Clubs ({userClubs.length})
+            {activeTab === 'clubs' && (
+              <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary/90 rounded-full" />
+            )}
+          </button>
         </div>
         {/* Tab Content */}
         {activeTab === 'projects' ? (
           <div className="space-y-6">
-            {/* ... same projects rendering ... */}
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">Mes projets</h2>
-              <Link href="/projects/new" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white text-sm font-medium hover:from-primary/90 hover:to-indigo-500 shadow-lg shadow-primary/20 transition-all">
-                <Plus className="w-4 h-4" /> Nouveau projet
-              </Link>
+              <h2 className="text-lg font-semibold text-white">
+                {isOwner ? 'Mes projets' : `Projets de ${profile?.full_name?.split(' ')[0]}`}
+              </h2>
+              {isOwner && (
+                <Link href="/projects/new" className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white text-sm font-medium hover:from-primary/90 hover:to-indigo-500 shadow-lg shadow-primary/20 transition-all">
+                  <Plus className="w-4 h-4" /> Nouveau projet
+                </Link>
+              )}
             </div>
 
             {projects.length === 0 ? (
@@ -770,15 +827,18 @@ export default function ProfileClient() {
           </div>
         ) : activeTab === 'documents' ? (
           <div className="space-y-6">
-            {/* ... same documents rendering ... */}
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">Ma bibliothèque</h2>
-              <button 
-                onClick={() => setShowDocModal(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-sm font-medium hover:from-emerald-500 hover:to-teal-600 shadow-lg shadow-emerald-600/20 transition-all"
-              >
-                <Plus className="w-4 h-4" /> Partager un document
-              </button>
+              <h2 className="text-lg font-semibold text-white">
+                {isOwner ? 'Ma bibliothèque' : `Documents de ${profile?.full_name?.split(' ')[0]}`}
+              </h2>
+              {isOwner && (
+                <button 
+                  onClick={() => setShowDocModal(true)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-sm font-medium hover:from-emerald-500 hover:to-teal-600 shadow-lg shadow-emerald-600/20 transition-all"
+                >
+                  <Plus className="w-4 h-4" /> Partager un document
+                </button>
+              )}
             </div>
 
             {userDocs.length === 0 ? (
@@ -807,6 +867,49 @@ export default function ProfileClient() {
                       </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : activeTab === 'clubs' ? (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white">
+                {isOwner ? 'Mes Clubs' : `Clubs de ${profile?.full_name?.split(' ')[0]}`}
+              </h2>
+              {!isOwner && (
+                <Link href="/clubs" className="text-xs font-bold text-indigo-400 hover:text-indigo-300 uppercase tracking-widest flex items-center gap-1.5">
+                  Voir tous les clubs <ArrowRight className="w-3 h-3" />
+                </Link>
+              )}
+            </div>
+
+            {userClubs.length === 0 ? (
+              <div className="text-center py-16 bg-white/[0.02] border border-white/[0.05] rounded-2xl">
+                <Users className="w-12 h-12 text-white/10 mx-auto mb-3" />
+                <p className="text-white/40 mb-4">{isOwner ? "Vous n'avez rejoint aucun club" : `${profile?.full_name?.split(' ')[0]} n'est membre d'aucun club`}</p>
+                {isOwner && (
+                  <Link href="/clubs" className="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition-colors">
+                    <ArrowRight className="w-4 h-4 ml-2" /> Découvrir les clubs
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {userClubs.map((club) => (
+                  <Link 
+                    key={club.id} 
+                    href={`/clubs/${club.id}`}
+                    className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-indigo-500/30 transition-all group flex items-center gap-4"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-black shadow-lg shadow-indigo-500/10 group-hover:scale-110 transition-transform">
+                      {club.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors">{club.name}</h3>
+                      <p className="text-[10px] text-white/30 uppercase tracking-widest font-black">{club.university}</p>
+                    </div>
+                  </Link>
                 ))}
               </div>
             )}
