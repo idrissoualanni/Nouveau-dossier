@@ -8,6 +8,7 @@ import {
   Loader2, BadgeInfo
 } from 'lucide-react'
 import Link from 'next/link'
+import { sendEmail } from '@/app/actions/email-actions'
 
 interface JobOffer {
   id: string
@@ -99,11 +100,10 @@ export default function CareerClient() {
 
         // Notification Email par Resend
         if (offer.users?.email) {
-          import('@/app/actions/email-actions').then(m => {
-            m.sendEmail({
-              to: offer.users!.email!,
-              subject: `Nouvelle candidature pour ${offer.title}`,
-              html: `
+          sendEmail({
+            to: offer.users!.email!,
+            subject: `Nouvelle candidature pour ${offer.title}`,
+            html: `
                 <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
                   <h2 style="color: #6366f1;">Nouvelle Candidature !</h2>
                   <p>Un étudiant vient de postuler à votre offre d'emploi <strong>${offer.title}</strong> sur CampusConnect.</p>
@@ -113,7 +113,6 @@ export default function CareerClient() {
                   </a>
                 </div>
               `
-            })
           })
         }
       }

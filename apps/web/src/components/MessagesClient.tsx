@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useSearchParams } from 'next/navigation'
 import { Send, User as UserIcon, Loader2, MessageCircle, X } from 'lucide-react'
+import { notifyNewMessage } from '@/app/actions/email-actions'
 
 interface Message {
   id: string
@@ -174,7 +175,6 @@ export default function MessagesClient() {
       .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${contact.id}),and(sender_id.eq.${contact.id},receiver_id.eq.${currentUser.id})`)
       .order('created_at', { ascending: true })
 
-    if (data) Object.assign(messages, []) // Clear trick
     if (data) setMessages(data)
 
     // Marquer comme lus
@@ -205,9 +205,7 @@ export default function MessagesClient() {
 
       // Notification Email par Resend
       if (activeContact.email) {
-        import('@/app/actions/email-actions').then(m => {
-          m.notifyNewMessage(activeContact.email!, currentUser.user_metadata?.full_name || currentUser.email, payload.content)
-        })
+        notifyNewMessage(activeContact.email!, currentUser.user_metadata?.full_name || currentUser.email, payload.content)
       }
     }
     setSending(false)

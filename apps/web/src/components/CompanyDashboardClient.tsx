@@ -8,6 +8,7 @@ import {
   Loader2, Send, MapPin, Briefcase
 } from 'lucide-react'
 import Link from 'next/link'
+import { notifyApplicationUpdate } from '@/app/actions/email-actions'
 
 interface JobOffer {
   id: string
@@ -133,14 +134,12 @@ export default function CompanyDashboardClient() {
 
         // Notification Email par Resend
         if (app.users.email) {
-          import('@/app/actions/email-actions').then(m => {
-            m.notifyApplicationUpdate(
-              app.users.email, 
-              "CampusConnect Recruitment", // Idéalement le nom de l'entreprise
-              status,
-              offer.title
-            )
-          })
+          notifyApplicationUpdate(
+            app.users.email, 
+            "CampusConnect Recruitment", // Idéalement le nom de l'entreprise
+            status,
+            offer.title
+          )
         }
       }
     }
