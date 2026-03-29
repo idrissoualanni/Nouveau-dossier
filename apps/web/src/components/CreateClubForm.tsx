@@ -16,7 +16,8 @@ export default function CreateClubForm() {
   const [formData, setFormData] = useState({
     name: '',
     university: '',
-    description: ''
+    description: '',
+    allow_events: true
   })
 
   const supabase = createClient()
@@ -75,7 +76,8 @@ export default function CreateClubForm() {
           description: formData.description,
           avatar_url: logoUrl,
           created_by: user.id,
-          status: 'pending' // Admin must approve
+          status: 'pending', // Admin must approve
+          allow_events: formData.allow_events
         })
 
       if (error) throw error
@@ -190,6 +192,23 @@ export default function CreateClubForm() {
               onChange={e => setFormData({...formData, description: e.target.value})}
               className="w-full px-5 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
             />
+          </div>
+
+          {/* Events Toggle */}
+          <div className="flex items-center justify-between p-6 rounded-2xl bg-white/[0.02] border border-white/5">
+            <div>
+              <p className="text-sm font-bold text-white mb-1">Autoriser les événements</p>
+              <p className="text-[10px] text-white/40">Permettre au club d&apos;organiser des rencontres et réservations.</p>
+            </div>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input 
+                type="checkbox" 
+                className="sr-only peer" 
+                checked={formData.allow_events}
+                onChange={(e) => setFormData({...formData, allow_events: e.target.checked})}
+              />
+              <div className="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary shadow-lg border border-white/5"></div>
+            </label>
           </div>
 
           <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10">

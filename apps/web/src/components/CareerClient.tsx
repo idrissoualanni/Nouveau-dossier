@@ -22,6 +22,7 @@ interface JobOffer {
   users?: {
     full_name: string
     avatar_url: string | null
+    email?: string
   }
 }
 
@@ -54,7 +55,7 @@ export default function CareerClient() {
 
     let query = supabase
       .from('job_offers')
-      .select('*, users!job_offers_company_id_fkey(full_name, avatar_url)')
+      .select('*, users!job_offers_company_id_fkey(full_name, avatar_url, email)')
       .eq('active', true)
       .order('created_at', { ascending: false })
 
@@ -87,6 +88,7 @@ export default function CareerClient() {
       // Notify company
       const offer = offers.find(o => o.id === offerId)
       if (offer) {
+        // Notification Interne
         await supabase.from('notifications').insert({
           user_id: offer.company_id,
           title: 'Nouvelle candidature !',
@@ -94,6 +96,26 @@ export default function CareerClient() {
           type: 'info',
           link: '/companies/dashboard'
         })
+
+        // Notification Email par Resend
+        if (offer.users?.email) {
+          import('@/app/actions/email-actions').then(m => {
+            m.sendEmail({
+              to: offer.users!.email!,
+              subject: `Nouvelle candidature pour ${offer.title}`,
+              html: `
+                <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+                  <h2 style="color: #6366f1;">Nouvelle Candidature !</h2>
+                  <p>Un étudiant vient de postuler à votre offre d'emploi <strong>${offer.title}</strong> sur CampusConnect.</p>
+                  <p>Consultez votre dashboard pour voir son profil et prendre une décision.</p>
+                  <a href="https://campusconnect-beta.vercel.app/companies/dashboard" style="display:inline-block; background:#6366f1; color:white; padding:12px 25px; border-radius:8px; text-decoration:none; font-weight:bold;">
+                    Voir mon Dashboard
+                  </a>
+                </div>
+              `
+            })
+          })
+        }
       }
     }
     setApplying(null)

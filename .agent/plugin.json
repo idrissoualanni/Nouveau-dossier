@@ -1,0 +1,33 @@
+{
+  "name": "CampusConnectAIEperts",
+  "description": "Système d'experts IA pour Campus Connect (Sécurité, Design, Recherche).",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "agents": [
+    {
+      "name": "Sentinel",
+      "role": "Security Expert",
+      "path": "agents/SENTINEL.md"
+    },
+    {
+      "name": "Aura",
+      "role": "UX/UI Designer",
+      "path": "agents/AURA.md"
+    },
+    {
+      "name": "Atlas",
+      "role": "Web Researcher",
+      "path": "agents/ATLAS.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "SecurityAudit",
+      "path": "skills/SECURITY_AUDIT.md"
+    },
+    {
+       "name": "DesignReview",
+       "path": "skills/DESIGN_REVIEW.md"
+    }
+  ]
+}

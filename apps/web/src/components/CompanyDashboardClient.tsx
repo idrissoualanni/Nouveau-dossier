@@ -31,6 +31,7 @@ interface Application {
     avatar_url: string | null
     university: string | null
     major: string | null
+    email: string
   }
 }
 
@@ -75,7 +76,7 @@ export default function CompanyDashboardClient() {
       .from('job_applications')
       .select(`
         *,
-        users!job_applications_student_id_fkey(id, full_name, avatar_url, university, major)
+        users!job_applications_student_id_fkey(id, full_name, avatar_url, university, major, email)
       `)
       .in('offer_id', (offersData || []).map(o => o.id))
       .order('created_at', { ascending: false })
@@ -117,15 +118,30 @@ export default function CompanyDashboardClient() {
       
       // Notify student
       const app = applications.find(a => a.id === appId)
-      if (app) {
+      const offer = offers.find(o => o.id === app?.offer_id)
+      
+      if (app && offer) {
+        // Notification Interne
         await supabase.from('notifications').insert({
           user_id: app.users.id,
           title: status === 'accepted' ? 'Félicitations !' : 'Mise à jour candidature',
           content: status === 'accepted' 
-            ? `Votre candidature a été acceptée ! L'entreprise va vous contacter.`
-            : `Votre candidature a été refusée pour ce poste.`,
+            ? `Votre candidature pour "${offer.title}" a été acceptée ! L'entreprise va vous contacter.`
+            : `Votre candidature pour "${offer.title}" a été refusée.`,
           type: status === 'accepted' ? 'success' : 'info'
         })
+
+        // Notification Email par Resend
+        if (app.users.email) {
+          import('@/app/actions/email-actions').then(m => {
+            m.notifyApplicationUpdate(
+              app.users.email, 
+              "CampusConnect Recruitment", // Idéalement le nom de l'entreprise
+              status,
+              offer.title
+            )
+          })
+        }
       }
     }
   }

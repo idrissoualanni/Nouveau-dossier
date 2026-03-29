@@ -103,15 +103,14 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
       ? [
           { href: '/documents', label: 'Documents', icon: <BookOpen className="w-4 h-4" /> },
         ]
-      : [
-          { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
-          { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
-          { href: '/rooms', label: 'Coworking Virtuel', icon: <Video className="w-4 h-4 text-indigo-400" /> },
-          { href: '/tutoring', label: 'Tutorat Pair-à-Pair', icon: <GraduationCap className="w-4 h-4" /> },
-          { href: '/wiki', label: 'Wiki Campus', icon: <BookOpen className="w-4 h-4" /> },
-          { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
-          { href: '/careers', label: 'Carrière & Emplois', icon: <Briefcase className="w-4 h-4" /> },
-        ]
+        : [
+            { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
+            { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
+            { href: '/rooms', label: 'Coworking Virtuel', icon: <Video className="w-4 h-4 text-indigo-400" /> },
+            { href: '/tutoring', label: 'Tutorat Pair-à-Pair', icon: <GraduationCap className="w-4 h-4" /> },
+            { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
+            { href: '/careers', label: 'Carrière & Emplois', icon: <Briefcase className="w-4 h-4" /> },
+          ]
     : []
 
   const profileHref = user?.role === 'company' ? '/companies/profile' : '/profile'

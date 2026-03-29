@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2, UserPlus, UserMinus, Check } from 'lucide-react'
+import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2, UserPlus, UserMinus, Check, Settings } from 'lucide-react'
 import { toast } from 'sonner'
 import Link from 'next/link'
 import MapComponent from './MapComponent'
@@ -17,18 +17,30 @@ interface Club {
   created_by: string
   skills: string[] | null
   media_urls: string[] | null
+  allow_events: boolean
 }
 
 export default function ClubDetailClient({ clubId }: { clubId: string }) {
   const [club, setClub] = useState<Club | null>(null)
   const [loading, setLoading] = useState(true)
   const [isMember, setIsMember] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
+  const [memberStatus, setMemberStatus] = useState<string | null>(null)
   const [joining, setJoining] = useState(false)
+  const [activeTab, setActiveTab] = useState<'about' | 'announcements' | 'events'>('about')
+  const [announcements, setAnnouncements] = useState<any[]>([])
+  const [showAnnounceModal, setShowAnnounceModal] = useState(false)
+  const [announceTitle, setAnnounceTitle] = useState('')
+  const [announceContent, setAnnounceContent] = useState('')
+  const [postingAnnounce, setPostingAnnounce] = useState(false)
+  const [currentUser, setCurrentUser] = useState<any>(null)
   const supabase = createClient()
 
   useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => setCurrentUser(user))
     fetchClub()
     checkMembership()
+    fetchAnnouncements()
   }, [clubId])
 
   const fetchClub = async () => {
@@ -47,14 +59,60 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
+    if (club && club.created_by === user.id) {
+      setIsOwner(true)
+    }
+
     const { data } = await supabase
       .from('club_members')
-      .select('id')
+      .select('status')
       .eq('club_id', clubId)
       .eq('user_id', user.id)
       .maybeSingle()
     
-    if (data) setIsMember(true)
+    if (data) {
+      setIsMember(true)
+      setMemberStatus(data.status)
+    }
+  }
+
+  const fetchAnnouncements = async () => {
+    const { data } = await supabase
+      .from('club_announcements')
+      .select('*')
+      .eq('club_id', clubId)
+      .order('created_at', { ascending: false })
+    
+    if (data) setAnnouncements(data)
+  }
+
+  const handlePostAnnounce = async () => {
+    if (!announceContent) return
+    setPostingAnnounce(true)
+    const { data: { user } } = await supabase.auth.getUser()
+    
+    const { error } = await supabase
+      .from('club_announcements')
+      .insert({
+        club_id: clubId,
+        author_id: user?.id,
+        title: announceTitle,
+        content: announceContent
+      })
+    
+    if (!error) {
+      toast.success("Annonce publiée !")
+      setAnnounceTitle('')
+      setAnnounceContent('')
+      setShowAnnounceModal(false)
+      fetchAnnouncements()
+      
+      // Notify all members (via a simple broadcast if possible, or just standard notifications)
+      // In a real app, this would be a database trigger or an edge function task
+    } else {
+      toast.error("Erreur lors de la publication")
+    }
+    setPostingAnnounce(false)
   }
 
   const handleJoinLeave = async () => {
@@ -79,11 +137,16 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
     } else {
       const { error } = await supabase
         .from('club_members')
-        .insert({ club_id: clubId, user_id: user.id })
+        .insert({ 
+          club_id: clubId, 
+          user_id: user.id,
+          status: 'pending' 
+        })
       
       if (!error) {
         setIsMember(true)
-        toast.success("Bienvenue dans le club !")
+        setMemberStatus('pending')
+        toast.success("Demande d'adhésion envoyée !")
         
         // Notify club admin (optional but good)
         await supabase.from('notifications').insert({
@@ -162,15 +225,25 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               <button 
                 onClick={handleJoinLeave}
                 disabled={joining}
-                title={isMember ? "Quitter le club" : "Rejoindre le club"}
+                title={isMember ? (memberStatus === 'pending' ? "Demande en attente" : "Quitter le club") : "Rejoindre le club"}
                 className={`w-14 h-14 rounded-2xl font-bold transition-all shadow-xl flex items-center justify-center ${
                   isMember 
-                    ? 'bg-white/5 text-rose-400 border border-white/10 hover:bg-rose-500/10' 
+                    ? (memberStatus === 'pending' ? 'bg-amber-500/10 text-amber-500 border border-amber-500/20' : 'bg-white/5 text-rose-400 border border-white/10 hover:bg-rose-500/10' )
                     : 'bg-primary text-white hover:bg-primary/90 shadow-primary/20'
                 }`}
               >
-                {joining ? <Loader2 className="w-5 h-5 animate-spin" /> : isMember ? <UserMinus className="w-6 h-6" /> : <UserPlus className="w-6 h-6" />}
+                {joining ? <Loader2 className="w-5 h-5 animate-spin" /> : isMember ? (memberStatus === 'pending' ? <Check className="w-6 h-6 animate-pulse" /> : <UserMinus className="w-6 h-6" />) : <UserPlus className="w-6 h-6" />}
               </button>
+
+              {isOwner && (
+                <Link 
+                  href={`/clubs/${clubId}/manage`}
+                  className="w-14 h-14 rounded-2xl bg-white/5 text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-xl flex items-center justify-center group"
+                  title="Gérer le club"
+                >
+                  <Settings className="w-6 h-6 group-hover:rotate-90 transition-transform duration-500" />
+                </Link>
+              )}
               
               <button 
                 onClick={handleShare}
@@ -184,27 +257,86 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
         </div>
 
         {/* Content Tabs / Info */}
+        <div className="flex gap-4 border-b border-white/5 mb-8">
+          <button 
+            onClick={() => setActiveTab('about')}
+            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'about' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+          >
+            À propos
+            {activeTab === 'about' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
+          </button>
+          <button 
+            onClick={() => setActiveTab('announcements')}
+            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'announcements' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+          >
+            Annonces ({announcements.length})
+            {activeTab === 'announcements' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
+          </button>
+          {club.allow_events !== false && (
+            <button 
+              onClick={() => setActiveTab('events')}
+              className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'events' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+            >
+              Événements
+              {activeTab === 'events' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
+            </button>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2 space-y-12">
-            <section>
-              <h2 className="text-2xl font-bold text-white mb-6">À propos</h2>
-              <div className="prose prose-invert max-w-none">
-                <p className="text-white/60 leading-relaxed text-lg">
-                  {club.description || "Ce club n'a pas encore ajouté de description détaillée. Contactez les administrateurs pour plus d'informations."}
-                </p>
-              </div>
-            </section>
+            
+            {activeTab === 'about' ? (
+              <section>
+                <div className="prose prose-invert max-w-none">
+                  <p className="text-white/60 leading-relaxed text-lg">
+                    {club.description || "Ce club n'a pas encore ajouté de description détaillée."}
+                  </p>
+                </div>
+              </section>
+            ) : activeTab === 'announcements' ? (
+              <section className="space-y-6">
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="text-xl font-bold text-white">Annonces du club</h2>
+                  {currentUser && club.created_by === currentUser.id && (
+                     <button 
+                      onClick={() => setShowAnnounceModal(true)}
+                      className="px-4 py-2 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-all border border-primary/20"
+                    >
+                      Nouvelle annonce
+                    </button>
+                  )}
+                </div>
 
-            <section>
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-white">Actualités & Événements</h2>
-                <span className="text-xs text-white/20 font-medium">Bientôt disponible</span>
-              </div>
-              <div className="p-12 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
-                <Calendar className="w-12 h-12 text-white/5 mb-4" />
-                <p className="text-white/20">Aucun événement prévu pour le moment.</p>
-              </div>
-            </section>
+                {announcements.length === 0 ? (
+                  <div className="p-12 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
+                    <MessageSquare className="w-12 h-12 text-white/5 mb-4" />
+                    <p className="text-white/20">Aucune annonce pour le moment.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {announcements.map((announce) => (
+                      <div key={announce.id} className="p-6 rounded-3xl bg-white/[0.03] border border-white/5 hover:border-white/10 transition-all group">
+                        <div className="flex justify-between items-start mb-4">
+                          <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">{announce.title}</h3>
+                          <span className="text-[10px] font-black uppercase tracking-widest text-white/20">
+                            {new Date(announce.created_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <p className="text-white/60 text-sm leading-relaxed whitespace-pre-wrap">{announce.content}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            ) : (
+              <section>
+                <div className="p-12 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
+                  <Calendar className="w-12 h-12 text-white/5 mb-4" />
+                  <p className="text-white/20">La gestion des événements est en cours de déploiement.</p>
+                </div>
+              </section>
+            )}
           </div>
 
           <div className="space-y-8">
@@ -244,6 +376,52 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
         </div>
 
       </div>
+
+      {/* Announcements Modal */}
+      {showAnnounceModal && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
+          <div className="w-full max-w-lg bg-slate-900 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl">
+            <h2 className="text-2xl font-bold text-white mb-6">Nouvelle Annonce</h2>
+            <div className="space-y-4">
+              <div>
+                <label className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2 block">Titre (Optionnel)</label>
+                <input 
+                  type="text"
+                  value={announceTitle}
+                  onChange={(e) => setAnnounceTitle(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:border-primary/50 outline-none transition-all"
+                  placeholder="Ex: Réunion exceptionnelle"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2 block">Contenu</label>
+                <textarea 
+                  value={announceContent}
+                  onChange={(e) => setAnnounceContent(e.target.value)}
+                  rows={5}
+                  className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:border-primary/50 outline-none transition-all resize-none"
+                  placeholder="Écrivez votre annonce ici..."
+                />
+              </div>
+              <div className="flex gap-4 pt-4">
+                <button 
+                  onClick={() => setShowAnnounceModal(false)}
+                  className="flex-1 py-4 rounded-2xl bg-white/5 text-white font-bold hover:bg-white/10 transition-all"
+                >
+                  Annuler
+                </button>
+                <button 
+                  onClick={handlePostAnnounce}
+                  disabled={postingAnnounce || !announceContent}
+                  className="flex-1 py-4 rounded-2xl bg-primary text-white font-bold hover:bg-primary/90 transition-all disabled:opacity-50"
+                >
+                  {postingAnnounce ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : "Publier"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

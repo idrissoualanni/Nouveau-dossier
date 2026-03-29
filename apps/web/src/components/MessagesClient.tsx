@@ -18,6 +18,7 @@ interface Contact {
   id: string
   full_name: string
   avatar_url: string | null
+  email?: string
   lastMessage?: Message
 }
 
@@ -47,12 +48,12 @@ export default function MessagesClient() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
-  // Setup Realtime Subscription quand j'ai un activeContact
+  // Setup Realtime Subscription pour TOUS les messages entrants
   useEffect(() => {
-    if (!currentUser || !activeContact) return
+    if (!currentUser) return
 
     const channel = supabase
-      .channel(`chat_${activeContact.id}`)
+      .channel(`global_messages_${currentUser.id}`)
       .on('postgres_changes', { 
         event: 'INSERT', 
         schema: 'public', 
@@ -60,10 +61,24 @@ export default function MessagesClient() {
         filter: `receiver_id=eq.${currentUser.id}` 
       }, (payload) => {
         const newMsg = payload.new as Message
-        if (newMsg.sender_id === activeContact.id) {
+        
+        // Si c'est la conv active, on ajoute au flux
+        if (activeContact && newMsg.sender_id === activeContact.id) {
           setMessages(prev => [...prev, newMsg])
           markAsRead(activeContact.id)
         }
+        
+        // On met à jour la liste des contacts pour le "dernier message"
+        setContacts(prev => {
+          const updated = [...prev]
+          const contactIdx = updated.findIndex(c => c.id === newMsg.sender_id)
+          if (contactIdx !== -1) {
+            const contact = updated.splice(contactIdx, 1)[0]
+            contact.lastMessage = newMsg
+            return [contact, ...updated]
+          }
+          return updated
+        })
       })
       .subscribe()
 
@@ -97,7 +112,7 @@ export default function MessagesClient() {
           // Fetch le profil de l'autre
           const { data: profile } = await supabase
             .from('users')
-            .select('full_name, avatar_url')
+            .select('full_name, avatar_url, email')
             .eq('id', otherId)
             .single()
 
@@ -106,6 +121,7 @@ export default function MessagesClient() {
               id: otherId,
               full_name: profile.full_name,
               avatar_url: profile.avatar_url,
+              email: profile.email,
               lastMessage: msg
             })
           }
@@ -186,6 +202,13 @@ export default function MessagesClient() {
     if (!error && data) {
       setMessages([...messages, data])
       setNewMessage('')
+
+      // Notification Email par Resend
+      if (activeContact.email) {
+        import('@/app/actions/email-actions').then(m => {
+          m.notifyNewMessage(activeContact.email!, currentUser.user_metadata?.full_name || currentUser.email, payload.content)
+        })
+      }
     }
     setSending(false)
   }

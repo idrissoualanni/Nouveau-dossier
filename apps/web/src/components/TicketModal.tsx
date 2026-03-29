@@ -49,7 +49,7 @@ export default function TicketModal({ isOpen, onClose, event, userId }: TicketMo
       .select('*')
       .eq('event_id', event.id)
       .eq('user_id', userId)
-      .single()
+      .maybeSingle()
     
     setRegistration(data)
     setLoading(false)
@@ -91,7 +91,7 @@ END:VCALENDAR`
       .from('event_registrations')
       .insert({ event_id: event.id, user_id: userId })
       .select()
-      .single()
+      .maybeSingle()
     
     if (!error) {
       setRegistration(data)
