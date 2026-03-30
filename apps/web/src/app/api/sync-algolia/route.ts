@@ -1,12 +1,15 @@
 import { NextResponse } from 'next/server'
 import { algoliasearch } from 'algoliasearch'
 
-const client = algoliasearch(
-  process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || '',
-  process.env.ALGOLIA_ADMIN_KEY || ''
-)
-
 export async function POST(req: Request) {
+  // Initialisation DANS le handler pour éviter les crash build (env vars vides)
+  const appId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID
+  const apiKey = process.env.ALGOLIA_ADMIN_KEY
+  if (!appId || !apiKey) {
+    return NextResponse.json({ error: 'Algolia env vars missing' }, { status: 500 })
+  }
+  const client = algoliasearch(appId, apiKey)
+
   try {
     const payload = await req.json()
     const { table, record, type, old_record } = payload
