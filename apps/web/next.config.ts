@@ -34,10 +34,8 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Bypass Lint & Typecheck during Build (Force deploy)
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // Bypass Typecheck during Build (Force deploy)
+  // Note: ESLint is disabled via --no-lint flag in build script (Next.js 16+)
   typescript: {
     ignoreBuildErrors: true,
   },
