@@ -6,10 +6,9 @@ import { algoliasearch } from 'algoliasearch'
 import { Search, Loader2, X, FileText, User, Building } from 'lucide-react'
 
 // Initialize Algolia Client
-const client = algoliasearch(
-  process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || '',
-  process.env.NEXT_PUBLIC_ALGOLIA_SEARCH_KEY || ''
-)
+const appId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || ''
+const searchKey = process.env.NEXT_PUBLIC_ALGOLIA_SEARCH_KEY || ''
+const client = (appId && searchKey) ? algoliasearch(appId, searchKey) : null
 
 export default function SearchModal({ 
   isOpen, 
@@ -50,6 +49,12 @@ export default function SearchModal({
     const fetchSearch = async () => {
       setLoading(true)
       try {
+        if (!client) {
+          console.warn('Algolia Search n\'est pas configuré.')
+          setResults([])
+          return
+        }
+
         // Recherche multi-index dans l'index unique 'campus'
         const searchResults = await client.search({
           requests: [
