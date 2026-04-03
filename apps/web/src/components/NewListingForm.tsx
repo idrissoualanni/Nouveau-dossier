@@ -11,6 +11,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { toast } from 'sonner'
 
+import { uploadToCloudinary } from '@/lib/cloudinary'
+
 const PRODUCT_CATEGORIES = ['Livre', 'Meuble', 'Électronique', 'Vêtement', 'Nourriture', 'Autre']
 const SERVICE_CATEGORIES = ['Cours', 'Informatique', 'Autre']
 
@@ -60,36 +62,21 @@ export default function NewListingForm() {
     e.preventDefault()
     setLoading(true)
     
-    const sanitizeFilename = (name: string) => {
-      return name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9.-]/g, '_')
-    }
-
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Non connecté')
 
       const imageUrls: string[] = []
 
+      // Upload images to Cloudinary
       for (const file of images) {
-        const sanitizedName = sanitizeFilename(file.name)
-        const fileExt = sanitizedName.split('.').pop()
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${fileExt}`
-        const filePath = `${user.id}/${fileName}`
-
-        const { error: uploadError } = await supabase.storage
-          .from('marketplace-media')
-          .upload(filePath, file)
-
-        if (uploadError) throw uploadError
-
-        const { data: { publicUrl } } = supabase.storage
-          .from('marketplace-media')
-          .getPublicUrl(filePath)
-        
-        imageUrls.push(publicUrl)
+        try {
+          const publicUrl = await uploadToCloudinary(file, 'marketplace')
+          imageUrls.push(publicUrl)
+        } catch (uploadErr) {
+          console.error('Individual image upload failed:', uploadErr)
+          // Continue with other images if one fails, or could throw
+        }
       }
 
       const { error } = await supabase
@@ -112,9 +99,9 @@ export default function NewListingForm() {
       toast.success('Annonce publiée avec succès !')
       setSuccess(true)
       setTimeout(() => router.push('/marketplace'), 2000)
-    } catch (err) {
-      console.error('Error creating listing:', err)
-      toast.error('Erreur lors de la création de l\'annonce.')
+    } catch (err: any) {
+      console.error('Marketplace Upload Error:', err)
+      toast.error('Oups ! Un petit problème est survenu lors de la publication. Réessaye dans un instant.')
     } finally {
       setLoading(false)
     }

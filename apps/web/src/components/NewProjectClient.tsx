@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
-import { Rocket, AlertTriangle } from 'lucide-react'
+import { Rocket, AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { projectSchema } from '@/lib/validations'
+import { uploadToCloudinary } from '@/lib/cloudinary'
 import { toast } from 'sonner'
 
 export default function NewProjectClient() {
@@ -55,13 +56,6 @@ export default function NewProjectClient() {
     setLoading(true)
     setError(null)
     
-    const sanitizeFilename = (name: string) => {
-      return name
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9.-]/g, '_')
-    }
-
     try {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) throw new Error('Vous devez être connecté.')
@@ -77,22 +71,15 @@ export default function NewProjectClient() {
         throw new Error(validation.error.errors[0].message)
       }
 
-      // Upload files
+      // Upload files to Cloudinary
       const mediaUrls: string[] = []
       for (const file of files) {
-        const sanitizedName = sanitizeFilename(file.name)
-        const fileName = `${user.id}/${Date.now()}_${sanitizedName}`
-        const { error: uploadError } = await supabase.storage
-          .from('project-media')
-          .upload(fileName, file)
-
-        if (uploadError) throw new Error('Erreur lors de l\'upload: ' + uploadError.message)
-
-        const { data: urlData } = supabase.storage
-          .from('project-media')
-          .getPublicUrl(fileName)
-
-        mediaUrls.push(urlData.publicUrl)
+        try {
+          const publicUrl = await uploadToCloudinary(file, 'projects')
+          mediaUrls.push(publicUrl)
+        } catch (uploadErr: any) {
+          throw new Error('Erreur lors de l\'upload Cloudinary: ' + uploadErr.message)
+        }
       }
 
       // Create project

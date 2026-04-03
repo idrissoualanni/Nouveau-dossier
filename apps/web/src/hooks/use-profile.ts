@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { uploadToCloudinary } from '@/lib/cloudinary'
 
 export interface Profile {
   id: string
@@ -26,6 +27,7 @@ export interface Profile {
   reputation_points: number
   streak_days: number
   university: string | null
+  verified: boolean
 }
 
 export interface Project {
@@ -111,11 +113,16 @@ export function useProfile(targetUserId?: string) {
       setProjects((projectsData || []) as any)
 
       // Documents
-      const { data: docsData } = await supabase
+      let docsQuery = supabase
         .from('user_documents')
         .select('*')
         .eq('user_id', profileId)
-        .order('created_at', { ascending: false })
+
+      if (!isOwner) {
+        docsQuery = docsQuery.eq('is_public', true)
+      }
+
+      const { data: docsData } = await docsQuery.order('created_at', { ascending: false })
       setUserDocs(docsData || [])
 
       // Badges
@@ -212,7 +219,7 @@ export function useProfile(targetUserId?: string) {
           title: 'Nouveau follower !',
           content: `Un étudiant a commencé à vous suivre.`,
           type: 'info',
-          link: `/profile?id=${currentUserId}`
+          link: `/profile/${currentUserId}`
         })
       }
     } catch (error: any) {
@@ -247,19 +254,14 @@ export function useProfile(targetUserId?: string) {
     if (!currentUserId) return
     setAvatarUploading(true)
     try {
-      const ext = file.name.split('.').pop()
-      const path = `${currentUserId}/avatar.${ext}`
-      const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, { upsert: true })
-      if (uploadError) throw uploadError
-
-      const { data: { publicUrl } } = supabase.storage.from('avatars').getPublicUrl(path)
+      const publicUrl = await uploadToCloudinary(file, `profiles/${currentUserId}`)
       const { error: updateError } = await supabase.from('users').update({ avatar_url: publicUrl }).eq('id', currentUserId)
       if (updateError) throw updateError
 
       setProfile(prev => prev ? { ...prev, avatar_url: publicUrl } : prev)
-      toast.success("Avatar mis à jour !")
+      toast.success("Avatar mis à jour via Cloudinary !")
     } catch (error: any) {
-      toast.error("Erreur lors de l'upload: " + error.message)
+      toast.error("Erreur lors de l'upload Cloudinary: " + error.message)
     } finally {
       setAvatarUploading(false)
     }
@@ -269,11 +271,7 @@ export function useProfile(targetUserId?: string) {
     if (!profile) return
     setSaving(true)
     try {
-      const fileName = `${profile.id}/${Date.now()}-${file.name.replace(/[^a-z0-9]/gi, '_').toLowerCase()}`
-      const { error: uploadError } = await supabase.storage.from('user-banners').upload(fileName, file)
-      if (uploadError) throw uploadError
-
-      const { data: { publicUrl } } = supabase.storage.from('user-banners').getPublicUrl(fileName)
+      const publicUrl = await uploadToCloudinary(file, `banners/${profile.id}`)
       const { error: updateError } = await supabase.from('users').update({ banner_url: publicUrl }).eq('id', profile.id)
       if (updateError) throw updateError
 

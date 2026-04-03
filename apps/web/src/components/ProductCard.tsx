@@ -4,6 +4,7 @@ import { ShoppingBag, Clock, User, Heart, Gift, Wrench, Package, MessageCircle, 
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { getOptimizedUrl } from '@/lib/cloudinary'
 
 interface ProductProps {
   product: {
@@ -58,7 +59,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
       <div className="relative aspect-[4/3] bg-slate-900 overflow-hidden">
         {product.images && product.images[0] ? (
           <Image
-            src={product.images[0]}
+            src={getOptimizedUrl(product.images[0], 'feed')}
             alt={product.title}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -138,14 +139,17 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
 
       {/* Footer */}
       <div className="px-5 pb-5 flex items-center gap-2">
-        <div className="flex items-center gap-2 flex-1 min-w-0">
+        <Link 
+          href={`/marketplace/seller/${product.seller_id}`}
+          className="flex items-center gap-2 flex-1 min-w-0 hover:opacity-80 transition-opacity"
+        >
           <div className={`w-7 h-7 rounded-full flex items-center justify-center border text-xs ${
             isService ? 'bg-violet-500/10 border-violet-500/20 text-violet-400' : 'bg-primary/10 border-primary/15 text-primary'
           }`}>
             {isService ? <Wrench className="w-3.5 h-3.5" /> : <Package className="w-3.5 h-3.5" />}
           </div>
           <span className="text-xs text-white/30 truncate font-medium">Étudiant</span>
-        </div>
+        </Link>
 
         <Link 
           href={`/messages?userId=${product.seller_id}`}

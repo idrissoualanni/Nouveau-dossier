@@ -174,15 +174,25 @@ export default function ProfileHeader({
 
               {/* Stats & Actions */}
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-5 px-5 py-2.5 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="text-center">
-                    <div className="text-sm font-black text-white">{followersCount}</div>
-                    <div className="text-[8px] uppercase tracking-tighter text-white/20">Abonnés</div>
+                <div className="flex items-center gap-6 px-6 py-3 rounded-2xl bg-white/[0.04] border border-white/10 shadow-inner shadow-white/5">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                      <Users className="w-4 h-4 text-primary" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-base font-black text-white leading-tight">{followersCount}</span>
+                      <span className="text-[8px] font-bold uppercase tracking-widest text-white/20">Abonnés</span>
+                    </div>
                   </div>
-                  <div className="w-[1px] h-5 bg-white/10" />
-                  <div className="text-center">
-                    <div className="text-sm font-black text-white">{profile?.reputation_points || 0}</div>
-                    <div className="text-[8px] uppercase tracking-tighter text-white/20">Points</div>
+                  <div className="w-[1px] h-8 bg-white/10" />
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                      <Sparkles className="w-4 h-4 text-amber-500" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-base font-black text-white leading-tight">{profile?.reputation_points || 0}</span>
+                      <span className="text-[8px] font-bold uppercase tracking-widest text-white/20">Points</span>
+                    </div>
                   </div>
                 </div>
 

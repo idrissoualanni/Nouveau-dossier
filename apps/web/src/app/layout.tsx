@@ -30,6 +30,9 @@ export const viewport: Viewport = {
   userScalable: false,
 }
 
+import { CSPostHogProvider } from '@/components/PostHogProvider'
+import InstallPWA from '@/components/InstallPWA'
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,6 +41,12 @@ export default function RootLayout({
   return (
     <html lang="fr" className={cn("dark font-sans", geist.variable)}>
       <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Campus Connect" />
+        <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        
         {/* Google Analytics */}
         <Script 
           src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || 'G-XXXXXXXXXX'}`}
@@ -55,8 +64,11 @@ export default function RootLayout({
       <body className={`antialiased ${inter.className}`}>
         <script src="https://meet.jit.si/external_api.js" async></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-        <Navbar />
-        {children}
+        <CSPostHogProvider>
+          <Navbar />
+          {children}
+          <InstallPWA />
+        </CSPostHogProvider>
       </body>
     </html>
   )

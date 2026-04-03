@@ -2,14 +2,13 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ShoppingBag, Package, Plus, Gift } from 'lucide-react'
+import { ShoppingBag, Package, Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 
 interface MarketplaceHeaderProps {
   stats: {
     total: number
     services: number
-    free: number
   }
 }
 
@@ -43,9 +42,7 @@ export default function MarketplaceHeader({ stats }: MarketplaceHeaderProps) {
           <Badge variant="glass" className="rounded-2xl py-2 px-4 text-violet-400 bg-violet-500/5 border-violet-500/10 text-[10px] font-black uppercase tracking-widest">
             {stats.services} services proposés
           </Badge>
-          <Badge variant="glass" className="rounded-2xl py-2 px-4 text-emerald-400 bg-emerald-500/5 border-emerald-500/10 text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
-            <Gift className="w-3.5 h-3.5" /> {stats.free} dons gratuits
-          </Badge>
+
         </div>
       </div>
       

@@ -7,6 +7,7 @@ import { MessageSquare, Handshake, Share2, Loader2, Send } from 'lucide-react'
 import HelpRequestModal from './HelpRequestModal'
 import { toast } from 'sonner'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { getOptimizedUrl } from '@/lib/cloudinary'
 import { Badge } from '@/components/ui/badge'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
@@ -181,13 +182,13 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -4 }}
-        className="bg-white/[0.03] border border-white/[0.06] hover:border-white/10 rounded-[2rem] overflow-hidden transition-all duration-300 group h-full flex flex-col shadow-xl shadow-black/20"
+        className="bg-white/[0.03] border border-white/[0.06] hover:border-white/10 rounded-[1.5rem] overflow-hidden transition-all duration-300 group h-full flex flex-col shadow-xl shadow-black/20"
       >
         {/* Media preview */}
         {project.media_urls && project.media_urls.length > 0 && (
           <div className="aspect-video bg-slate-800/50 overflow-hidden relative">
             <img
-              src={project.media_urls[0]}
+              src={getOptimizedUrl(project.media_urls[0], 600)}
               alt={project.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
@@ -195,7 +196,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           </div>
         )}
 
-        <div className="p-6 flex-1 flex flex-col">
+        <div className="p-4 flex-1 flex flex-col">
           {/* Author info */}
           {showAuthor && project.users && (
             <Link href={`/profile/${project.user_id}`} className="flex items-center gap-3 mb-4 group/author">
@@ -216,35 +217,33 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           )}
 
           {/* Title & Description */}
-          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1 tracking-tight">
+          <h3 className="text-base font-bold text-white mb-1.5 group-hover:text-primary transition-colors line-clamp-1 tracking-tight">
             {project.title}
           </h3>
-          {project.description && (
-            <p className="text-sm text-white/40 leading-relaxed line-clamp-2 mb-6 flex-1">
+            <p className="text-[13px] text-white/40 leading-relaxed line-clamp-2 mb-4 flex-1">
               {project.description}
             </p>
-          )}
 
           {/* Skills tags */}
           {project.skills && project.skills.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-5">
-              {project.skills.slice(0, 3).map((skill, i) => (
+            <div className="flex flex-wrap gap-1 mb-4">
+              {project.skills.slice(0, 2).map((skill, i) => (
                 <Badge 
                   key={i} 
                   variant="glass" 
-                  className="px-2 py-0.5 rounded-lg text-[10px] lowercase tracking-wide"
+                  className="px-2 py-0.5 rounded-lg text-[9px] lowercase tracking-wide"
                 >
                   {skill}
                 </Badge>
               ))}
-              {project.skills.length > 3 && (
-                <span className="text-[10px] text-white/20 font-bold ml-1 self-center">+{project.skills.length - 3}</span>
+              {project.skills.length > 2 && (
+                <span className="text-[9px] text-white/20 font-bold ml-1 self-center">+{project.skills.length - 2}</span>
               )}
             </div>
           )}
 
           {/* Actions */}
-          <div className="flex items-center gap-4 pt-5 border-t border-white/5">
+          <div className="flex items-center gap-3 pt-4 border-t border-white/5">
             <button
               onClick={handleLike}
               className={cn(

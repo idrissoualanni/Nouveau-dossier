@@ -72,7 +72,7 @@ export default function FeedClient() {
 
   return (
     <div className="min-h-screen pt-16 sm:pt-24 pb-24 md:pb-12 px-3 sm:px-4 md:px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-[1600px] mx-auto">
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 gap-3">
@@ -108,8 +108,8 @@ export default function FeedClient() {
 
         {/* Projects grid */}
         {loading ? (
-          <div className="grid md:grid-cols-2 gap-6">
-            {[1, 2, 3, 4].map((i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            {[1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 animate-pulse">
                 <div className="h-40 bg-white/5 rounded-xl mb-4" />
                 <div className="h-4 bg-white/5 rounded w-3/4 mb-2" />
@@ -134,13 +134,13 @@ export default function FeedClient() {
             </a>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5 lg:gap-6">
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
               >
                 <ProjectCard project={project} />
               </motion.div>

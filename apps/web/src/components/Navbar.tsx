@@ -17,6 +17,8 @@ const NotificationDropdown = dynamic(() => import('./NotificationDropdown'), {
 })
 import SearchModal from './SearchModal'
 import { ROLE_LABELS } from '@/lib/constants'
+import { usePWA } from '@/hooks/use-pwa'
+import { Smartphone } from 'lucide-react'
 
 interface UserProfile {
   full_name: string
@@ -39,6 +41,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const supabase = createClient()
   const router = useRouter()
   const pathname = usePathname()
+  const { isInstallable, isInstalled, installApp } = usePWA()
 
   // Close Explorer on outside click
   useEffect(() => {
@@ -241,6 +244,16 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                     <Search className="w-4 h-4" />
                   </button>
 
+                  {isInstallable && !isInstalled && (
+                    <button 
+                      onClick={installApp}
+                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all animate-pulse shadow-lg shadow-primary/5"
+                    >
+                      <Smartphone className="w-3.5 h-3.5 text-primary" />
+                      Installer l&apos;App
+                    </button>
+                  )}
+
                   <NotificationDropdown />
 
                   {/* Profile menu - desktop */}
@@ -331,6 +344,18 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               </div>
               <span className="font-semibold text-sm">Rechercher</span>
             </button>
+
+            {isInstallable && !isInstalled && (
+              <button 
+                onClick={() => { setMenuOpen(false); installApp() }}
+                className="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all"
+              >
+                <div className="w-9 h-9 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Smartphone className="w-4 h-4" />
+                </div>
+                <span className="font-bold text-sm text-primary">Installer Campus Connect</span>
+              </button>
+            )}
 
             <p className="px-2 pt-4 pb-1 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Navigation</p>
             {primaryLinks.map((link) => (

@@ -88,7 +88,6 @@ export default function MarketplaceFilters({
                   isActive && "opacity-100"
                 )}>
                   {
-                    cat.id === 'free' ? stats.free :
                     cat.id === 'service' ? stats.services :
                     products.filter((p: any) => p.category === cat.id).length
                   }

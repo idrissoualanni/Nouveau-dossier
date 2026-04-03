@@ -40,8 +40,8 @@ export function useMarketplace() {
       if (error) throw error
       setProducts(data as Product[])
     } catch (error: any) {
-      toast.error("Erreur de chargement du Marketplace.")
-      console.error(error)
+      console.error("Marketplace Fetch Error:", error)
+      toast.error("Oups ! Impossible de charger les annonces pour le moment. Réessaie dans quelques secondes.")
     } finally {
       setLoading(false)
     }
@@ -58,8 +58,7 @@ export function useMarketplace() {
         p.description?.toLowerCase().includes(searchTerm.toLowerCase())
       
       let matchesFilter = true
-      if (activeFilter === 'free') matchesFilter = p.is_free || p.price_fcfa === 0
-      else if (activeFilter === 'service') matchesFilter = p.type === 'service'
+      if (activeFilter === 'service') matchesFilter = p.type === 'service'
       else if (activeFilter !== 'all') matchesFilter = p.category === activeFilter
       
       return matchesSearch && matchesFilter
@@ -69,7 +68,6 @@ export function useMarketplace() {
   const stats = useMemo(() => ({
     total: products.length,
     services: products.filter(p => p.type === 'service').length,
-    free: products.filter(p => p.is_free || p.price_fcfa === 0).length,
   }), [products])
 
   const handlePaymentSuccess = async (method: string) => {
@@ -93,7 +91,8 @@ export function useMarketplace() {
       toast.success("Achat réussi !")
       fetchProducts()
     } catch (err: any) {
-      toast.error("Erreur commande: " + err.message)
+      console.error("Marketplace Order Error:", err)
+      toast.error("La transaction n'a pas pu aboutir. Vérifie ta connexion et réessaie.")
     } finally {
       setSelectedProduct(null)
     }

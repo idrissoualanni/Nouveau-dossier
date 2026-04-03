@@ -34,21 +34,32 @@ Deno.serve(async (req) => {
     const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
     if (authError || !user) throw new Error('Unauthorized');
 
+    // Function to get or initialize the embedding pipeline lazily
+    const getPipeline = async () => {
+      if (!generateEmbedding) {
+        console.log("Initializing Xenova/all-MiniLM-L6-v2 pipeline...");
+        generateEmbedding = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
+          quantized: true, 
+        });
+        console.log("Pipeline initialized successfully.");
+      }
+      return generateEmbedding;
+    };
+
     const body = await req.json();
     const { action, text, sessionId, messages } = body;
+    console.log(`Action: ${action}, Session: ${sessionId || 'none'}`);
 
     // --- ACTION: EMBED_DOCUMENT ---
     if (action === 'embed_document') {
-      if (!generateEmbedding) {
-         generateEmbedding = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
-      }
-      
+      const embedder = await getPipeline();
       const texts = Array.isArray(text) ? text : [text];
       const embeddings = [];
       
+      console.log(`Embedding ${texts.length} chunks...`);
       for (const t of texts) {
         if (!t || t.trim() === '') continue;
-        const output = await generateEmbedding(t, { pooling: 'mean', normalize: true });
+        const output = await embedder(t, { pooling: 'mean', normalize: true });
         embeddings.push(Array.from(output.data));
       }
       
@@ -62,11 +73,9 @@ Deno.serve(async (req) => {
        const groqApiKey = Deno.env.get('GROQ_API_KEY');
        if (!groqApiKey) throw new Error("Missing GROQ_API_KEY");
 
-       // Vectorize user's latest query to find context Document
        let contextDocs = "";
        if (sessionId && messages && messages.length > 0) {
            const lastUserMsg = messages[messages.length - 1]?.content;
-           // Ensure it's text (if Array, it might be multimodal but we extract text)
            let extractedText = "";
            if (typeof lastUserMsg === 'string') {
                extractedText = lastUserMsg;
@@ -76,13 +85,10 @@ Deno.serve(async (req) => {
            }
 
            if (extractedText) {
-               if (!generateEmbedding) {
-                   generateEmbedding = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
-               }
-               const output = await generateEmbedding(extractedText, { pooling: 'mean', normalize: true });
+               const embedder = await getPipeline();
+               const output = await embedder(extractedText, { pooling: 'mean', normalize: true });
                const queryEmbedding = Array.from(output.data);
                
-               // Fetch matches
                const { data: matches } = await supabaseClient.rpc('match_document_vectors', {
                    query_embedding: queryEmbedding,
                    match_count: 5,
@@ -112,7 +118,7 @@ ${contextDocs ? "\n" + contextDocs : ""}`;
            model: 'llama-3.2-90b-vision-preview',
            messages: [
                { role: 'system', content: systemPrompt },
-               ...messages // Les messages formatés du frontend (texte et/ou image_url)
+               ...messages 
            ],
            max_tokens: 1024,
            temperature: 0.7,

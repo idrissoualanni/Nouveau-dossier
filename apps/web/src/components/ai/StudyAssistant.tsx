@@ -91,9 +91,11 @@ export default function StudyAssistant() {
         return { role: m.role as 'user'|'assistant', content, displayContent: typeof content === 'string' ? content : 'Message multimodal' };
       });
       if (formatted.length === 0) {
+          const firstMsg = "Bonjour ! Je suis Aura, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ?"
           formatted.push({
             role: 'assistant',
-            content: "Bonjour ! Je suis Aura, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ?"
+            content: firstMsg,
+            displayContent: firstMsg
           });
       }
       setMessages(formatted);
@@ -113,14 +115,13 @@ export default function StudyAssistant() {
     } else if (file.type === 'application/pdf') {
         setUploadedDocName(file.name);
         try {
-            // Lecture très basique du PDF (Normalement utilise pdfjs-dist ici)
-            // Pour l'instant, on extrait le texte brut ou on avertit qu'une lib est requise.
             setIsTyping(true);
-            const { getDocument } = await import('pdfjs-dist');
-            import('pdfjs-dist/build/pdf.worker.mjs'); // Configure worker
+            const pdfjs = await import('pdfjs-dist');
+            // @ts-ignore - resolve worker path
+            pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
             const arrayBuffer = await file.arrayBuffer();
-            const pdf = await getDocument({ data: arrayBuffer }).promise;
+            const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
             
             let fullText = "";
             for (let i = 1; i <= pdf.numPages; i++) {
@@ -237,9 +238,9 @@ export default function StudyAssistant() {
             content: assistantReplyContent
         });
         
-    } catch (e) {
-        console.error(e);
-        alert("Une erreur est survenue lors de la communication avec le tuteur.");
+    } catch (e: any) {
+        console.error("Internal AI Error:", e);
+        alert("Aura prend un court instant pour réfléchir. Si le problème persiste, n'hésite pas à rafraîchir la page ou à revenir plus tard.");
     } finally {
         setIsTyping(false);
     }
