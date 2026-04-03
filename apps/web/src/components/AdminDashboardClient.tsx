@@ -215,46 +215,7 @@ export default function AdminDashboardClient() {
               </div>
            </Link>
 
-           {/* API Integrations Panel */}
-           <h4 className="text-[10px] font-black text-white/10 uppercase tracking-[0.2em] ml-6 mb-4 mt-8">Intégrations API</h4>
-           
-           <div className="flex flex-col gap-3">
-             <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
-                <div>
-                  <div className="text-sm font-bold text-white flex items-center gap-2">
-                    Algolia {apiStatus.algolia ? <Check className="w-3 h-3 text-emerald-400" /> : <Loader2 className="w-3 h-3 text-red-400" />}
-                  </div>
-                  <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest leading-tight mt-1">
-                    Moteur de recherche
-                  </div>
-                </div>
-                <button 
-                  onClick={handleSyncAlgolia}
-                  disabled={!apiStatus.algolia || syncingAlgolia}
-                  className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50"
-                 >
-                   {syncingAlgolia ? 'Sync...' : 'Synchroniser'}
-                </button>
-             </div>
 
-             <div className="p-5 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
-                <div>
-                  <div className="text-sm font-bold text-white flex items-center gap-2">
-                    Resend {apiStatus.resend ? <Check className="w-3 h-3 text-emerald-400" /> : <Loader2 className="w-3 h-3 text-red-400" />}
-                  </div>
-                  <div className="text-[10px] text-white/40 font-bold uppercase tracking-widest leading-tight mt-1">
-                    Envoi d&apos;emails
-                  </div>
-                </div>
-                <button 
-                  onClick={handleTestResend}
-                  disabled={!apiStatus.resend || testingResend}
-                  className="px-3 py-1.5 rounded-full bg-primary/10 text-blue-400 hover:bg-primary/20 text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-50 border border-primary/20"
-                 >
-                   {testingResend ? 'Envoi...' : 'Tester'}
-                </button>
-             </div>
-           </div>
         </div>
       </div>
     </div>

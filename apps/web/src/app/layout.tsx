@@ -1,8 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Geist } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
-import 'leaflet/dist/leaflet.css'
 import Navbar from '@/components/Navbar'
 import { cn } from "@/lib/utils";
 
@@ -22,6 +21,13 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.ico',
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default function RootLayout({

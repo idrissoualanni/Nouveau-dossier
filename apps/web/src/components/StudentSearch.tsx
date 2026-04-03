@@ -39,26 +39,47 @@ export default function StudentSearch() {
 
   const fetchStudents = async () => {
     setLoading(true)
-    // Fetch students with their projects
-    const { data, error } = await supabase
-      .from('users')
-      .select(`
-        id, 
-        full_name, 
-        university, 
-        bio, 
-        avatar_url,
-        role,
-        projects (id, title, skills)
-      `)
-      .eq('role', 'student')
-    
-    if (error) {
+    try {
+      // Fetch users
+      const { data: usersData, error: usersError } = await supabase
+        .from('users')
+        .select('id, full_name, university, bio, avatar_url, role')
+        .eq('role', 'student')
+      
+      if (usersError) throw usersError
+
+      // Fetch projects for these users
+      const userIds = usersData?.map(u => u.id) || []
+      
+      let projectsData: any[] = []
+      if (userIds.length > 0) {
+        const { data: pData, error: pError } = await supabase
+          .from('projects')
+          .select('id, title, skills, user_id')
+          .in('user_id', userIds)
+        
+        if (!pError && pData) {
+          projectsData = pData
+        }
+      }
+
+      // Combine
+      if (usersData) {
+        const combined = usersData.map(u => ({
+          ...u,
+          projects: projectsData.filter(p => p.user_id === u.id).map(p => ({
+            id: p.id,
+            title: p.title,
+            skills: p.skills || []
+          }))
+        }))
+        setStudents(combined as unknown as Student[])
+      }
+    } catch (error) {
       console.error('Error fetching students:', error)
-    } else if (data) {
-      setStudents(data as unknown as Student[])
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   const handleContactClick = (student: Student) => {

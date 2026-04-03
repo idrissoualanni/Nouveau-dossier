@@ -19,6 +19,11 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        glass: "bg-white/5 backdrop-blur-md border-white/10 text-white/80 hover:bg-white/10 hover:text-white",
+        "glass-blue": "bg-primary/10 backdrop-blur-md border-primary/20 text-blue-300 hover:bg-primary/20",
+        "glass-emerald": "bg-emerald-500/10 backdrop-blur-md border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20",
+        "glass-amber": "bg-amber-500/10 backdrop-blur-md border-amber-500/20 text-amber-400 hover:bg-amber-500/20",
+        "glass-rose": "bg-rose-500/10 backdrop-blur-md border-rose-500/20 text-rose-400 hover:bg-rose-500/20",
       },
     },
     defaultVariants: {

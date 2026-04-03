@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import ProjectCard from '@/components/ProjectCard'
 import { Clock, Flame, Inbox, Plus, Users } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 interface Project {
   id: string
@@ -70,33 +71,33 @@ export default function FeedClient() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen pt-16 sm:pt-24 pb-24 md:pb-12 px-3 sm:px-4 md:px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-white">Feed des projets</h1>
-            <p className="text-sm text-white/30 mt-1">Découvre ce que créent les étudiants</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-white">Feed des projets</h1>
+            <p className="text-xs sm:text-sm text-white/30 mt-1">Découvre ce que créent les étudiants</p>
           </div>
 
-          {/* Filters */}
-          <div className="flex gap-2">
+          {/* Filters - scrollable on mobile */}
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 -mx-1 px-1">
             {[
-              { key: 'recent', label: 'Récents', icon: <Clock className="w-3.5 h-3.5" /> },
-              { key: 'popular', label: 'Populaires', icon: <Flame className="w-3.5 h-3.5" /> },
-              { key: 'following', label: 'Mon Réseau', icon: <Users className="w-3.5 h-3.5" /> },
+              { key: 'recent', label: 'Récents', icon: <Clock className="w-3 h-3" /> },
+              { key: 'popular', label: 'Populaires', icon: <Flame className="w-3 h-3" /> },
+              { key: 'following', label: 'Réseau', icon: <Users className="w-3 h-3" /> },
             ].map((f) => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key as any)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
                   filter === f.key
                     ? 'bg-primary/15 text-primary border border-primary/20 shadow-lg shadow-primary/5'
                     : 'bg-white/5 text-white/40 hover:text-white/60 border border-white/5'
                 }`}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {f.icon}
                   {f.label}
                 </div>
@@ -133,9 +134,16 @@ export default function FeedClient() {
             </a>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+              >
+                <ProjectCard project={project} />
+              </motion.div>
             ))}
           </div>
         )}

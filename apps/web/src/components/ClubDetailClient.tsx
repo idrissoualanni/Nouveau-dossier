@@ -162,8 +162,12 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
 
   const handleShare = () => {
     const url = window.location.href
-    navigator.clipboard.writeText(url)
-    toast.success("Lien du club copié !")
+    if (navigator.share) {
+      navigator.share({ title: club?.name || 'Club', url }).catch(console.error)
+    } else {
+      navigator.clipboard.writeText(url)
+      toast.success("Lien du club copié !")
+    }
   }
 
   if (loading) {
@@ -365,12 +369,21 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 <p className="text-xs text-blue-200/40 leading-relaxed mb-6">
                   Le chat interne du club permet de coordonner les activités et de discuter entre membres.
                 </p>
-                <button 
-                  disabled={!isMember}
-                  className="w-full py-3 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                   Ouvrir le chat
-                </button>
+                {isMember ? (
+                  <Link 
+                    href="/messages"
+                    className="w-full py-3 rounded-xl bg-primary text-white text-xs font-bold flex items-center justify-center hover:bg-primary/90 transition-all"
+                  >
+                     Ouvrir le chat
+                  </Link>
+                ) : (
+                  <button 
+                    disabled
+                    className="w-full py-3 rounded-xl bg-primary text-white text-xs font-bold opacity-50 cursor-not-allowed"
+                  >
+                     Ouvrir le chat
+                  </button>
+                )}
              </div>
           </div>
         </div>

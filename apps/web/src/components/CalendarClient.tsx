@@ -46,7 +46,18 @@ export default function CalendarClient() {
       if (user) {
         setCurrentUserId(user.id)
         const { data: userData } = await supabase.from('users').select('role').eq('id', user.id).single()
-        if (userData) setUserRole(userData.role)
+        
+        // Check if user is owner of any club
+        const { data: clubs } = await supabase.from('clubs').select('id').eq('created_by', user.id)
+        const isClubOwner = clubs && clubs.length > 0
+        
+        if (userData) {
+          if (isClubOwner && userData.role !== 'admin') {
+            setUserRole('club_admin')
+          } else {
+            setUserRole(userData.role)
+          }
+        }
       }
     }
     checkUser()

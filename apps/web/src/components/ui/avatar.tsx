@@ -8,16 +8,20 @@ import { cn } from "@/lib/utils"
 function Avatar({
   className,
   size = "default",
+  variant = "circular",
   ...props
 }: AvatarPrimitive.Root.Props & {
-  size?: "default" | "sm" | "lg"
+  size?: "default" | "sm" | "lg" | "xl" | "2xl"
+  variant?: "circular" | "square"
 }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
+        "group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten shadow-sm",
+        variant === "circular" ? "rounded-full after:rounded-full" : "rounded-2xl after:rounded-2xl",
+        "data-[size=sm]:size-6 data-[size=default]:size-8 data-[size=lg]:size-10 data-[size=xl]:size-16 data-[size=2xl]:size-24 sm:data-[size=2xl]:size-28",
         className
       )}
       {...props}

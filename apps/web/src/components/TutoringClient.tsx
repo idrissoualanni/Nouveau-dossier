@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { GraduationCap, Search, Plus, Calendar, Clock, CheckCircle2, XCircle, Loader2, MessageCircle, Video } from 'lucide-react'
+import { GraduationCap, Search, Plus, Calendar, Clock, CheckCircle2, XCircle, Loader2, MessageCircle, Video, Bot } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import JitsiMeeting from './JitsiMeeting'
@@ -141,8 +141,14 @@ export default function TutoringClient() {
             <p className="text-white/40 mt-1">Apprenez de vos pairs ou partagez votre savoir pour gagner de la réputation.</p>
           </div>
           
-          <div className="flex gap-2 p-1 bg-white/5 rounded-2xl border border-white/5">
-            <button 
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/ai-tutor" className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 border border-white/10 hover:border-white/20 transition-all flex items-center gap-2">
+              <Bot className="w-4 h-4" />
+              IA Aura
+            </Link>
+
+            <div className="flex gap-2 p-1 bg-white/5 rounded-2xl border border-white/5 hidden sm:flex">
+              <button 
               onClick={() => setActiveTab('browse')}
               className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${activeTab === 'browse' ? 'bg-primary text-white shadow-lg' : 'text-white/40 hover:text-white/60'}`}
             >
@@ -162,8 +168,9 @@ export default function TutoringClient() {
             </button>
           </div>
         </div>
+      </div>
 
-        {activeTab === 'browse' && (
+      {activeTab === 'browse' && (
           <div className="space-y-8">
             {/* Search */}
             <div className="relative max-w-md">

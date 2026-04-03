@@ -1,6 +1,0 @@
-﻿src/app/actions/integrations.ts(4,8): error TS2613: Module '"C:/Users/hp/Desktop/Campus connect/node_modules/algoliasearch/dist/browser"' has no default export. Did you mean to use 'import { algoliasearch } from "C:/Users/hp/Desktop/Campus connect/node_modules/algoliasearch/dist/browser"' instead?
-src/app/admin/reports/page.tsx(101,28): error TS2304: Cannot find name 'X'.
-src/app/careers/page.tsx(7,15): error TS2322: Type '{ showAdminLink: boolean; }' is not assignable to type 'IntrinsicAttributes'.
-  Property 'showAdminLink' does not exist on type 'IntrinsicAttributes'.
-src/app/companies/dashboard/page.tsx(7,15): error TS2322: Type '{ showAdminLink: boolean; }' is not assignable to type 'IntrinsicAttributes'.
-  Property 'showAdminLink' does not exist on type 'IntrinsicAttributes'.

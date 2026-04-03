@@ -6,6 +6,10 @@ import Link from 'next/link'
 import { MessageSquare, Handshake, Share2, Loader2, Send } from 'lucide-react'
 import HelpRequestModal from './HelpRequestModal'
 import { toast } from 'sonner'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { motion, AnimatePresence } from 'framer-motion'
+import { cn } from '@/lib/utils'
 
 interface Project {
   id: string
@@ -173,41 +177,50 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
   return (
     <>
-      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden hover:border-white/10 transition-all duration-300 group h-full flex flex-col">
+      <motion.div 
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -4 }}
+        className="bg-white/[0.03] border border-white/[0.06] hover:border-white/10 rounded-[2rem] overflow-hidden transition-all duration-300 group h-full flex flex-col shadow-xl shadow-black/20"
+      >
         {/* Media preview */}
         {project.media_urls && project.media_urls.length > 0 && (
-          <div className="aspect-video bg-slate-800/50 overflow-hidden">
+          <div className="aspect-video bg-slate-800/50 overflow-hidden relative">
             <img
               src={project.media_urls[0]}
               alt={project.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </div>
         )}
 
-        <div className="p-5 flex-1 flex flex-col">
+        <div className="p-6 flex-1 flex flex-col">
           {/* Author info */}
           {showAuthor && project.users && (
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-sm shadow-primary/20">
-                {project.users.full_name?.charAt(0)?.toUpperCase()}
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-white/80 line-clamp-1">{project.users.full_name}</p>
+            <Link href={`/profile/${project.user_id}`} className="flex items-center gap-3 mb-4 group/author">
+              <Avatar size="sm" className="ring-2 ring-transparent group-hover/author:ring-primary/50 transition-all shadow-sm shadow-primary/20">
+                {project.users.avatar_url && <AvatarImage src={project.users.avatar_url} />}
+                <AvatarFallback className="bg-gradient-to-br from-primary to-indigo-600 text-[10px] font-bold text-white">
+                  {project.users.full_name?.charAt(0)?.toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-white/80 line-clamp-1 group-hover/author:text-primary transition-colors leading-none mb-0.5">{project.users.full_name}</p>
                 {project.users.university && (
-                  <p className="text-[10px] text-white/30 uppercase tracking-wider">{project.users.university}</p>
+                  <p className="text-[10px] text-white/30 uppercase tracking-wider leading-none">{project.users.university}</p>
                 )}
               </div>
-              <span className="text-[10px] text-white/20 font-medium">{timeAgo(project.created_at)}</span>
-            </div>
+              <span className="text-[10px] text-white/20 font-medium whitespace-nowrap">{timeAgo(project.created_at)}</span>
+            </Link>
           )}
 
           {/* Title & Description */}
-          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1">
+          <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors line-clamp-1 tracking-tight">
             {project.title}
           </h3>
           {project.description && (
-            <p className="text-sm text-white/40 leading-relaxed line-clamp-2 mb-4 flex-1">
+            <p className="text-sm text-white/40 leading-relaxed line-clamp-2 mb-6 flex-1">
               {project.description}
             </p>
           )}
@@ -216,28 +229,30 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           {project.skills && project.skills.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-5">
               {project.skills.slice(0, 3).map((skill, i) => (
-                <span
-                  key={i}
-                  className="px-2 py-0.5 rounded-lg bg-primary/10 text-primary/80 text-[10px] font-bold uppercase tracking-wider border border-primary/10"
+                <Badge 
+                  key={i} 
+                  variant="glass" 
+                  className="px-2 py-0.5 rounded-lg text-[10px] lowercase tracking-wide"
                 >
                   {skill}
-                </span>
+                </Badge>
               ))}
               {project.skills.length > 3 && (
-                <span className="text-[10px] text-white/20 font-bold ml-1">+{project.skills.length - 3}</span>
+                <span className="text-[10px] text-white/20 font-bold ml-1 self-center">+{project.skills.length - 3}</span>
               )}
             </div>
           )}
 
           {/* Actions */}
-          <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+          <div className="flex items-center gap-4 pt-5 border-t border-white/5">
             <button
               onClick={handleLike}
-              className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
+              className={cn(
+                "flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300",
                 liked ? 'text-rose-400' : 'text-white/30 hover:text-rose-400'
-              }`}
+              )}
             >
-              <svg className="w-4 h-4" fill={liked ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={liked ? 0 : 2}>
+              <svg className="w-4.5 h-4.5" fill={liked ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={liked ? 0 : 2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
               </svg>
               {likesCount}
@@ -245,10 +260,15 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
             <button
                onClick={() => {
-                 navigator.clipboard.writeText(`${window.location.origin}/projects/${project.id}`)
-                 alert("Lien du projet copié !")
+                 const url = `${window.location.origin}/projects/${project.id}`;
+                 if (navigator.share) {
+                   navigator.share({ title: project.title, url }).catch(console.error)
+                 } else {
+                   navigator.clipboard.writeText(url)
+                   toast.success("Lien du projet copié !")
+                 }
                }}
-               className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-blue-400 transition-all duration-300"
+               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-white/30 hover:text-blue-400 transition-all duration-300"
             >
               <Share2 className="w-4 h-4" />
               Partager
@@ -256,9 +276,10 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
             <button
               onClick={handleToggleComments}
-              className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] transition-all duration-300 ${
+              className={cn(
+                "flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300",
                 showComments ? 'text-indigo-400' : 'text-white/30 hover:text-indigo-400'
-              }`}
+              )}
             >
               <MessageSquare className="w-4 h-4" />
               {commentsCount > 0 ? commentsCount : 'Commenter'}
@@ -267,76 +288,83 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             {!isAuthor && (
               <button
                 onClick={() => setShowHelpModal(true)}
-                className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-white/30 hover:text-emerald-400 transition-all duration-300"
+                className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-white/30 hover:text-emerald-400 transition-all duration-300 ml-auto"
               >
-                <Handshake className="w-4 h-4" /> Entraide
+                <Handshake className="w-5 h-5 md:w-4 md:h-4" />
               </button>
             )}
           </div>
         </div>
 
         {/* Comment Section (Expandable) */}
-        {showComments && (
-          <div className="mt-6 pt-6 border-t border-white/5 animate-fade-in-up">
-            {loadingComments ? (
-              <div className="flex justify-center py-4">
-                <Loader2 className="w-5 h-5 animate-spin text-white/20" />
-              </div>
-            ) : (
-              <div className="space-y-4 mb-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
-                {comments.length === 0 ? (
-                  <p className="text-center text-xs text-white/30 italic py-2">Soyez le premier à commenter !</p>
+        <AnimatePresence>
+          {showComments && (
+            <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden bg-black/20 border-t border-white/5"
+            >
+              <div className="p-6">
+                {loadingComments ? (
+                  <div className="flex justify-center py-4">
+                    <Loader2 className="w-5 h-5 animate-spin text-white/20" />
+                  </div>
                 ) : (
-                  comments.map(comment => (
-                    <div key={comment.id} className="flex gap-3 group">
-                      <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex-shrink-0 flex justify-center items-center text-xs font-bold text-indigo-300 overflow-hidden">
-                        {comment.users.avatar_url ? (
-                            <img src={comment.users.avatar_url} alt="avatar" className="w-full h-full object-cover" />
-                        ) : (
-                            comment.users.full_name?.charAt(0) || 'U'
-                        )}
-                      </div>
-                      <div className="bg-white/5 rounded-2xl rounded-tl-sm px-4 py-3 flex-1">
-                        <div className="flex justify-between items-baseline mb-1">
-                          <span className="font-bold text-sm text-white/90">{comment.users.full_name}</span>
-                          <span className="text-[10px] text-white/30">
-                             {new Date(comment.created_at).toLocaleDateString()}
-                          </span>
+                  <div className="space-y-4 mb-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                    {comments.length === 0 ? (
+                      <p className="text-center text-xs text-white/30 italic py-2">Soyez le premier à commenter !</p>
+                    ) : (
+                      comments.map(comment => (
+                        <div key={comment.id} className="flex gap-4 group">
+                          <Avatar size="sm" className="bg-indigo-500/10 flex-shrink-0">
+                            {comment.users.avatar_url && <AvatarImage src={comment.users.avatar_url} />}
+                            <AvatarFallback className="text-xs font-bold text-indigo-300">
+                              {comment.users.full_name?.charAt(0) || 'U'}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="bg-white/5 border border-white/5 rounded-2xl rounded-tl-sm px-4 py-3 flex-1 backdrop-blur-sm">
+                            <div className="flex justify-between items-baseline mb-1">
+                              <span className="font-bold text-sm text-white/90">{comment.users.full_name}</span>
+                              <span className="text-[10px] font-medium text-white/20">
+                                 {new Date(comment.created_at).toLocaleDateString()}
+                              </span>
+                            </div>
+                            <p className="text-sm text-white/60 leading-relaxed">{comment.content}</p>
+                          </div>
                         </div>
-                        <p className="text-sm text-white/60">{comment.content}</p>
-                      </div>
-                    </div>
-                  ))
+                      ))
+                    )}
+                  </div>
+                )}
+
+                {currentUserId ? (
+                  <form onSubmit={handlePostComment} className="flex gap-2 relative mt-4">
+                    <input
+                      type="text"
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      placeholder="Ta pensée sur ce projet..."
+                      className="w-full bg-white/[0.03] border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-white/[0.05] transition-all"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!newComment.trim() || postingComment}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-primary text-white rounded-xl hover:bg-primary/90 disabled:opacity-50 disabled:hover:bg-primary transition-all shadow-lg shadow-primary/20"
+                    >
+                      {postingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="text-center text-[10px] font-black uppercase tracking-widest text-white/20 mt-4 p-4 bg-white/[0.02] rounded-2xl border border-dashed border-white/5">
+                    Connectez-vous pour parler du projet
+                  </div>
                 )}
               </div>
-            )}
-
-            {currentUserId ? (
-              <form onSubmit={handlePostComment} className="flex gap-2 relative mt-4">
-                <input
-                  type="text"
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                  placeholder="Écrire un commentaire..."
-                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-indigo-500/50 transition-colors"
-                />
-                <button
-                  type="submit"
-                  disabled={!newComment.trim() || postingComment}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-indigo-500/10 text-indigo-400 rounded-lg hover:bg-indigo-500/20 disabled:opacity-50 disabled:hover:bg-indigo-500/10 transition-colors"
-                >
-                  {postingComment ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                </button>
-              </form>
-            ) : (
-              <div className="text-center text-xs text-white/40 mt-4 p-3 bg-white/5 rounded-xl border border-white/5">
-                Connectez-vous pour participer à la discussion.
-              </div>
-            )}
-          </div>
-        )}
-
-      </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
 
       {showHelpModal && (
         <HelpRequestModal

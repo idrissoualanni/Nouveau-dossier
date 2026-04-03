@@ -43,19 +43,50 @@ Ce journal enregistre chaque intervention des experts IA. Il est la preuve de le
 
 ---
 
+## 📅 [2026-03-31 Sprint 3] : Affinage de Sécurité & Gamification
+
+### 🔒 Sentinel (Sécurité)
+**Audit et Durcissement RLS (Hardening)**
+- ❌ **Critique** : Table `messages` avec politique SELECT ouverte à `{public}`, permettant de lire les messages de n'importe quel club.
+- ✅ Correctif : Limitation stricte aux `authenticated` qui sont membres du club, administrateurs du club ou super-admins. Politique INSERT restreinte aux mêmes conditions.
+- ❌ **Vulnérabilité** : Table `posts` permettait au rôle `{public}` de voir les posts sans filtre strict. Manque de politiques UPDATE/DELETE.
+- ✅ Correctif : Ajout de politiques UPDATE/DELETE pour s'assurer que seul l'auteur (`sender_id`) peut modifier/supprimer son post. SELECT restreint à `{authenticated}`.
+- ❌ **Vulnérabilité** : Table `memberships` avec SELECT complètement ouvert (`qual: true`).
+- ✅ Correctif : SELECT restreint au rôle `{authenticated}`.
+
+### 🎨 Aura (Design)
+**Mission : Micro-animations**
+- ✅ `MarketplaceClient.tsx` & `FeedClient.tsx` : Ajout de `framer-motion` sur les grilles de produits et de projets (Effet de fade-in et glissement vertical progressif par carte).
+
+### 🌍 Atlas (Recherche)
+**Mission : Benchmark Systèmes de Gamification & Badges (2024-2025)**
+- 📌 Tendances : Les systèmes évoluent au-delà des simples points vers des frameworks axés sur les données favorisant l'appartenance et la maîtrise des compétences.
+- 🔍 Meilleures pratiques identifiées :
+  - **Stackable Learning** : Décomposer les grands objectifs en petits badges (Open Badges 2.0).
+  - **Peer-to-Peer Recognition (Karma)** : Renforcer la communauté en permettant aux étudiants de se récompenser mutuellement.
+  - **Motivation Intrinsèque** : Éviter les "leaderboards" toxiques, privilégier les défis collaboratifs.
+- 💡 **Recommandation** : Implémenter un système de Karma lié à l'entraide (ex: réponses dans le Study Hub) et des badges "Open Badges" exportables vers LinkedIn.
+
+**Mission : Architecture "Study Hub" & P2P (2024)**
+- 📌 Stack Technique Recommandée : React + `react-pdf` (wrapper wrapper de PDF.js par wojtekmaj avec workers).
+- 🔍 Meilleures Pratiques P2P & Notes :
+  - **Annotations Séparées** : Stocker les annotations (XFDF) en base de données ou localement, liées par un hash, séparément du PDF (SVG/Canvas en surcouche).
+  - **Sécurité P2P** : Vérification des fragments par hachage cryptographique (SHA-256) pour éviter l'altération des documents.
+- 💡 **Recommandation** : Créer des couches logiques distinctes (`NoteList`, `Editor`, `PDFViewer`, `AnnotationLayer`) et séparer le brouillon local de l'état persistant synchronisé.
+
+---
+
 ## 🚀 Prochaines Étapes Recommandées
 
 ### Sentinel
-- [ ] Audit des tables `posts`, `messages`, `memberships` pour vérifier les RLS
-- [ ] Activer "Leaked Password Protection" dans Supabase Dashboard Auth
+- [ ] Mettre en place un système de Rate Limiting (Supabase Edge Functions / Next.js Middleware) sur les inscriptions et la création de projets pour éviter le spam.
+- [ ] **ACTION MANUELLE** : Activer "Leaked Password Protection" dans la console Supabase Auth.
 
 ### Aura
-- [ ] Concevoir la page profil vendeur dans le Marketplace
-- [ ] Ajouter des animations `framer-motion` sur les cards au chargement
+- [ ] Concevoir la page profil vendeur dans le Marketplace (`/marketplace/seller/[id]`).
 
 ### Atlas
-- [ ] Rechercher les meilleures pratiques "Study Hub" (partage de notes peer-to-peer)
-- [ ] Benchmark systèmes de gamification (badges, karma) sur les campus numériques
+- [ ] Explorer l'intégration d'un Chatbot IA d'assistance au projet avec RAG (Retrieval-Augmented Generation) sur les documents du "Study Hub".
 
 ---
 *Mis à jour automatiquement par le système d'agents IA | Campus Connect*

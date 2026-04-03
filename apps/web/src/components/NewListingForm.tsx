@@ -251,39 +251,22 @@ export default function NewListingForm() {
             {/* Price + Location */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-black uppercase tracking-widest text-white/40">
                     {formData.type === 'service' ? 'Tarif (FCFA / heure)' : 'Prix (FCFA)'}
                   </label>
-                  {formData.type === 'product' && (
-                    <button
-                      type="button"
-                      onClick={() => setFormData(prev => ({ ...prev, is_free: !prev.is_free }))}
-                      className={`flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border transition-all ${
-                        formData.is_free 
-                          ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-400'
-                          : 'bg-white/5 border-white/10 text-white/30 hover:text-white hover:border-white/20'
-                      }`}
-                    >
-                      <Gift className="w-3 h-3" />
-                      Don Gratuit
-                    </button>
-                  )}
                 </div>
                 <div className="relative">
                   <input
-                    required={!formData.is_free}
-                    disabled={formData.is_free}
+                    required
                     type="number"
                     min="0"
-                    placeholder={formData.is_free ? 'Gratuit 🎁' : '0'}
-                    value={formData.is_free ? '' : formData.price}
+                    placeholder="0"
+                    value={formData.price}
                     onChange={e => setFormData({...formData, price: e.target.value})}
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/20 disabled:opacity-40"
+                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/20"
                   />
-                  {!formData.is_free && (
-                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 font-bold text-sm">FCFA</span>
-                  )}
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 font-bold text-sm">FCFA</span>
                 </div>
               </div>
 

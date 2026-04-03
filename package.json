@@ -18,9 +18,6 @@
   },
   "packageManager": "npm@10.2.4",
   "engines": {
-    "node": "20.x"
-  },
-  "libc": ["glibc"],
-  "os": ["linux", "win32"],
-  "cpu": ["x64"]
+    "node": ">=20.0.0"
+  }
 }

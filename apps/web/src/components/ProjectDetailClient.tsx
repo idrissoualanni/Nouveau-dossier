@@ -53,6 +53,11 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
   }, [projectId])
 
   const fetchProject = async () => {
+    if (!projectId || projectId === 'undefined') {
+      setLoading(false)
+      return
+    }
+
     setLoading(true)
     const { data: { user } } = await supabase.auth.getUser()
     
@@ -118,8 +123,13 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
   }
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href)
-    toast.success("Lien copié !")
+    if (!project) return;
+    if (navigator.share) {
+      navigator.share({ title: project.title, url: window.location.href }).catch(console.error)
+    } else {
+      navigator.clipboard.writeText(window.location.href)
+      toast.success("Lien copié !")
+    }
   }
 
   if (loading) {
