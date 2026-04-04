@@ -39,3 +39,10 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Personal / local files — never commit
+.mcp.json
+DASHBOARD_PROJET.md
+TECH_STACK_MEMORY.md
+campus-connect.md
+doc_fonctionnalites.md
