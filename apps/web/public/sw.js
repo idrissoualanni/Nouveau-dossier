@@ -1,5 +1,5 @@
-const CACHE_NAME = 'campus-static-v1';
-const DYNAMIC_CACHE_NAME = 'campus-dynamic-v1';
+const CACHE_NAME = 'campus-static-v3';
+const DYNAMIC_CACHE_NAME = 'campus-dynamic-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
