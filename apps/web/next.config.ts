@@ -17,19 +17,39 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/storage/v1/object/public/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60,
   },
 
-  // En-têtes de cache agressifs pour les assets statiques
   async headers() {
     return [
+      // Security headers on all routes
       {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+      // Never cache manifest.json or sw.js — Chrome must always get the latest version
+      {
+        source: "/manifest.json",
+        headers: [
+          { key: "Cache-Control", value: "no-store, max-age=0" },
+          { key: "Content-Type", value: "application/manifest+json" },
+        ],
+      },
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-store, max-age=0" },
         ],
       },
     ];

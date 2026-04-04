@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     'Connectez-vous avec des étudiants, clubs et entreprises à travers l\'Afrique francophone. Publiez vos projets, trouvez de l\'aide et lancez votre carrière.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/icons/icon-192x192.png',
+    apple: '/icons/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
 }
