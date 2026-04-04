@@ -1,14 +1,14 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Download, X, Smartphone, Share, PlusSquare } from 'lucide-react'
+import { Download, X, Smartphone, Share, PlusSquare, MoreVertical } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from './ui/button'
 
 export default function InstallPWA() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [isVisible, setIsVisible] = useState(false)
-  const [isIOS, setIsIOS] = useState(false)
+  const [platform, setPlatform] = useState<'ios' | 'android-prompt' | 'android-manual' | null>(null)
 
   useEffect(() => {
     // Already installed as standalone → do nothing
@@ -21,28 +21,45 @@ export default function InstallPWA() {
 
     const ua = window.navigator.userAgent
     const isiOS = /iphone|ipad/i.test(ua)
-    setIsIOS(isiOS)
+    const isAndroid = /android/i.test(ua)
 
-    // Android / Chrome: check if event was captured before React hydrated
-    const early = (window as any).__pwaInstallEvent
-    if (early) {
-      setDeferredPrompt(early)
-      setIsVisible(true)
+    // iOS: show Share → Add to Home Screen instructions after 5s
+    if (isiOS) {
+      setPlatform('ios')
+      const t = setTimeout(() => setIsVisible(true), 5000)
+      return () => clearTimeout(t)
     }
 
-    // Also listen for future events (in case React hydrated fast enough to catch it)
+    // Android / Chrome: check if event was captured before React hydrated (early script in <head>)
+    const early = (window as any).__pwaInstallEvent
+    if (early) {
+      setPlatform('android-prompt')
+      setDeferredPrompt(early)
+      setIsVisible(true)
+      return
+    }
+
+    // Listen for future beforeinstallprompt
     const handler = (e: any) => {
       e.preventDefault()
       ;(window as any).__pwaInstallEvent = e
+      setPlatform('android-prompt')
       setDeferredPrompt(e)
       setIsVisible(true)
     }
     window.addEventListener('beforeinstallprompt', handler)
 
-    // iOS: show manual instructions after 4 s
-    let iosTimer: ReturnType<typeof setTimeout> | null = null
-    if (isiOS) {
-      iosTimer = setTimeout(() => setIsVisible(true), 4000)
+    // Android fallback: if Chrome never fires beforeinstallprompt (cooldown / heuristic),
+    // show manual instructions after 8s so users can still install via the browser menu
+    let androidFallback: ReturnType<typeof setTimeout> | null = null
+    if (isAndroid) {
+      androidFallback = setTimeout(() => {
+        // Only show manual instructions if the native prompt hasn't appeared yet
+        if (!(window as any).__pwaInstallEvent) {
+          setPlatform('android-manual')
+          setIsVisible(true)
+        }
+      }, 8000)
     }
 
     const onInstalled = () => {
@@ -55,7 +72,7 @@ export default function InstallPWA() {
     return () => {
       window.removeEventListener('beforeinstallprompt', handler)
       window.removeEventListener('appinstalled', onInstalled)
-      if (iosTimer) clearTimeout(iosTimer)
+      if (androidFallback) clearTimeout(androidFallback)
     }
   }, [])
 
@@ -95,37 +112,38 @@ export default function InstallPWA() {
                   Installer Campus Connect
                 </h4>
                 <p className="text-xs text-white/50 leading-relaxed font-medium">
-                  {isIOS
-                    ? "Accédez à l'application plus rapidement depuis votre écran d'accueil."
-                    : 'Profitez d\'une expérience fluide et rapide avec notre application.'}
+                  Accédez à l&apos;application depuis votre écran d&apos;accueil.
                 </p>
               </div>
             </div>
 
-            {isIOS ? (
+            {/* iOS: Share → Add to Home Screen */}
+            {platform === 'ios' && (
               <div className="space-y-4">
                 <div className="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
                   <p className="text-xs text-white/80 flex items-center gap-2">
-                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold">1</span>
-                    Appuyez sur <Share className="w-4 h-4 text-blue-400 inline" /> "Partager"
+                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">1</span>
+                    Appuyez sur <Share className="w-4 h-4 text-blue-400 inline mx-1" /> <strong>Partager</strong>
                   </p>
                   <p className="text-xs text-white/80 flex items-center gap-2">
-                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold">2</span>
-                    Sélectionnez <PlusSquare className="w-4 h-4 text-white inline" /> "Sur l'écran d'accueil"
+                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">2</span>
+                    Puis <PlusSquare className="w-4 h-4 text-white inline mx-1" /> <strong>Sur l&apos;écran d&apos;accueil</strong>
                   </p>
                 </div>
                 <Button
                   onClick={() => setIsVisible(false)}
                   className="w-full rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs h-12"
                 >
-                  J'ai compris
+                  J&apos;ai compris
                 </Button>
               </div>
-            ) : (
+            )}
+
+            {/* Android: native install prompt available */}
+            {platform === 'android-prompt' && (
               <div className="flex gap-3">
                 <Button
                   onClick={handleInstall}
-                  disabled={!deferredPrompt}
                   className="flex-1 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[11px] tracking-widest h-12 shadow-lg shadow-primary/20"
                 >
                   <Download className="w-4 h-4 mr-2" /> Installer
@@ -136,6 +154,28 @@ export default function InstallPWA() {
                   className="rounded-2xl border-white/10 hover:bg-white/5 text-white/70 font-bold uppercase text-[11px] h-12"
                 >
                   Plus tard
+                </Button>
+              </div>
+            )}
+
+            {/* Android fallback: Chrome didn't fire beforeinstallprompt → manual instructions */}
+            {platform === 'android-manual' && (
+              <div className="space-y-4">
+                <div className="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
+                  <p className="text-xs text-white/80 flex items-center gap-2">
+                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">1</span>
+                    Appuyez sur <MoreVertical className="w-4 h-4 text-white/60 inline mx-1" /> <strong>le menu Chrome</strong> (⋮)
+                  </p>
+                  <p className="text-xs text-white/80 flex items-center gap-2">
+                    <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">2</span>
+                    Puis <strong>&ldquo;Ajouter à l&apos;écran d&apos;accueil&rdquo;</strong>
+                  </p>
+                </div>
+                <Button
+                  onClick={() => setIsVisible(false)}
+                  className="w-full rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs h-12"
+                >
+                  J&apos;ai compris
                 </Button>
               </div>
             )}
