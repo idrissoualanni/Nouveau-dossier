@@ -65,8 +65,16 @@ export default function SearchModal({
         })
         
         // On récupère les hits du premier (et seul) résultat
-        const hits = (searchResults.results[0] as any)?.hits || []
+        let hits = (searchResults.results[0] as any)?.hits || []
         
+        // Custom ranking for Campus Connect Visibility Strategy
+        // Sort by reputation_points (users) or engagement metrics (projects, clubs)
+        hits = hits.sort((a: any, b: any) => {
+          const scoreA = a.reputation_points || a.likes_count || a.members_count || 0
+          const scoreB = b.reputation_points || b.likes_count || b.members_count || 0
+          return scoreB - scoreA
+        })
+
         // Track search event
         posthog.capture('search_performed', {
           query: query,

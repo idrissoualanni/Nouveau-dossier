@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { usePostHog } from 'posthog-js/react'
 import { uploadToCloudinary } from '@/lib/cloudinary'
+import { checkBadges, BADGE_DEFINITIONS } from '@/lib/gamification'
 
 export interface Profile {
   id: string
@@ -229,11 +230,47 @@ export function useProfile(targetUserId?: string) {
           type: 'info',
           link: `/profile/${currentUserId}`
         })
+        
+        toast.success("Nouveau follower !")
+        await awardPoints(5) // Follow points
       }
     } catch (error: any) {
       toast.error("Action impossible: " + error.message)
     } finally {
       setFollowLoading(false)
+    }
+  }
+
+  const awardPoints = async (amount: number) => {
+    const isOwnerOfProfile = profile?.id === currentUserId
+    if (!profile || !currentUserId || isOwnerOfProfile) return
+    try {
+      const { error } = await supabase.rpc('increment_reputation', { 
+        user_id: currentUserId, 
+        amount 
+      })
+      if (error) {
+        // Fallback if RPC not defined yet
+        const { error: updateError } = await supabase
+          .from('users')
+          .update({ reputation_points: (profile.reputation_points || 0) + amount })
+          .eq('id', currentUserId)
+        if (updateError) throw updateError
+      }
+      
+      setProfile(prev => prev ? { ...prev, reputation_points: (prev.reputation_points || 0) + amount } : prev)
+      toast.success(`+${amount} points de réputation !`)
+
+      // Check for new badges
+      const newBadgeTypes = checkBadges({ ...profile, reputation_points: (profile.reputation_points || 0) + amount }, badges)
+      for (const type of newBadgeTypes) {
+        await supabase.from('user_badges').insert({ user_id: currentUserId, badge_type: type })
+        toast.info(`Nouveau badge débloqué : ${BADGE_DEFINITIONS[type].label} !`)
+      }
+      if (newBadgeTypes.length > 0) fetchProfileData()
+
+    } catch (err) {
+      console.error('Error awarding points:', err)
     }
   }
 
@@ -255,6 +292,7 @@ export function useProfile(targetUserId?: string) {
       })
       
       toast.success("Profil mis à jour !")
+      await awardPoints(10) // Profile update points
       return true
     } catch (error: any) {
       toast.error("Erreur de sauvegarde: " + error.message)
@@ -323,6 +361,7 @@ export function useProfile(targetUserId?: string) {
       if (error) throw error
       setUserDocs(prev => [data, ...prev])
       toast.success("Document publié !")
+      await awardPoints(15) // Document upload points
       return true
     } catch (error: any) {
       toast.error("Erreur doc mapping: " + error.message)

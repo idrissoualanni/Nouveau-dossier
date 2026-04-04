@@ -1,7 +1,10 @@
 'use client'
 
 import React from 'react'
-import { Award, Star, Zap, Shield, Target, Flame, Trophy, Sparkles, Medal } from 'lucide-react'
+import { 
+  Award, Star, Zap, Shield, Target, Flame, Trophy, Sparkles, Medal,
+  Rocket, Handshake, Users, GraduationCap
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/hooks/use-profile'
 
@@ -11,6 +14,34 @@ interface ProfileBadgesProps {
 }
 
 const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, glow: string, description: string }> = {
+  'first_step': { 
+    label: 'Premiers Pas', 
+    icon: Rocket, 
+    color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
+    glow: 'bg-indigo-500/20',
+    description: 'A publié son premier contenu sur Campus Connect.'
+  },
+  'helpful_peer': { 
+    label: 'Pair Aidant', 
+    icon: Handshake, 
+    color: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+    glow: 'bg-rose-500/20',
+    description: 'A aidé activement un autre étudiant sur son projet.'
+  },
+  'club_enthusiast': { 
+    label: 'Passionné de Clubs', 
+    icon: Users, 
+    color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    glow: 'bg-emerald-500/20',
+    description: 'Membre actif de plus de 3 clubs universitaires.'
+  },
+  'profile_complete': { 
+    label: 'Identité Vérifiée', 
+    icon: GraduationCap, 
+    color: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+    glow: 'bg-amber-500/20',
+    description: 'A complété son profil étudiant à 100%.'
+  },
   'early_adopter': { 
     label: 'Pionnier du Campus', 
     icon: Star, 
@@ -23,21 +54,21 @@ const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, gl
     icon: Flame, 
     color: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
     glow: 'bg-rose-500/20',
-    description: 'Reconnu pour la qualité exceptionnelle de ses partages.'
+    description: 'A atteint 100 points de réputation grâce à ses partages.'
   },
   'mentor': { 
     label: 'Mentor Certifié', 
     icon: Shield, 
     color: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
     glow: 'bg-blue-500/20',
-    description: 'Dédié à l\'entraide et au succès de ses pairs sur le campus.'
+    description: 'Dédié à l\'entraide et au succès de ses pairs.'
   },
   'verified': { 
-    label: 'Identité Vérifiée', 
+    label: 'Profil Certifié', 
     icon: Target, 
     color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
     glow: 'bg-emerald-500/20',
-    description: 'Profil officiellement certifié par l\'administration Connect.'
+    description: 'Profil officiellement certifié par l\'administration.'
   },
   'streak_master': { 
     label: 'Maître d\'Assiduité', 
