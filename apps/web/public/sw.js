@@ -21,8 +21,9 @@ const limitCacheSize = (name, size) => {
   });
 };
 
-// Install service worker — cache each asset individually so one failure doesn't block install
+// Install service worker — skip waiting so new SW activates immediately
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.allSettled(
@@ -32,7 +33,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate service worker
+// Activate service worker — delete old caches and claim all open tabs immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -41,7 +42,7 @@ self.addEventListener('activate', (event) => {
           .filter((key) => key !== CACHE_NAME && key !== DYNAMIC_CACHE_NAME)
           .map((key) => caches.delete(key))
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
