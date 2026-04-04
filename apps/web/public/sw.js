@@ -21,12 +21,13 @@ const limitCacheSize = (name, size) => {
   });
 };
 
-// Install service worker
+// Install service worker — cache each asset individually so one failure doesn't block install
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('caching shell assets');
-      return cache.addAll(ASSETS_TO_CACHE);
+      return Promise.allSettled(
+        ASSETS_TO_CACHE.map((url) => cache.add(url).catch(() => {}))
+      );
     })
   );
 });
@@ -49,8 +50,12 @@ self.addEventListener('fetch', (event) => {
   // Skip cross-origin requests, like Google Analytics or Supabase API
   if (!event.request.url.startsWith(self.location.origin)) return;
 
-  // Skip Next.js internal requests and API calls
-  if (event.request.url.includes('/_next/') || event.request.url.includes('/api/')) return;
+  // Skip Next.js internal requests, API calls and React Server Component requests
+  if (
+    event.request.url.includes('/_next/') ||
+    event.request.url.includes('/api/') ||
+    event.request.url.includes('_rsc=')
+  ) return;
 
   event.respondWith(
     caches.match(event.request).then((cacheRes) => {
