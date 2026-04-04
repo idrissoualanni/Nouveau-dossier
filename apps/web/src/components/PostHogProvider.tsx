@@ -8,8 +8,9 @@ import PostHogAuthProvider from './PostHogAuthProvider'
 if (typeof window !== 'undefined') {
   const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY
   if (posthogKey && !posthogKey.includes('placeholder')) {
+    console.log('🚀 PostHog initialisé avec succès !')
     posthog.init(posthogKey, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://app.posthog.com',
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
       person_profiles: 'identified_only',
       capture_pageview: false, 
       mask_all_text: true, 
@@ -17,10 +18,12 @@ if (typeof window !== 'undefined') {
       persistence: 'localStorage',
       autocapture: true,
       session_recording: {
-        maskAllInputs: true, // Haute confidentialité sur les champs de saisie
-        maskTextSelector: '.mask-text', // Optionnel : masquer manuellement certains blocs avec cette classe
+        maskAllInputs: true,
+        maskTextSelector: '.mask-text',
       }
     })
+  } else {
+    console.warn('⚠️ PostHog : Clé API manquante ou invalide.')
   }
 }
 
