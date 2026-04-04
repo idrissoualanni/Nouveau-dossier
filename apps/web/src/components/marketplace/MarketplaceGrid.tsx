@@ -1,10 +1,34 @@
 'use client'
 
-import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, Loader2, Plus } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
 import ProductCard from '../ProductCard'
+
+function ProductCardSkeleton() {
+  return (
+    <div className="bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden flex flex-col animate-pulse">
+      {/* Image zone */}
+      <div className="aspect-[4/3] bg-white/5" />
+      {/* Content */}
+      <div className="p-5 flex flex-col flex-1 space-y-3">
+        <div className="h-4 bg-white/10 rounded-lg w-3/4" />
+        <div className="h-3 bg-white/5 rounded-lg w-full" />
+        <div className="h-3 bg-white/5 rounded-lg w-5/6" />
+        <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/5">
+          <div className="h-6 bg-white/10 rounded-lg w-24" />
+          <div className="h-3 bg-white/5 rounded w-16" />
+        </div>
+      </div>
+      {/* Footer */}
+      <div className="px-5 pb-5 flex items-center gap-2">
+        <div className="flex-1 h-7 bg-white/5 rounded-full" />
+        <div className="w-9 h-9 bg-white/5 rounded-xl" />
+        <div className="w-20 h-9 bg-primary/10 rounded-xl" />
+      </div>
+    </div>
+  )
+}
 
 interface Product {
   id: string
@@ -36,9 +60,10 @@ export default function MarketplaceGrid({
 }: MarketplaceGridProps) {
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-40 gap-6">
-        <Loader2 className="w-12 h-12 text-primary animate-spin" />
-        <p className="text-white/20 font-black uppercase tracking-[0.3em] animate-pulse">Chargement du campus...</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <ProductCardSkeleton key={i} />
+        ))}
       </div>
     )
   }

@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation'
 import { Users, Upload, X, Loader2, CheckCircle2, ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { uploadToCloudinary } from '@/lib/cloudinary'
+import { toast } from 'sonner'
 
 export default function CreateClubForm() {
   const [loading, setLoading] = useState(false)
@@ -49,22 +51,11 @@ export default function CreateClubForm() {
       let logoUrl = null
 
       if (logo) {
-        const sanitizedName = sanitizeFilename(logo.name)
-        const fileExt = sanitizedName.split('.').pop()
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 7)}.${fileExt}`
-        const filePath = `club-logos/${fileName}`
-
-        const { error: uploadError } = await supabase.storage
-          .from('club-media')
-          .upload(filePath, logo)
-
-        if (uploadError) throw uploadError
-
-        const { data: { publicUrl } } = supabase.storage
-          .from('club-media')
-          .getPublicUrl(filePath)
-        
-        logoUrl = publicUrl
+        try {
+          logoUrl = await uploadToCloudinary(logo, 'club-logos')
+        } catch (uploadErr: any) {
+          throw new Error('Erreur upload logo: ' + uploadErr.message)
+        }
       }
 
       // Create club
@@ -84,9 +75,9 @@ export default function CreateClubForm() {
 
       setSuccess(true)
       setTimeout(() => router.push('/clubs'), 2000)
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error creating club:', err)
-      alert('Erreur lors de la création du club. L\'administration a été notifiée.')
+      toast.error(err.message || 'Erreur lors de la création du club.')
     } finally {
       setLoading(false)
     }

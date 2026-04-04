@@ -39,6 +39,9 @@ interface Project {
     avatar_url: string
     university: string
   }
+  journey: string | null
+  resources: { name: string; url: string }[] | null
+  skills: string[]
 }
 
 export default function ProjectDetailClient({ projectId }: { projectId: string }) {
@@ -254,6 +257,55 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                 {project.description}
               </div>
             </section>
+
+            {project.journey && (
+              <section className="prose prose-invert max-w-none">
+                <h2 className="text-xl font-bold font-black text-white mb-6 flex items-center gap-3 uppercase tracking-tighter">
+                  <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                    <Zap className="w-5 h-5 text-primary" />
+                  </div>
+                  L&apos;Aventure du Projet
+                </h2>
+                <div className="text-white/70 leading-relaxed text-lg whitespace-pre-wrap bg-white/[0.03] border border-white/5 p-8 rounded-3xl relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2" />
+                  {project.journey}
+                </div>
+                <p className="text-[10px] text-white/20 mt-4 italic font-medium uppercase tracking-widest">Parcours détaillé du créateur</p>
+              </section>
+            )}
+
+            {project.resources && project.resources.length > 0 && (
+              <section className="prose prose-invert max-w-none">
+                <h2 className="text-xl font-bold font-black text-white mb-6 flex items-center gap-3 uppercase tracking-tighter">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+                    <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                  </div>
+                  Ressources & Documentation
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {project.resources.map((res, i) => (
+                    <a 
+                      key={i} 
+                      href={res.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/[0.04] transition-all group shadow-lg"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div className="p-2.5 rounded-xl bg-white/5 group-hover:bg-primary/10 transition-colors">
+                          <ExternalLink className="w-5 h-5 text-white/40 group-hover:text-primary transition-colors" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-white truncate">{res.name}</p>
+                          <p className="text-[10px] text-white/30 truncate max-w-[150px]">{res.url}</p>
+                        </div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-white/10 group-hover:text-white transition-all group-hover:translate-x-0.5" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {project.content && (
               <section className="prose prose-invert max-w-none">

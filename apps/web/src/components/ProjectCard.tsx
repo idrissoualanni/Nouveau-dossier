@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
 import { MessageSquare, Handshake, Share2, Loader2, Send } from 'lucide-react'
@@ -52,7 +52,8 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
   const [postingComment, setPostingComment] = useState(false)
   const [commentsCount, setCommentsCount] = useState(0)
 
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
 
   useEffect(() => {
     const checkUser = async () => {
@@ -142,24 +143,28 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
   const handleLike = async () => {
     if (!currentUserId) return
 
-    if (liked) {
-      await supabase.from('project_likes').delete().eq('project_id', project.id).eq('user_id', currentUserId)
-      await supabase.from('projects').update({ likes_count: likesCount - 1 }).eq('id', project.id)
-      
-      // Decrement reputation
-      await supabase.rpc('increment_reputation', { user_id: project.user_id, amount: -5 })
-      
-      setLikesCount((prev) => prev - 1)
-      setLiked(false)
-    } else {
-      await supabase.from('project_likes').insert({ project_id: project.id, user_id: currentUserId })
-      await supabase.from('projects').update({ likes_count: likesCount + 1 }).eq('id', project.id)
-      
-      // Increment reputation
-      await supabase.rpc('increment_reputation', { user_id: project.user_id, amount: 5 })
-      
-      setLikesCount((prev) => prev + 1)
-      setLiked(true)
+    // 1. Update UI immediately (optimistic)
+    const newLiked = !liked
+    const newCount = newLiked ? likesCount + 1 : likesCount - 1
+    setLiked(newLiked)
+    setLikesCount(newCount)
+
+    // 2. DB in background, rollback on error
+    try {
+      if (newLiked) {
+        await supabase.from('project_likes').insert({ project_id: project.id, user_id: currentUserId })
+        await supabase.from('projects').update({ likes_count: newCount }).eq('id', project.id)
+        await supabase.rpc('increment_reputation', { user_id: project.user_id, amount: 5 })
+      } else {
+        await supabase.from('project_likes').delete().eq('project_id', project.id).eq('user_id', currentUserId)
+        await supabase.from('projects').update({ likes_count: newCount }).eq('id', project.id)
+        await supabase.rpc('increment_reputation', { user_id: project.user_id, amount: -5 })
+      }
+    } catch {
+      // Rollback
+      setLiked(!newLiked)
+      setLikesCount(liked ? likesCount + 1 : likesCount - 1)
+      toast.error("Erreur, réessaie.")
     }
   }
 
@@ -190,6 +195,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             <img
               src={getOptimizedUrl(project.media_urls[0], 600)}
               alt={project.title}
+              loading="lazy"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -244,8 +250,9 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
           {/* Actions */}
           <div className="flex items-center gap-3 pt-4 border-t border-white/5">
-            <button
+            <motion.button
               onClick={handleLike}
+              whileTap={{ scale: 1.3 }}
               className={cn(
                 "flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300",
                 liked ? 'text-rose-400' : 'text-white/30 hover:text-rose-400'
@@ -255,7 +262,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
               </svg>
               {likesCount}
-            </button>
+            </motion.button>
 
             <button
                onClick={() => {

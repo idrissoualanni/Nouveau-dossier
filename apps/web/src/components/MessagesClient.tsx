@@ -37,7 +37,8 @@ export default function MessagesClient() {
   const [sending, setSending] = useState(false)
   
   const messagesEndRef = useRef<HTMLDivElement>(null)
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
   const searchParams = useSearchParams()
 
   useEffect(() => {
@@ -190,23 +191,39 @@ export default function MessagesClient() {
     e.preventDefault()
     if (!newMessage.trim() || !currentUser || !activeContact) return
 
-    setSending(true)
+    const content = newMessage.trim()
     const payload = {
       sender_id: currentUser.id,
       receiver_id: activeContact.id,
-      content: newMessage.trim(),
+      content,
       read: false
     }
 
+    // Optimistic insert — UI immédiate sans attendre la DB
+    const optimistic: Message = {
+      id: `temp-${Date.now()}`,
+      content,
+      sender_id: currentUser.id,
+      receiver_id: activeContact.id,
+      read: false,
+      created_at: new Date().toISOString()
+    }
+    setMessages(prev => [...prev, optimistic])
+    setNewMessage('')
+
+    setSending(true)
     const { data, error } = await supabase.from('messages').insert(payload).select().single()
     if (!error && data) {
-      setMessages([...messages, data])
-      setNewMessage('')
+      // Remplacer le message optimiste par le vrai (id DB)
+      setMessages(prev => prev.map(m => m.id === optimistic.id ? data : m))
 
       // Notification Email par Resend
       if (activeContact.email) {
-        notifyNewMessage(activeContact.email!, currentUser.user_metadata?.full_name || currentUser.email, payload.content)
+        notifyNewMessage(activeContact.email!, currentUser.user_metadata?.full_name || currentUser.email, content)
       }
+    } else if (error) {
+      // Rollback si erreur
+      setMessages(prev => prev.filter(m => m.id !== optimistic.id))
     }
     setSending(false)
   }
@@ -228,7 +245,17 @@ export default function MessagesClient() {
         
         <div className="flex-1 overflow-y-auto custom-scrollbar p-2">
           {loadingContacts ? (
-            <div className="flex justify-center p-8"><Loader2 className="w-6 h-6 animate-spin text-white/20" /></div>
+            <div className="space-y-1 p-2">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className="flex items-center gap-3 p-3 rounded-2xl animate-pulse">
+                  <div className="w-12 h-12 bg-white/10 rounded-full shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3 bg-white/10 rounded-lg w-2/3" />
+                    <div className="h-2.5 bg-white/5 rounded-lg w-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : contacts.length === 0 ? (
             <div className="text-center p-8 text-white/30 text-sm">
               <MessageCircle className="w-8 h-8 mx-auto mb-3 opacity-20" />
@@ -246,7 +273,7 @@ export default function MessagesClient() {
                 >
                   <div className="w-12 h-12 bg-white/5 rounded-full overflow-hidden shrink-0 flex items-center justify-center">
                     {contact.avatar_url ? (
-                      <img src={contact.avatar_url} className="w-full h-full object-cover" />
+                      <img src={contact.avatar_url} className="w-full h-full object-cover" loading="lazy" />
                     ) : (
                       <UserIcon className="w-5 h-5 text-white/40" />
                     )}
@@ -297,7 +324,7 @@ export default function MessagesClient() {
                   <X className="w-5 h-5" />
                 </button>
                 <div className="w-10 h-10 bg-indigo-500/20 rounded-full overflow-hidden flex items-center justify-center text-indigo-300">
-                  {activeContact.avatar_url ? <img src={activeContact.avatar_url} className="w-full h-full object-cover" /> : <UserIcon className="w-5 h-5" />}
+                  {activeContact.avatar_url ? <img src={activeContact.avatar_url} className="w-full h-full object-cover" loading="lazy" /> : <UserIcon className="w-5 h-5" />}
                 </div>
                 <div>
                    <h3 className="font-bold text-white text-sm">{activeContact.full_name}</h3>

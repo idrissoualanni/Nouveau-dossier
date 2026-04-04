@@ -15,6 +15,10 @@ export default function NewProjectClient() {
   const [skills, setSkills] = useState<string[]>([])
   const [files, setFiles] = useState<File[]>([])
   const [previews, setPreviews] = useState<string[]>([])
+  const [journey, setJourney] = useState('')
+  const [resources, setResources] = useState<{name: string, url: string}[]>([])
+  const [resName, setResName] = useState('')
+  const [resUrl, setResUrl] = useState('')
   const [loading, setLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -65,6 +69,8 @@ export default function NewProjectClient() {
         title,
         description,
         skills,
+        journey,
+        resources,
       })
 
       if (!validation.success) {
@@ -89,6 +95,8 @@ export default function NewProjectClient() {
         description,
         skills: skills || [],
         media_urls: mediaUrls,
+        journey,
+        resources,
       })
 
       if (insertError) throw insertError
@@ -202,6 +210,79 @@ export default function NewProjectClient() {
                       {skill}
                       <button type="button" onClick={() => removeSkill(skill)} className="text-blue-300/50 hover:text-blue-300 ml-1">×</button>
                     </span>
+                  ))}
+                </div>
+              )}
+            </div>
+            
+            {/* Project Journey (Parcours) */}
+            <div className="pt-4 border-t border-white/5">
+              <label htmlFor="journey" className="block text-sm font-medium text-blue-200/80 mb-1.5 uppercase tracking-wider">
+                Mon Parcours / Journal du projet
+              </label>
+              <textarea
+                id="journey"
+                value={journey}
+                onChange={(e) => setJourney(e.target.value)}
+                rows={8}
+                placeholder="Décris ici ton aventure : les étapes, les obstacles surmontés, tes victoires... (Format Markdown possible)"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none font-sans leading-relaxed"
+              />
+              <p className="text-[10px] text-white/30 mt-2 italic font-medium">Explique comment tu es passé de l&apos;idée au résultat final.</p>
+            </div>
+
+            {/* Resources Section */}
+            <div className="pt-4 border-t border-white/5">
+              <label className="block text-sm font-medium text-blue-200/80 mb-3 uppercase tracking-wider">
+                Ressources & Liens utiles
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <input
+                  type="text"
+                  value={resName}
+                  onChange={(e) => setResName(e.target.value)}
+                  placeholder="Nom (ex: Dépôt GitHub)"
+                  className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={resUrl}
+                    onChange={(e) => setResUrl(e.target.value)}
+                    placeholder="URL (https://...)"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                  />
+                  <button 
+                    type="button" 
+                    onClick={() => {
+                      if (resName && resUrl) {
+                        setResources([...resources, { name: resName, url: resUrl }]);
+                        setResName(''); setResUrl('');
+                      }
+                    }} 
+                    className="px-4 py-2.5 rounded-xl bg-indigo-500/20 text-indigo-300 text-sm font-bold hover:bg-indigo-500/30 transition-all border border-indigo-500/20"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              
+              {resources.length > 0 && (
+                <div className="space-y-2">
+                  {resources.map((res, i) => (
+                    <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+                      <div className="flex flex-col">
+                        <span className="text-xs font-bold text-white">{res.name}</span>
+                        <span className="text-[10px] text-primary truncate max-w-[200px]">{res.url}</span>
+                      </div>
+                      <button 
+                        type="button" 
+                        onClick={() => setResources(resources.filter((_, idx) => idx !== i))}
+                        className="text-white/20 hover:text-red-400 p-1 transition-colors"
+                      >
+                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                      </button>
+                    </div>
                   ))}
                 </div>
               )}

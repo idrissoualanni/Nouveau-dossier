@@ -340,13 +340,9 @@ export function useProfile(targetUserId?: string) {
     if (!currentUserId) return false
     setDocUploading(true)
     try {
-      const ext = docData.file.name.split('.').pop()
-      const fileName = `${Date.now()}-${docData.title.replace(/\s+/g, '_')}.${ext}`
-      const path = `${currentUserId}/${fileName}`
-      const { error: uploadError } = await supabase.storage.from('user-documents').upload(path, docData.file)
-      if (uploadError) throw uploadError
-
-      const { data: { publicUrl } } = supabase.storage.from('user-documents').getPublicUrl(path)
+      // Use Cloudinary for all file types (Cloudinary can handle PDFs/Docs as 'raw')
+      const publicUrl = await uploadToCloudinary(docData.file, `documents/${currentUserId}`)
+      
       const { data, error } = await supabase.from('user_documents').insert({
         user_id: currentUserId,
         title: docData.title,
@@ -360,11 +356,11 @@ export function useProfile(targetUserId?: string) {
       
       if (error) throw error
       setUserDocs(prev => [data, ...prev])
-      toast.success("Document publié !")
+      toast.success("Document publié sur Cloudinary !")
       await awardPoints(15) // Document upload points
       return true
     } catch (error: any) {
-      toast.error("Erreur doc mapping: " + error.message)
+      toast.error("Erreur doc upload: " + error.message)
       return false
     } finally {
       setDocUploading(false)

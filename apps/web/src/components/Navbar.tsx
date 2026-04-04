@@ -38,7 +38,8 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const exploreRef = useRef<HTMLDivElement>(null)
   
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
   const router = useRouter()
   const pathname = usePathname()
   const { isInstallable, isInstalled, installApp } = usePWA()
@@ -59,8 +60,20 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
     setMenuOpen(false)
   }, [pathname])
 
+  const [avatarLoading, setAvatarLoading] = useState(true)
+
   useEffect(() => {
     const getUser = async () => {
+      // Vérifier cache
+      const cached = sessionStorage.getItem('cc_user_profile')
+      if (cached) {
+        const parsed = JSON.parse(cached)
+        setIsLoggedIn(true)
+        setUser(parsed)
+        setAvatarLoading(false)
+        return
+      }
+
       const { data: { user: authUser } } = await supabase.auth.getUser()
       if (authUser) {
         setIsLoggedIn(true)
@@ -69,10 +82,25 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
           .select('full_name, role, avatar_url')
           .eq('id', authUser.id)
           .single()
-        if (profile) setUser(profile)
+        if (profile) {
+          setUser(profile)
+          sessionStorage.setItem('cc_user_profile', JSON.stringify(profile))
+        }
       }
+      setAvatarLoading(false)
     }
     getUser()
+
+    // Invalider le cache au logout
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        sessionStorage.removeItem('cc_user_profile')
+        setUser(null)
+        setIsLoggedIn(false)
+        setAvatarLoading(false)
+      }
+    })
+    return () => subscription.unsubscribe()
   }, [])
 
   const handleLogout = async () => {
@@ -262,12 +290,16 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                       onClick={() => setMenuOpen(!menuOpen)}
                       className="flex items-center gap-2 px-1.5 py-1.5 rounded-full hover:bg-white/5 transition-all duration-200 border border-transparent hover:border-white/5"
                     >
-                      <Avatar size="default" className="border border-white/10 shadow-inner">
-                        {user?.avatar_url && <AvatarImage src={user.avatar_url} alt={user.full_name} />}
-                        <AvatarFallback className="bg-gradient-to-br from-primary to-indigo-600 text-white font-black">
-                          {user?.full_name?.charAt(0)?.toUpperCase() || '?'}
-                        </AvatarFallback>
-                      </Avatar>
+                      {avatarLoading ? (
+                        <div className="w-8 h-8 rounded-full bg-white/10 animate-pulse border border-white/10" />
+                      ) : (
+                        <Avatar size="default" className="border border-white/10 shadow-inner">
+                          {user?.avatar_url && <AvatarImage src={user.avatar_url} alt={user.full_name} />}
+                          <AvatarFallback className="bg-gradient-to-br from-primary to-indigo-600 text-white font-black">
+                            {user?.full_name?.charAt(0)?.toUpperCase() || '?'}
+                          </AvatarFallback>
+                        </Avatar>
+                      )}
                       <span className="text-sm font-bold text-white/80 hidden lg:block">{user?.full_name || 'Profil'}</span>
                       <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
                     </button>

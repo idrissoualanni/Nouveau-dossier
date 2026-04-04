@@ -9,64 +9,52 @@ export default function InstallPWA() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [isIOS, setIsIOS] = useState(false)
-  const [isStandalone, setIsStandalone] = useState(false)
 
   useEffect(() => {
-    // Check if the app is already installed
-    if (window.matchMedia('(display-mode: standalone)').matches || (window.navigator as any).standalone) {
-      setIsStandalone(true)
+    // Already installed as standalone → do nothing
+    if (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as any).standalone
+    ) {
       return
     }
 
-    // Detect iOS
-    const ua = window.navigator.userAgent;
-    const isIphone = /iphone/i.test(ua);
-    const isIpad = /ipad/i.test(ua);
-    setIsIOS(isIphone || isIpad);
+    const ua = window.navigator.userAgent
+    const isiOS = /iphone|ipad/i.test(ua)
+    setIsIOS(isiOS)
 
+    // Android / Chrome: capture the native install prompt
     const handler = (e: any) => {
-      console.log('beforeinstallprompt event fired');
-      e.preventDefault();
-      setDeferredPrompt(e);
-      // Show the prompt
-      setIsVisible(true);
-    };
+      e.preventDefault()
+      setDeferredPrompt(e)
+      setIsVisible(true)
+    }
+    window.addEventListener('beforeinstallprompt', handler)
 
-    window.addEventListener('beforeinstallprompt', handler);
-
-    window.addEventListener('appinstalled', () => {
-      console.log('PWA was installed');
-      setIsVisible(false);
-      setDeferredPrompt(null);
-    });
-
-    // If it's iOS and not already on home screen, show instructions after 4 seconds
-    if ((isIphone || isIpad) && !(window.navigator as any).standalone) {
-      const timer = setTimeout(() => setIsVisible(true), 4000);
-      return () => {
-        window.removeEventListener('beforeinstallprompt', handler);
-        clearTimeout(timer);
-      };
+    // iOS: show manual instructions after 4 s
+    let iosTimer: ReturnType<typeof setTimeout> | null = null
+    if (isiOS && !(window.navigator as any).standalone) {
+      iosTimer = setTimeout(() => setIsVisible(true), 4000)
     }
 
+    window.addEventListener('appinstalled', () => {
+      setIsVisible(false)
+      setDeferredPrompt(null)
+    })
+
     return () => {
-      window.removeEventListener('beforeinstallprompt', handler);
-    };
-  }, []);
+      window.removeEventListener('beforeinstallprompt', handler)
+      if (iosTimer) clearTimeout(iosTimer)
+    }
+  }, [])
 
   const handleInstall = async () => {
     if (!deferredPrompt) return
-    
     deferredPrompt.prompt()
     const { outcome } = await deferredPrompt.userChoice
-    
-    if (outcome === 'accepted') {
-      setIsVisible(false);
-    }
+    if (outcome === 'accepted') setIsVisible(false)
     setDeferredPrompt(null)
   }
-
-  if (isStandalone) return null;
 
   return (
     <AnimatePresence>
@@ -78,10 +66,9 @@ export default function InstallPWA() {
           className="fixed bottom-24 left-4 right-4 md:left-auto md:right-8 md:w-96 z-[100]"
         >
           <div className="bg-[#0f172a]/95 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl shadow-primary/30 relative overflow-hidden">
-            {/* Background Accent */}
             <div className="absolute -top-12 -right-12 w-24 h-24 bg-primary/20 blur-3xl rounded-full" />
-            
-            <button 
+
+            <button
               onClick={() => setIsVisible(false)}
               className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
             >
@@ -93,9 +80,13 @@ export default function InstallPWA() {
                 <Smartphone className="w-7 h-7 text-primary" />
               </div>
               <div className="space-y-1 pr-6">
-                <h4 className="text-base font-black text-white uppercase tracking-tight">Installer Campus Connect</h4>
+                <h4 className="text-base font-black text-white uppercase tracking-tight">
+                  Installer Campus Connect
+                </h4>
                 <p className="text-xs text-white/50 leading-relaxed font-medium">
-                   {isIOS ? "Accédez à l'application plus rapidement depuis votre écran d'accueil." : "Profitez d'une expérience fluide et rapide avec notre application web progressive."}
+                  {isIOS
+                    ? "Accédez à l'application plus rapidement depuis votre écran d'accueil."
+                    : 'Profitez d\'une expérience fluide et rapide avec notre application.'}
                 </p>
               </div>
             </div>
@@ -105,14 +96,14 @@ export default function InstallPWA() {
                 <div className="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
                   <p className="text-xs text-white/80 flex items-center gap-2">
                     <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold">1</span>
-                    Appuyez sur le bouton <Share className="w-4 h-4 text-blue-400 inline" /> "Partager"
+                    Appuyez sur <Share className="w-4 h-4 text-blue-400 inline" /> "Partager"
                   </p>
                   <p className="text-xs text-white/80 flex items-center gap-2">
                     <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold">2</span>
                     Sélectionnez <PlusSquare className="w-4 h-4 text-white inline" /> "Sur l'écran d'accueil"
                   </p>
                 </div>
-                <Button 
+                <Button
                   onClick={() => setIsVisible(false)}
                   className="w-full rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold uppercase text-xs h-12"
                 >
@@ -121,14 +112,14 @@ export default function InstallPWA() {
               </div>
             ) : (
               <div className="flex gap-3">
-                <Button 
+                <Button
                   onClick={handleInstall}
                   disabled={!deferredPrompt}
                   className="flex-1 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[11px] tracking-widest h-12 shadow-lg shadow-primary/20"
                 >
                   <Download className="w-4 h-4 mr-2" /> Installer
                 </Button>
-                <Button 
+                <Button
                   onClick={() => setIsVisible(false)}
                   variant="outline"
                   className="rounded-2xl border-white/10 hover:bg-white/5 text-white/70 font-bold uppercase text-[11px] h-12"

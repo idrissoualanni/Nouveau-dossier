@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2, UserPlus, UserMinus, Check, Settings } from 'lucide-react'
 import { toast } from 'sonner'
@@ -35,7 +35,8 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
   const [announceContent, setAnnounceContent] = useState('')
   const [postingAnnounce, setPostingAnnounce] = useState(false)
   const [currentUser, setCurrentUser] = useState<any>(null)
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
   const posthog = usePostHog()
 
   useEffect(() => {
@@ -189,8 +190,38 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
+      <div className="min-h-screen bg-background pt-24 pb-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 animate-pulse">
+          {/* Back link skeleton */}
+          <div className="h-5 w-32 bg-white/10 rounded-lg mb-8" />
+          {/* Hero skeleton */}
+          <div className="rounded-[2.5rem] overflow-hidden bg-white/[0.03] border border-white/5 mb-12 p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center md:items-end">
+            <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-white/10 shrink-0" />
+            <div className="flex-1 space-y-4 w-full">
+              <div className="h-4 bg-white/10 rounded-lg w-1/4" />
+              <div className="h-10 bg-white/10 rounded-xl w-3/4" />
+              <div className="h-4 bg-white/5 rounded-lg w-1/2" />
+            </div>
+          </div>
+          {/* Tabs skeleton */}
+          <div className="flex gap-4 border-b border-white/5 mb-8">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="h-12 w-24 bg-white/5 rounded-lg" />
+            ))}
+          </div>
+          {/* Content skeleton */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="lg:col-span-2 space-y-3">
+              <div className="h-4 bg-white/5 rounded-lg w-full" />
+              <div className="h-4 bg-white/5 rounded-lg w-5/6" />
+              <div className="h-4 bg-white/5 rounded-lg w-4/6" />
+            </div>
+            <div className="space-y-4">
+              <div className="h-40 bg-white/[0.03] border border-white/[0.06] rounded-3xl" />
+              <div className="h-32 bg-white/[0.03] border border-white/[0.06] rounded-3xl" />
+            </div>
+          </div>
+        </div>
       </div>
     )
   }

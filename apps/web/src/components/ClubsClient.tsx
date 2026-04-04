@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import { Users, Plus, Search, Info } from 'lucide-react'
 import Link from 'next/link'
@@ -17,7 +17,8 @@ export default function ClubsClient() {
   const [clubs, setClubs] = useState<Club[]>([])
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
 
   useEffect(() => {
     fetchClubs()
@@ -80,8 +81,26 @@ export default function ClubsClient() {
 
         {/* Grid */}
         {loading ? (
-          <div className="flex justify-center py-20">
-            <div className="animate-spin w-8 h-8 border-2 border-primary/90 border-t-transparent rounded-full" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 animate-pulse">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-14 h-14 rounded-xl bg-white/10 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 bg-white/10 rounded-lg w-3/4" />
+                    <div className="h-3 bg-white/5 rounded-lg w-1/3" />
+                  </div>
+                </div>
+                <div className="space-y-2 mb-6">
+                  <div className="h-3 bg-white/5 rounded-lg w-full" />
+                  <div className="h-3 bg-white/5 rounded-lg w-5/6" />
+                </div>
+                <div className="flex gap-2">
+                  <div className="flex-1 h-9 bg-white/5 rounded-xl" />
+                  <div className="flex-1 h-9 bg-primary/5 rounded-xl" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -3,8 +3,9 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import ProjectCard from '@/components/ProjectCard'
+import { ProjectCardSkeleton } from '@/components/ui/card-skeleton'
 import { Clock, Flame, Inbox, Plus, Users } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 
 interface Project {
   id: string
@@ -22,12 +23,13 @@ interface Project {
   }
 }
 
+// Module-level singleton — created once, never re-created on re-renders
+const supabase = createClient()
+
 export default function FeedClient() {
   const [projects, setProjects] = useState<Project[]>([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<'recent' | 'popular' | 'following'>('recent')
-  const [followingIds, setFollowingIds] = useState<string[]>([])
-  const supabase = createClient()
 
   useEffect(() => {
     fetchProjects()
@@ -36,7 +38,7 @@ export default function FeedClient() {
   const fetchProjects = async () => {
     setLoading(true)
     const { data: { user } } = await supabase.auth.getUser()
-    
+
     let query = supabase
       .from('projects')
       .select('*, users(full_name, avatar_url, university)')
@@ -46,10 +48,9 @@ export default function FeedClient() {
         .from('follows')
         .select('following_id')
         .eq('follower_id', user.id)
-      
+
       const ids = follows?.map(f => f.following_id) || []
-      setFollowingIds(ids)
-      
+
       if (ids.length > 0) {
         query = query.in('user_id', ids)
       } else {
@@ -106,49 +107,67 @@ export default function FeedClient() {
           </div>
         </div>
 
-        {/* Projects grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 animate-pulse">
-                <div className="h-40 bg-white/5 rounded-xl mb-4" />
-                <div className="h-4 bg-white/5 rounded w-3/4 mb-2" />
-                <div className="h-3 bg-white/5 rounded w-1/2" />
-              </div>
-            ))}
-          </div>
-        ) : projects.length === 0 ? (
-          <div className="text-center py-20">
-            <div className="flex justify-center mb-6">
-              <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-white/20">
-                <Inbox className="w-10 h-10" />
-              </div>
-            </div>
-            <h2 className="text-xl font-semibold text-white mb-2">Aucun projet pour le moment</h2>
-            <p className="text-white/40 mb-6">Sois le premier à publier un projet !</p>
-            <a
-              href="/projects/new"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5"
+        {/* Projects grid — AnimatePresence wraps loading/loaded states for smooth cross-fade */}
+        <AnimatePresence mode="wait">
+          {loading ? (
+            <motion.div
+              key="skeleton"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6"
             >
-              <Plus className="w-5 h-5" /> Publier mon premier projet
-            </a>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5 lg:gap-6">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
+              {[1, 2, 3, 4, 5].map((i) => (
+                <ProjectCardSkeleton key={i} />
+              ))}
+            </motion.div>
+          ) : projects.length === 0 ? (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="text-center py-20"
+            >
+              <div className="flex justify-center mb-6">
+                <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-white/20">
+                  <Inbox className="w-10 h-10" />
+                </div>
+              </div>
+              <h2 className="text-xl font-semibold text-white mb-2">Aucun projet pour le moment</h2>
+              <p className="text-white/40 mb-6">Sois le premier à publier un projet !</p>
+              <a
+                href="/projects/new"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5"
               >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </div>
-        )}
+                <Plus className="w-5 h-5" /> Publier mon premier projet
+              </a>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="grid"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5 lg:gap-6"
+            >
+              {projects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: index * 0.05 }}
+                >
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )
 }
-

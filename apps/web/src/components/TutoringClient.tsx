@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
-import { GraduationCap, Search, Plus, Calendar, Clock, CheckCircle2, XCircle, Loader2, MessageCircle, Video, Bot } from 'lucide-react'
+import { GraduationCap, Search, Calendar, Clock, CheckCircle2, XCircle, MessageCircle, Video, Bot } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import JitsiMeeting from './JitsiMeeting'
@@ -38,7 +38,8 @@ export default function TutoringClient() {
   const [activeMeeting, setActiveMeeting] = useState<TutoringSession | null>(null)
   const [currentUserProfile, setCurrentUserProfile] = useState<any>(null)
   
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
   const router = useRouter()
 
   useEffect(() => {
@@ -121,8 +122,41 @@ export default function TutoringClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background pt-24 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
+      <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto animate-pulse">
+          {/* Header skeleton */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+            <div className="space-y-3">
+              <div className="h-8 bg-white/10 rounded-xl w-64" />
+              <div className="h-4 bg-white/5 rounded-lg w-80" />
+            </div>
+            <div className="flex gap-2">
+              <div className="h-10 w-28 bg-white/10 rounded-xl" />
+              <div className="h-10 w-72 bg-white/5 rounded-2xl hidden sm:block" />
+            </div>
+          </div>
+          {/* Search skeleton */}
+          <div className="h-11 bg-white/5 rounded-2xl w-full max-w-md mb-8" />
+          {/* Cards skeleton */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-16 h-16 rounded-2xl bg-white/10 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-5 bg-white/10 rounded-lg w-3/4" />
+                    <div className="h-3.5 bg-white/5 rounded w-1/2" />
+                    <div className="h-3 bg-white/5 rounded w-1/3" />
+                  </div>
+                </div>
+                <div className="flex gap-1.5 mb-4">
+                  {[1, 2, 3].map(j => <div key={j} className="h-6 w-16 bg-white/5 rounded-lg" />)}
+                </div>
+                <div className="h-11 bg-primary/5 border border-primary/10 rounded-2xl" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )
   }
@@ -190,7 +224,7 @@ export default function TutoringClient() {
                 <div key={mentor.id} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6 hover:border-primary/30 transition-all group">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center text-xl font-bold text-white shadow-xl overflow-hidden shadow-primary/10">
-                      {mentor.avatar_url ? <img src={mentor.avatar_url} className="w-full h-full object-cover" /> : mentor.full_name.charAt(0)}
+                      {mentor.avatar_url ? <img src={mentor.avatar_url} className="w-full h-full object-cover" loading="lazy" /> : mentor.full_name.charAt(0)}
                     </div>
                     <div className="flex-1">
                       <h3 className="font-bold text-white text-lg">{mentor.full_name}</h3>

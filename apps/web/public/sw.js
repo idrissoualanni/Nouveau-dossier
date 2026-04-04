@@ -62,21 +62,37 @@ self.addEventListener('fetch', (event) => {
               // Only cache successful GET requests
               if (event.request.method === 'GET' && fetchRes.status === 200) {
                 cache.put(event.request.url, fetchRes.clone());
-                // limit cache size
                 limitCacheSize(DYNAMIC_CACHE_NAME, 75);
               }
               return fetchRes;
             });
           })
           .catch(() => {
-            // Return the offline page for navigation requests
+            // Navigation requests → offline page
             if (event.request.mode === 'navigate') {
-              return caches.match('/offline.html');
+              return caches.match('/offline.html').then(
+                (res) => res || new Response('Hors ligne', { status: 503, statusText: 'Offline' })
+              );
             }
+            // All other requests → return 503 instead of undefined (prevents port closed error)
+            return new Response(null, { status: 503, statusText: 'Service Unavailable' });
           })
       );
     })
   );
+});
+
+// Handle messages from the page (Next.js router, PostHog, etc.)
+// Without this handler, message ports close immediately → "message port closed" error
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+  // ACK all other messages to keep ports open
+  if (event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ type: 'ACK' });
+  }
 });
 
 // Push notification event

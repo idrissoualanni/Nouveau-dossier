@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
 import { 
-  ChevronLeft, ChevronRight, Plus, 
+  ChevronLeft, ChevronRight, Plus,
   MapPin, Clock, Calendar as CalendarIcon,
-  Loader2, MoreHorizontal
+  MoreHorizontal
 } from 'lucide-react'
 import NewEventModal from './NewEventModal'
 import TicketModal from './TicketModal'
@@ -38,7 +38,8 @@ export default function CalendarClient() {
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   const [userRole, setUserRole] = useState<string | null>(null)
   
-  const supabase = createClient()
+  const supabaseRef = useRef(createClient())
+  const supabase = supabaseRef.current
 
   useEffect(() => {
     const checkUser = async () => {
@@ -164,9 +165,26 @@ export default function CalendarClient() {
           </div>
 
           {loading ? (
-             <div className="flex py-20 items-center justify-center">
-                <Loader2 className="w-6 h-6 text-primary/40 animate-spin" />
-             </div>
+            <div className="space-y-4 animate-pulse">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1 space-y-3">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 rounded-full bg-white/10" />
+                        <div className="h-2.5 bg-white/10 rounded w-16" />
+                      </div>
+                      <div className="h-5 bg-white/10 rounded-lg w-3/5" />
+                      <div className="flex gap-4">
+                        <div className="h-3 bg-white/5 rounded w-16" />
+                        <div className="h-3 bg-white/5 rounded w-24" />
+                      </div>
+                    </div>
+                    <div className="w-9 h-9 bg-white/5 rounded-xl" />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : eventsForSelectedDate.length === 0 ? (
             <div className="bg-white/[0.02] border border-dashed border-white/10 rounded-[2.5rem] p-12 text-center">
                <CalendarIcon className="w-10 h-10 text-white/5 mx-auto mb-4" />
