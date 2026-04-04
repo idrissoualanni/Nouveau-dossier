@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { algoliasearch } from 'algoliasearch'
 import { Search, Loader2, X, FileText, User, Building } from 'lucide-react'
+import { usePostHog } from 'posthog-js/react'
 
 // Initialize Algolia Client
 const appId = process.env.NEXT_PUBLIC_ALGOLIA_APP_ID || ''
@@ -22,6 +23,7 @@ export default function SearchModal({
   const [loading, setLoading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
+  const posthog = usePostHog()
 
   useEffect(() => {
     if (isOpen) {
@@ -64,6 +66,12 @@ export default function SearchModal({
         
         // On récupère les hits du premier (et seul) résultat
         const hits = (searchResults.results[0] as any)?.hits || []
+        
+        // Track search event
+        posthog.capture('search_performed', {
+          query: query,
+          results_count: hits.length
+        })
         
         setResults(hits)
       } catch (error) {
@@ -157,6 +165,13 @@ export default function SearchModal({
                   <button
                     key={hit.objectID}
                     onClick={() => {
+                      // Track click
+                      posthog.capture('search_result_clicked', {
+                        query: query,
+                        result_type: type,
+                        result_id: realId,
+                        result_title: hit.title || hit.name
+                      })
                       onClose()
                       router.push(href)
                     }}

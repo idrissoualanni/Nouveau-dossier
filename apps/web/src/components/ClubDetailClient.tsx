@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase'
 import { Users, Calendar, MapPin, Share2, Shield, MessageSquare, ChevronLeft, Loader2, UserPlus, UserMinus, Check, Settings } from 'lucide-react'
 import { toast } from 'sonner'
 import Link from 'next/link'
+import { usePostHog } from 'posthog-js/react'
 import MapComponent from './MapComponent'
 
 interface Club {
@@ -35,6 +36,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
   const [postingAnnounce, setPostingAnnounce] = useState(false)
   const [currentUser, setCurrentUser] = useState<any>(null)
   const supabase = createClient()
+  const posthog = usePostHog()
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => setCurrentUser(user))
@@ -132,6 +134,13 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       
       if (!error) {
         setIsMember(false)
+        
+        // Track event
+        posthog.capture('club_left', {
+          club_id: clubId,
+          club_name: club?.name
+        })
+        
         toast.info("Vous avez quitté le club")
       }
     } else {
@@ -146,6 +155,14 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       if (!error) {
         setIsMember(true)
         setMemberStatus('pending')
+        
+        // Track event
+        posthog.capture('club_joined', {
+          club_id: clubId,
+          club_name: club?.name,
+          status: 'pending'
+        })
+        
         toast.success("Demande d'adhésion envoyée !")
         
         // Notify club admin (optional but good)

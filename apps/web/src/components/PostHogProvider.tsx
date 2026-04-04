@@ -2,32 +2,34 @@
 
 import posthog from 'posthog-js'
 import { PostHogProvider } from 'posthog-js/react'
-import { useEffect } from 'react'
+import PostHogPageView from './PostHogPageView'
+import PostHogAuthProvider from './PostHogAuthProvider'
 
 if (typeof window !== 'undefined') {
-  posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://app.posthog.com',
-    person_profiles: 'identified_only',
-    capture_pageview: false, // On le fait manuellement pour Next.js (App Router)
-    mask_all_text: true, // Masquage par défaut pour la vie privée
-    mask_all_element_attributes: true,
-  })
+  const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY
+  if (posthogKey && !posthogKey.includes('placeholder')) {
+    posthog.init(posthogKey, {
+      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://app.posthog.com',
+      person_profiles: 'identified_only',
+      capture_pageview: false, 
+      mask_all_text: true, 
+      mask_all_element_attributes: true,
+      persistence: 'localStorage',
+      autocapture: true,
+      session_recording: {
+        maskAllInputs: true, // Haute confidentialité sur les champs de saisie
+        maskTextSelector: '.mask-text', // Optionnel : masquer manuellement certains blocs avec cette classe
+      }
+    })
+  }
 }
 
 export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    // Tracking des changements de route pour Next.js
-    const handleRouteChange = () => {
-      posthog.capture('$pageview')
-    }
-    
-    // Initial capture
-    handleRouteChange()
-    
-    // Note: Dans une application plus complexe, on écouterait les événements de router ici
-    // Mais PostHog s'en occupe souvent automatiquement si capture_pageview est true.
-    // Ici on reste prudent avec le masquage activé.
-  }, [])
-
-  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
+  return (
+    <PostHogProvider client={posthog}>
+      <PostHogPageView />
+      <PostHogAuthProvider />
+      {children}
+    </PostHogProvider>
+  )
 }

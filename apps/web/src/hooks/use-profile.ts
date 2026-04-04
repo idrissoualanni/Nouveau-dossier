@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { usePostHog } from 'posthog-js/react'
 import { uploadToCloudinary } from '@/lib/cloudinary'
 
 export interface Profile {
@@ -77,6 +78,7 @@ export function useProfile(targetUserId?: string) {
 
   const supabase = createClient()
   const router = useRouter()
+  const posthog = usePostHog()
 
   const fetchProfileData = useCallback(async () => {
     setLoading(true)
@@ -213,6 +215,12 @@ export function useProfile(targetUserId?: string) {
         setIsFollowing(true)
         setFollowersCount(prev => prev + 1)
         
+        // Track event
+        posthog.capture('user_followed', {
+          target_user_id: profile.id,
+          follower_id: currentUserId
+        })
+        
         // Notify
         await supabase.from('notifications').insert({
           user_id: profile.id,
@@ -240,6 +248,12 @@ export function useProfile(targetUserId?: string) {
 
       if (error) throw error
       setProfile(prev => prev ? { ...prev, ...updatedData } : prev)
+      
+      // Track event
+      posthog.capture('profile_updated', {
+        fields: Object.keys(updatedData)
+      })
+      
       toast.success("Profil mis à jour !")
       return true
     } catch (error: any) {

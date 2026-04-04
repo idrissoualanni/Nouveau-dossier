@@ -8,11 +8,13 @@ export async function checkIntegrationsStatus() {
   const hasResend = !!process.env.RESEND_API_KEY
   const hasAlgolia = !!(process.env.NEXT_PUBLIC_ALGOLIA_APP_ID && process.env.ALGOLIA_ADMIN_KEY)
   const hasSupabase = !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  const hasPostHog = !!process.env.NEXT_PUBLIC_POSTHOG_KEY
 
   return {
     resend: hasResend,
     algolia: hasAlgolia,
-    supabase: hasSupabase
+    supabase: hasSupabase,
+    posthog: hasPostHog
   }
 }
 

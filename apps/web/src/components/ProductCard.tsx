@@ -5,6 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { getOptimizedUrl } from '@/lib/cloudinary'
+import { usePostHog } from 'posthog-js/react'
+import { useEffect } from 'react'
 
 interface ProductProps {
   product: {
@@ -31,6 +33,17 @@ const CATEGORY_EMOJIS: Record<string, string> = {
 
 export default function ProductCard({ product, onBuy }: ProductProps) {
   const [liked, setLiked] = useState(false)
+  const posthog = usePostHog()
+
+  useEffect(() => {
+    // Track item view on mount
+    posthog.capture('item_viewed', {
+      item_id: product.id,
+      item_title: product.title,
+      item_price: product.price_fcfa,
+      item_type: product.type
+    })
+  }, [product.id, product.title, product.price_fcfa, product.type, posthog])
 
   const formatPrice = (price: number) => {
     if (price === 0 || product.is_free) return 'GRATUIT'
@@ -93,7 +106,15 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
 
         {/* Bookmark */}
         <button 
-          onClick={() => setLiked(!liked)}
+          onClick={() => {
+            const nextLiked = !liked
+            setLiked(nextLiked)
+            posthog.capture('item_liked', {
+              item_id: product.id,
+              item_title: product.title,
+              liked: nextLiked
+            })
+          }}
           className={`absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md border transition-all z-10 ${
             liked 
               ? 'bg-red-500/20 border-red-500/30 text-red-400' 
@@ -161,7 +182,14 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
         </Link>
 
         <button 
-          onClick={() => onBuy(product.id)}
+          onClick={() => {
+            onBuy(product.id)
+            posthog.capture('item_buy_intent', {
+              item_id: product.id,
+              item_title: product.title,
+              item_price: product.price_fcfa
+            })
+          }}
           className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all hover:shadow-lg ${
             isFree 
               ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white hover:shadow-emerald-500/20'
