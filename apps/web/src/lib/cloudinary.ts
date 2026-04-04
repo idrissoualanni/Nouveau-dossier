@@ -13,7 +13,9 @@ export async function uploadToCloudinary(file: File, folder: string = 'general')
     
     const { signature, timestamp, apiKey, cloudName } = await authRes.json()
 
-    // 2. Upload to Cloudinary
+    // 2. Upload to Cloudinary — use 'raw' for non-image files (PDFs, docs, etc.)
+    const resourceType = file.type.startsWith('image/') ? 'image' : 'raw'
+
     const formData = new FormData()
     formData.append('file', file)
     formData.append('api_key', apiKey)
@@ -22,7 +24,7 @@ export async function uploadToCloudinary(file: File, folder: string = 'general')
     formData.append('folder', folder)
 
     const uploadRes = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+      `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`,
       {
         method: 'POST',
         body: formData

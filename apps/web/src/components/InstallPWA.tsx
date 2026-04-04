@@ -23,9 +23,17 @@ export default function InstallPWA() {
     const isiOS = /iphone|ipad/i.test(ua)
     setIsIOS(isiOS)
 
-    // Android / Chrome: capture the native install prompt
+    // Android / Chrome: check if event was captured before React hydrated
+    const early = (window as any).__pwaInstallEvent
+    if (early) {
+      setDeferredPrompt(early)
+      setIsVisible(true)
+    }
+
+    // Also listen for future events (in case React hydrated fast enough to catch it)
     const handler = (e: any) => {
       e.preventDefault()
+      ;(window as any).__pwaInstallEvent = e
       setDeferredPrompt(e)
       setIsVisible(true)
     }
@@ -33,17 +41,20 @@ export default function InstallPWA() {
 
     // iOS: show manual instructions after 4 s
     let iosTimer: ReturnType<typeof setTimeout> | null = null
-    if (isiOS && !(window.navigator as any).standalone) {
+    if (isiOS) {
       iosTimer = setTimeout(() => setIsVisible(true), 4000)
     }
 
-    window.addEventListener('appinstalled', () => {
+    const onInstalled = () => {
       setIsVisible(false)
       setDeferredPrompt(null)
-    })
+      ;(window as any).__pwaInstallEvent = null
+    }
+    window.addEventListener('appinstalled', onInstalled)
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handler)
+      window.removeEventListener('appinstalled', onInstalled)
       if (iosTimer) clearTimeout(iosTimer)
     }
   }, [])

@@ -36,6 +36,13 @@ export default function RootLayout({
   return (
     <html lang="fr" className={cn("dark font-sans", geist.variable)}>
       <head>
+        {/* Capture beforeinstallprompt early — before React hydrates */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          window.addEventListener('beforeinstallprompt', function(e) {
+            e.preventDefault();
+            window.__pwaInstallEvent = e;
+          });
+        ` }} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

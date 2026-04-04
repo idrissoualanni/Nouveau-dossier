@@ -367,10 +367,8 @@ export function useProfile(targetUserId?: string) {
     }
   }
 
-  const handleDeleteDoc = async (docId: string, fileUrl: string) => {
+  const handleDeleteDoc = async (docId: string, _fileUrl: string) => {
     try {
-      const path = fileUrl.split('user-documents/').pop()
-      if (path) await supabase.storage.from('user-documents').remove([decodeURIComponent(path)])
       await supabase.from('user_documents').delete().eq('id', docId)
       setUserDocs(prev => prev.filter(d => d.id !== docId))
       toast.success("Document supprimé")
