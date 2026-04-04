@@ -69,6 +69,15 @@ export default function RootLayout({
             window.addEventListener('load', function() {
               navigator.serviceWorker.register('/sw.js').then(function(reg) {
                 console.log('SW enregistré:', reg.scope);
+                
+                // Demander la permission pour les notifications
+                if ('Notification' in window) {
+                  Notification.requestPermission().then(function(permission) {
+                    if (permission === 'granted') {
+                      console.log('Permission de notification accordée.');
+                    }
+                  });
+                }
               }).catch(function(err) {
                 console.log('SW échec:', err);
               });

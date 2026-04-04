@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useRouter, usePathname } from 'next/navigation'
 import {
   Home, Search, MessageCircle, Plus, Users, ShoppingBag,
-  User as UserIcon, LogOut, ChevronDown,
+  User as UserIcon, LogOut, ChevronDown, Settings,
   BookOpen, Briefcase, LayoutDashboard, Menu, X as XIcon, Calendar as CalendarIcon, Compass, GraduationCap, Video
 } from 'lucide-react'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
@@ -277,6 +277,9 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                         <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                           <UserIcon className="w-4 h-4" /> Mon profil
                         </Link>
+                        <Link href="/settings" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
+                          <div className="w-4 h-4 flex items-center justify-center"><Settings className="w-4 h-4" /></div> Paramètres
+                        </Link>
                         {user?.role === 'admin' && (
                           <Link href="/admin" className="flex items-center gap-3 px-4 py-2.5 text-sm text-indigo-400 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                             <div className="w-4 h-4 flex items-center justify-center">🛡️</div> Administration
@@ -409,6 +412,12 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                 <UserIcon className="w-4 h-4" />
               </div>
               Mon profil
+            </Link>
+            <Link href="/settings" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-white/60 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+              <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Settings className="w-4 h-4" />
+              </div>
+              Paramètres
             </Link>
             {user?.role === 'admin' && (
               <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-indigo-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">

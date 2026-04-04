@@ -78,3 +78,48 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// Push notification event
+self.addEventListener('push', (event) => {
+  let data = { title: 'Campus Connect', body: 'Nouvelle notification !' };
+  if (event.data) {
+    try {
+      data = event.data.json();
+    } catch (e) {
+      data = { title: 'Campus Connect', body: event.data.text() };
+    }
+  }
+
+  const options = {
+    body: data.body || data.message || 'Notification reçue.',
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-192x192.png',
+    vibrate: [100, 50, 100],
+    data: {
+      url: data.url || '/'
+    }
+  };
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'Campus Connect', options)
+  );
+});
+
+// Notification click event
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      if (clientList.length > 0) {
+        let client = clientList[0];
+        for (let i = 0; i < clientList.length; i++) {
+          if (clientList[i].focused) {
+            client = clientList[i];
+          }
+        }
+        return client.focus();
+      }
+      return clients.openWindow(event.notification.data.url);
+    })
+  );
+});
