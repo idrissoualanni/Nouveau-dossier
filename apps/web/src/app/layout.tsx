@@ -43,9 +43,13 @@ export default function RootLayout({
     <html lang="fr" className={cn("dark font-sans", geist.variable)}>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Campus Connect" />
-        <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="msapplication-TileImage" content="/icons/icon-192x192.png" />
+        <meta name="msapplication-TileColor" content="#4f46e5" />
+        <meta name="theme-color" content="#4f46e5" />
         
         {/* Google Analytics */}
         <Script 
@@ -63,10 +67,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `
           if ('serviceWorker' in navigator) {
             window.addEventListener('load', function() {
-              navigator.serviceWorker.register('/sw.js').then(function(registration) {
-                console.log('ServiceWorker registration successful with scope: ', registration.scope);
-              }, function(err) {
-                console.log('ServiceWorker registration failed: ', err);
+              navigator.serviceWorker.register('/sw.js').then(function(reg) {
+                console.log('SW enregistré:', reg.scope);
+              }).catch(function(err) {
+                console.log('SW échec:', err);
               });
             });
           }
