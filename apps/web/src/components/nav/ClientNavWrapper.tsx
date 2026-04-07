@@ -57,6 +57,8 @@ export default function ClientNavWrapper() {
     <>
       <MobileTopBar
         isLoggedIn={isLoggedIn}
+        role={role}
+        userId={userId}
         onSearchOpen={() => setIsSearchOpen(true)}
       />
       <MobileBottomNav
