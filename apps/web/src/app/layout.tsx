@@ -32,6 +32,7 @@ export const viewport: Viewport = {
 import { CSPostHogProvider } from '@/components/PostHogProvider'
 import InstallPWA from '@/components/InstallPWA'
 import GAPageView from '@/components/GAPageView'
+import { ThemeProvider } from '@/components/ThemeProvider'
 
 export default function RootLayout({
   children,
@@ -41,8 +42,14 @@ export default function RootLayout({
   return (
     <html lang="fr" className={cn("dark font-sans", geist.variable)}>
       <head>
-        {/* Capture beforeinstallprompt early — before React hydrates */}
+        {/* Apply saved theme before React hydrates — prevents flash */}
         <script dangerouslySetInnerHTML={{ __html: `
+          (function() {
+            var t = localStorage.getItem('cc_theme');
+            var html = document.documentElement;
+            html.classList.remove('dark', 'light');
+            html.classList.add(t === 'light' ? 'light' : 'dark');
+          })();
           window.addEventListener('beforeinstallprompt', function(e) {
             e.preventDefault();
             window.__pwaInstallEvent = e;
@@ -86,6 +93,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <script src="https://meet.jit.si/external_api.js" async></script>
+        <ThemeProvider>
         <CSPostHogProvider>
           <GAPageView />
           <TooltipProvider>
@@ -100,6 +108,7 @@ export default function RootLayout({
             </SidebarProvider>
           </TooltipProvider>
         </CSPostHogProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -230,6 +230,46 @@ body {
   /* Inherit from root */
 }
 
+/* ── LIGHT THEME ── */
+.light {
+  --background: oklch(0.98 0.004 264);
+  --foreground: oklch(0.13 0.015 264);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.13 0.015 264);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.13 0.015 264);
+
+  --primary: oklch(0.546 0.245 262.9);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.93 0.008 264);
+  --secondary-foreground: oklch(0.20 0.015 264);
+
+  --muted: oklch(0.93 0.008 264);
+  --muted-foreground: oklch(0.48 0.025 264);
+
+  --accent: oklch(0.93 0.008 264);
+  --accent-foreground: oklch(0.20 0.015 264);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.13 0.015 264 / 12%);
+  --input: oklch(0.13 0.015 264 / 8%);
+  --ring: oklch(0.546 0.245 262.9 / 70%);
+
+  --sidebar: oklch(0.96 0.006 264);
+  --sidebar-foreground: oklch(0.13 0.015 264);
+  --sidebar-primary: oklch(0.546 0.245 262.9);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.90 0.010 264);
+  --sidebar-accent-foreground: oklch(0.13 0.015 264);
+  --sidebar-border: oklch(0.13 0.015 264 / 10%);
+  --sidebar-ring: oklch(0.546 0.245 262.9 / 70%);
+}
+
 @layer base {
   * {
     @apply border-border/50 outline-ring/40;
