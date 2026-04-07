@@ -131,7 +131,7 @@ export default function NotificationsClient() {
     if (items.length === 0) return null
     return (
       <div className="mb-6">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-white/25 mb-2 px-1">{title}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60 mb-2 px-1">{title}</p>
         <div className="space-y-1">
           {items.map(n => {
             const Icon = TYPE_ICON[n.type] ?? Bell
@@ -142,26 +142,26 @@ export default function NotificationsClient() {
                 className={cn(
                   'w-full flex items-start gap-3 px-4 py-3 rounded-xl text-left transition-all',
                   !n.is_read
-                    ? 'bg-white/[0.02] border-l-2 border-primary hover:bg-white/[0.04]'
-                    : 'hover:bg-white/[0.03]',
+                    ? 'bg-white/[0.02] border-l-2 border-primary hover:bg-muted/40'
+                    : 'hover:bg-muted/30',
                   n.link ? 'cursor-pointer' : 'cursor-default'
                 )}
               >
                 <div className={cn(
                   'w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5',
-                  !n.is_read ? 'bg-primary/10' : 'bg-white/[0.04]'
+                  !n.is_read ? 'bg-primary/10' : 'bg-muted/40'
                 )}>
-                  <Icon className={cn('w-4 h-4', !n.is_read ? 'text-primary' : 'text-white/40')} strokeWidth={1.75} />
+                  <Icon className={cn('w-4 h-4', !n.is_read ? 'text-primary' : 'text-muted-foreground')} strokeWidth={1.75} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className={cn('text-sm font-semibold truncate', !n.is_read ? 'text-white' : 'text-white/60')}>
+                  <p className={cn('text-sm font-semibold truncate', !n.is_read ? 'text-white' : 'text-muted-foreground')}>
                     {n.title}
                   </p>
                   {n.content && (
                     <p className="text-xs text-white/35 line-clamp-1 mt-0.5">{n.content}</p>
                   )}
                 </div>
-                <span className="text-[10px] text-white/25 flex-shrink-0 mt-1">
+                <span className="text-[10px] text-muted-foreground/60 flex-shrink-0 mt-1">
                   {timeAgo(n.created_at)}
                 </span>
               </button>
@@ -180,13 +180,13 @@ export default function NotificationsClient() {
         <div>
           <h1 className="text-2xl font-black text-white uppercase italic tracking-tight">Notifications</h1>
           {unreadCount > 0 && (
-            <p className="text-xs text-white/40 mt-0.5">{unreadCount} non lue{unreadCount > 1 ? 's' : ''}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">{unreadCount} non lue{unreadCount > 1 ? 's' : ''}</p>
           )}
         </div>
         {unreadCount > 0 && (
           <button
             onClick={markAllRead}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-xs text-white/50 hover:text-white hover:bg-white/[0.08] transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted/40 border border-white/[0.07] text-xs text-muted-foreground hover:text-white hover:bg-white/[0.08] transition-all"
           >
             <Check className="w-3.5 h-3.5" strokeWidth={2} />
             Tout marquer comme lu
@@ -204,7 +204,7 @@ export default function NotificationsClient() {
               'flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-all',
               tab === t.id
                 ? 'bg-primary text-white border-primary/50'
-                : 'bg-white/[0.04] text-white/50 border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
+                : 'bg-muted/40 text-muted-foreground border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
             )}
           >
             {t.label}
@@ -221,7 +221,7 @@ export default function NotificationsClient() {
       ) : filtered.length === 0 ? (
         <div className="text-center py-20">
           <Bell className="w-8 h-8 text-white/15 mx-auto mb-3" strokeWidth={1.5} />
-          <p className="text-sm text-white/30">Aucune notification dans cette categorie</p>
+          <p className="text-sm text-muted-foreground/70">Aucune notification dans cette categorie</p>
         </div>
       ) : (
         <>

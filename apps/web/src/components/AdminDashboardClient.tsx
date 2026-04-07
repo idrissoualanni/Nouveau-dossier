@@ -98,20 +98,20 @@ export default function AdminDashboardClient() {
             <BarChart3 className="w-4 h-4" />
             <span>Console Administration</span>
           </div>
-          <h1 className="text-4xl font-black text-white tracking-tight">
+          <h1 className="text-4xl font-black text-foreground tracking-tight">
             Bonjour, Administrateur
           </h1>
-          <p className="text-white/40 mt-2">
+          <p className="text-muted-foreground mt-2">
             Supervision globale de l&apos;écosystème Campus Connect.
           </p>
         </div>
-        <div className="flex items-center gap-4 p-4 rounded-3xl bg-white/[0.03] border border-white/[0.06]">
+        <div className="flex items-center gap-4 p-4 rounded-3xl bg-muted/30 border border-border">
           <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-blue-400">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[10px] font-black text-white/20 uppercase tracking-widest">Activité Temps Réel</div>
-            <div className="text-xs text-white/60 font-medium flex items-center gap-1.5">
+            <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest">Activité Temps Réel</div>
+            <div className="text-xs text-muted-foreground font-medium flex items-center gap-1.5">
               Monitoring activé <Check className="w-3 h-3 text-emerald-400" />
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function AdminDashboardClient() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
           {statCards.map((card) => (
             <Link key={card.label} href={card.link} className="group relative block transition-all duration-300">
-              <Card className="p-6 bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 overflow-hidden rounded-[2rem] border-none shadow-2xl h-full">
+              <Card className="p-6 bg-muted/30 border-border hover:bg-muted/50 hover:border-white/10 transition-all duration-300 overflow-hidden rounded-[2rem] border-none shadow-2xl h-full">
                 <CardContent className="p-0 relative h-full">
                   {/* Background Icon */}
                   <div className="absolute -right-4 -bottom-4 w-24 h-24 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity rotate-12">
@@ -147,8 +147,8 @@ export default function AdminDashboardClient() {
                   
                   <div className="text-3xl font-black text-white mb-1">{card.value}</div>
                   <div className="flex items-center justify-between">
-                    <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">{card.label}</div>
-                    <ArrowUpRight className="w-3 h-3 text-white/10 group-hover:text-white/40 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">{card.label}</div>
+                    <ArrowUpRight className="w-3 h-3 text-white/10 group-hover:text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </CardContent>
               </Card>
@@ -161,12 +161,12 @@ export default function AdminDashboardClient() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* News Feed / Activity */}
         <div className="lg:col-span-8 space-y-8">
-          <div className="bg-white/[0.03] border border-white/[0.06] rounded-[2.5rem] p-8">
+          <div className="bg-muted/30 border border-border rounded-[2.5rem] p-8">
              <div className="flex items-center justify-between mb-8">
                 <h3 className="text-lg font-bold text-white">Vérification des accès</h3>
                 <Link href="/admin/users" className="text-xs text-blue-400 font-bold hover:underline">Gérer tout</Link>
              </div>
-             <p className="text-sm text-white/40 leading-relaxed max-w-lg mb-8">
+             <p className="text-sm text-muted-foreground leading-relaxed max-w-lg mb-8">
                 Le système de modération permet de maintenir un campus sain. Chaque signalement doit être traité sous 24h.
              </p>
              <div className="p-6 rounded-2xl bg-amber-500/5 border border-amber-500/10">

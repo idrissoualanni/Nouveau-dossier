@@ -101,10 +101,10 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background text-white p-6 text-center">
         <div className="w-20 h-20 bg-white/5 rounded-3xl flex items-center justify-center mb-6">
-          <User className="w-10 h-10 text-white/20" />
+          <User className="w-10 h-10 text-muted-foreground/50" />
         </div>
         <h2 className="text-2xl font-black mb-2">Vendeur introuvable</h2>
-        <p className="text-white/40 mb-8 max-w-xs">Ce compte n'existe plus ou a été désactivé par l'administrateur.</p>
+        <p className="text-muted-foreground mb-8 max-w-xs">Ce compte n'existe plus ou a été désactivé par l'administrateur.</p>
         <Link href="/marketplace">
           <Button variant="outline">Retour au Marketplace</Button>
         </Link>
@@ -129,7 +129,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
         <div className="mb-10">
           <Link 
             href="/marketplace"
-            className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span className="text-sm font-bold uppercase tracking-widest pt-0.5">Marketplace</span>
@@ -140,13 +140,13 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
         <div className="relative overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50 group-hover:opacity-70 transition-opacity" />
           
-          <div className="relative bg-white/[0.03] backdrop-blur-3xl border border-white/[0.08] rounded-[3rem] p-8 md:p-12 mb-16 shadow-2xl shadow-primary/5">
+          <div className="relative bg-muted/30 backdrop-blur-3xl border border-border rounded-[3rem] p-8 md:p-12 mb-16 shadow-2xl shadow-primary/5">
             
             <div className="flex flex-col md:flex-row gap-8 md:items-center">
               
               {/* Avatar */}
               <div className="relative shrink-0">
-                <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] bg-white/[0.03] border-2 border-white/10 overflow-hidden ring-8 ring-primary/5">
+                <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] bg-muted/30 border-2 border-white/10 overflow-hidden ring-8 ring-primary/5">
                   {seller.avatar_url ? (
                     <img 
                       src={getOptimizedUrl(seller.avatar_url, 'avatar')} 
@@ -170,7 +170,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
               <div className="flex-1 space-y-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-3">
-                    <h1 className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase italic">
+                    <h1 className="text-3xl md:text-5xl font-black text-foreground tracking-tighter uppercase italic">
                       {seller.full_name}
                     </h1>
                     {seller.is_entrepreneur && (
@@ -179,7 +179,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/40 font-bold text-xs uppercase tracking-widest pt-2">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground font-bold text-xs uppercase tracking-widest pt-2">
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-primary" />
                       {seller.university || 'Campus Connect'}
@@ -191,7 +191,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
                   </div>
                 </div>
 
-                <p className="text-white/60 text-lg leading-relaxed max-w-2xl font-medium">
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl font-medium">
                   {seller.bio || "Cet étudiant n'a pas encore rédigé sa bio de vendeur."}
                 </p>
 
@@ -200,7 +200,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
                     <Mail className="w-4 h-4" /> Contacter
                   </Button>
                   <Link href={`/profile/${sellerId}`}>
-                    <Button variant="ghost" className="rounded-2xl gap-2 text-white/40 hover:text-white px-6 font-black uppercase text-[10px] tracking-widest h-11">
+                    <Button variant="ghost" className="rounded-2xl gap-2 text-muted-foreground hover:text-white px-6 font-black uppercase text-[10px] tracking-widest h-11">
                       Voir le profil étudiant <ExternalLink className="w-3 h-3" />
                     </Button>
                   </Link>
@@ -211,7 +211,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
               <div className="md:w-64 grid grid-cols-2 md:grid-cols-1 gap-4">
                 <div className="bg-white/5 rounded-3xl p-6 border border-white/5 hover:border-primary/20 transition-all group/stat">
                   <div className="flex flex-col gap-1">
-                    <span className="text-white/20 text-[10px] font-black uppercase tracking-widest">Articles actifs</span>
+                    <span className="text-muted-foreground/50 text-[10px] font-black uppercase tracking-widest">Articles actifs</span>
                     <div className="flex items-center gap-3">
                       <span className="text-3xl font-black text-white group-hover:text-primary transition-colors">{products.length}</span>
                       <ShoppingBag className="w-5 h-5 text-white/10" />
@@ -220,7 +220,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
                 </div>
                 <div className="bg-white/5 rounded-3xl p-6 border border-white/5 hover:border-emerald-500/20 transition-all group/stat">
                    <div className="flex flex-col gap-1">
-                    <span className="text-white/20 text-[10px] font-black uppercase tracking-widest">Réputation</span>
+                    <span className="text-muted-foreground/50 text-[10px] font-black uppercase tracking-widest">Réputation</span>
                     <div className="flex items-center gap-3">
                       <span className="text-3xl font-black text-white group-hover:text-emerald-500 transition-colors">4.8</span>
                       <Star className="w-5 h-5 text-amber-500 fill-amber-500/20" />
@@ -240,7 +240,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
               <span className="w-12 h-1 bg-primary rounded-full" />
               Annonces en ligne
             </h2>
-            <div className="px-4 py-2 bg-white/5 rounded-xl border border-white/10 text-[10px] font-black text-white/30 uppercase tracking-widest">
+            <div className="px-4 py-2 bg-white/5 rounded-xl border border-white/10 text-[10px] font-black text-muted-foreground/70 uppercase tracking-widest">
               {products.length} Objet{products.length > 1 ? 's' : ''}
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
             ) : (
               <div className="col-span-full py-20 text-center border-2 border-dashed border-white/5 rounded-[3rem]">
                 <Package className="w-12 h-12 text-white/5 mx-auto mb-6" />
-                <p className="text-white/20 font-black uppercase tracking-widest text-sm">Aucune annonce active pour le moment</p>
+                <p className="text-muted-foreground/50 font-black uppercase tracking-widest text-sm">Aucune annonce active pour le moment</p>
               </div>
             )}
           </div>

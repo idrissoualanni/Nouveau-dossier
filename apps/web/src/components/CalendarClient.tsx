@@ -104,14 +104,14 @@ export default function CalendarClient() {
       <div className="flex flex-col md:flex-row gap-8 items-start">
         
         {/* Left: Compact Calendar Picker */}
-        <div className="w-full md:w-[320px] bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-5 shrink-0 shadow-2xl">
+        <div className="w-full md:w-[320px] bg-muted/30 border border-border rounded-[2rem] p-5 shrink-0 shadow-2xl">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-sm font-black text-white uppercase tracking-widest">{monthName}</h2>
             <div className="flex gap-1">
-              <button onClick={prevMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-white/40 hover:text-white transition-all">
+              <button onClick={prevMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-muted-foreground hover:text-white transition-all">
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <button onClick={nextMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-white/40 hover:text-white transition-all">
+              <button onClick={nextMonth} className="p-1.5 hover:bg-white/5 rounded-lg text-muted-foreground hover:text-white transition-all">
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -119,7 +119,7 @@ export default function CalendarClient() {
 
           <div className="grid grid-cols-7 gap-1 mb-2 text-center">
             {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, index) => (
-              <div key={index} className="text-[10px] font-black text-white/20 uppercase tracking-widest h-8 flex items-center justify-center">
+              <div key={index} className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest h-8 flex items-center justify-center">
                 {d}
               </div>
             ))}
@@ -132,7 +132,7 @@ export default function CalendarClient() {
                   !date ? 'opacity-0' : 
                   date.toDateString() === selectedDate.toDateString() 
                     ? 'bg-primary text-white shadow-lg shadow-primary/20 scale-110 z-10' 
-                    : 'text-white/60 hover:bg-white/5 hover:text-white'
+                    : 'text-muted-foreground hover:bg-white/5 hover:text-white'
                 }`}
               >
                 {date?.getDate()}
@@ -146,7 +146,7 @@ export default function CalendarClient() {
           {(userRole === 'admin' || userRole === 'club_admin') && (
             <button 
               onClick={() => setIsModalOpen(true)}
-              className="w-full mt-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all group"
+              className="w-full mt-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-muted-foreground text-xs font-bold flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all group"
             >
               <Plus className="w-4 h-4 text-primary group-hover:scale-125 transition-transform" /> Créer un événement
             </button>
@@ -159,7 +159,7 @@ export default function CalendarClient() {
             <h3 className="text-xl font-bold text-white">
               {selectedDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
             </h3>
-            <span className="text-[10px] font-black text-white/20 uppercase tracking-widest">
+            <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest">
               {eventsForSelectedDate.length} Événement{eventsForSelectedDate.length > 1 ? 's' : ''}
             </span>
           </div>
@@ -167,7 +167,7 @@ export default function CalendarClient() {
           {loading ? (
             <div className="space-y-4 animate-pulse">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6">
+                <div key={i} className="bg-muted/30 border border-border rounded-[2rem] p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 space-y-3">
                       <div className="flex items-center gap-2">
@@ -188,7 +188,7 @@ export default function CalendarClient() {
           ) : eventsForSelectedDate.length === 0 ? (
             <div className="bg-white/[0.02] border border-dashed border-white/10 rounded-[2.5rem] p-12 text-center">
                <CalendarIcon className="w-10 h-10 text-white/5 mx-auto mb-4" />
-               <p className="text-sm text-white/20 font-medium italic">Rien de prévu pour cette journée.</p>
+               <p className="text-sm text-muted-foreground/50 font-medium italic">Rien de prévu pour cette journée.</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -196,32 +196,32 @@ export default function CalendarClient() {
                 <div 
                   key={event.id}
                   onClick={() => setSelectedEvent(event)}
-                  className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6 hover:border-white/20 hover:bg-white/[0.05] transition-all cursor-pointer group"
+                  className="bg-muted/30 border border-border rounded-[2rem] p-6 hover:border-white/20 hover:bg-muted/50 transition-all cursor-pointer group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <span className={`w-2 h-2 rounded-full ${EVENT_TYPES.find(t => t.id === event.type)?.color || 'bg-slate-500'}`} />
-                        <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">
+                        <span className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.2em]">
                           {EVENT_TYPES.find(t => t.id === event.type)?.label || 'Événement'}
                         </span>
                       </div>
                       <h4 className="text-lg font-bold text-white group-hover:text-primary transition-colors mb-4">{event.title}</h4>
                       
                       <div className="flex flex-wrap gap-4">
-                        <div className="flex items-center gap-2 text-xs text-white/40">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Clock className="w-3.5 h-3.5" />
                           {new Date(event.start_date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                         </div>
                         {event.location && (
-                          <div className="flex items-center gap-2 text-xs text-white/40">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
                             <MapPin className="w-3.5 h-3.5" />
                             {event.location}
                           </div>
                         )}
                       </div>
                     </div>
-                    <button className="p-2 rounded-xl bg-white/5 text-white/20 group-hover:text-white transition-all">
+                    <button className="p-2 rounded-xl bg-white/5 text-muted-foreground/50 group-hover:text-white transition-all">
                       <MoreHorizontal className="w-5 h-5" />
                     </button>
                   </div>

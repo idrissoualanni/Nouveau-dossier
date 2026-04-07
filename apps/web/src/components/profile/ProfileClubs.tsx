@@ -23,7 +23,7 @@ export default function ProfileClubs({ clubs, isOwner, userName }: ProfileClubsP
       <div className="flex items-center justify-between px-2">
         <h2 className="text-xl font-black text-white uppercase tracking-tight">
           Clubs & Associations
-          <span className="ml-3 text-sm text-white/20 font-bold">({clubs.length})</span>
+          <span className="ml-3 text-sm text-muted-foreground/50 font-bold">({clubs.length})</span>
         </h2>
         {!isOwner && (
           <Link href="/clubs" className="text-[10px] font-black text-blue-400 hover:text-blue-300 uppercase tracking-[0.2em] flex items-center gap-2 transition-all">
@@ -34,10 +34,10 @@ export default function ProfileClubs({ clubs, isOwner, userName }: ProfileClubsP
 
       {clubs.length === 0 ? (
         <div className="py-20 flex flex-col items-center justify-center text-center px-4 rounded-[3rem] border-2 border-dashed border-white/5 bg-white/[0.01]">
-          <div className="w-20 h-20 rounded-[2rem] bg-white/[0.03] flex items-center justify-center mb-6">
+          <div className="w-20 h-20 rounded-[2rem] bg-muted/30 flex items-center justify-center mb-6">
             <Users className="w-10 h-10 text-white/5" />
           </div>
-          <p className="text-white/30 text-sm italic">
+          <p className="text-muted-foreground/70 text-sm italic">
             {isOwner ? "Vous n'avez rejoint aucun club." : `${userName?.split(' ')[0]} n'est membre d'aucun club.`}
           </p>
           {isOwner && (
@@ -62,7 +62,7 @@ export default function ProfileClubs({ clubs, isOwner, userName }: ProfileClubsP
               </div>
               <div>
                 <h3 className="font-black text-white group-hover:text-blue-400 transition-colors">{club.name}</h3>
-                <p className="text-[10px] text-white/30 uppercase tracking-[0.2em] font-black mt-1 leading-relaxed">
+                <p className="text-[10px] text-muted-foreground/70 uppercase tracking-[0.2em] font-black mt-1 leading-relaxed">
                   {club.university || "Université inconnue"}
                 </p>
               </div>

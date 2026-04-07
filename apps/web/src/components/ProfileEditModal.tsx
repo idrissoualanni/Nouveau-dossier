@@ -98,13 +98,13 @@ export default function ProfileEditModal({
             initial={{ opacity: 0, scale: 0.98, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 10 }}
-            className="bg-white/[0.03] border border-white/10 rounded-2xl w-full max-w-xl max-h-[85vh] overflow-hidden shadow-2xl relative z-10"
+            className="bg-muted/30 border border-white/10 rounded-2xl w-full max-w-xl max-h-[85vh] overflow-hidden shadow-2xl relative z-10"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
               <h2 className="text-sm font-black text-white uppercase tracking-widest italic">Modifier Profil</h2>
               <button 
                 onClick={onClose} 
-                className="p-1.5 rounded-lg text-white/30 hover:text-white hover:bg-white/5 transition-all"
+                className="p-1.5 rounded-lg text-muted-foreground/70 hover:text-white hover:bg-white/5 transition-all"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -113,7 +113,7 @@ export default function ProfileEditModal({
             <div className="p-5 overflow-y-auto max-h-[calc(85vh-120px)] space-y-6 custom-scrollbar">
               {/* Image de Couverture - Plus compacte */}
               <section>
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em] mb-3">Esthétique</p>
+                <p className="text-[9px] font-black text-muted-foreground/50 uppercase tracking-[0.3em] mb-3">Esthétique</p>
                 <div className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/5 group/banner-upload">
                   <div className="w-24 h-16 rounded-lg overflow-hidden bg-white/5 border border-white/10 shrink-0 relative">
                     {bannerUrl ? (
@@ -123,11 +123,11 @@ export default function ProfileEditModal({
                     )}
                   </div>
                   <div className="flex-1">
-                    <p className="text-[10px] text-white/40 mb-2">Bannière profil (1200x400)</p>
+                    <p className="text-[10px] text-muted-foreground mb-2">Bannière profil (1200x400)</p>
                     <input type="file" ref={bannerInputRef} onChange={onBannerUpload} className="hidden" accept="image/*" />
                     <button
                       onClick={() => bannerInputRef.current?.click()}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-[9px] font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all border border-white/5"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 text-muted-foreground text-[9px] font-black uppercase tracking-widest hover:bg-primary hover:text-white transition-all border border-white/5"
                       disabled={isSaving}
                     >
                       <Camera className="w-3 h-3" /> 
@@ -139,10 +139,10 @@ export default function ProfileEditModal({
 
               {/* Infos de base - Plus denses */}
               <section className="space-y-4">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">Identité</p>
+                <p className="text-[9px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">Identité</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-1">Nom Complet</label>
+                    <label className="text-[9px] font-bold text-muted-foreground/70 uppercase tracking-widest ml-1">Nom Complet</label>
                     <input 
                       value={fullName} 
                       onChange={e => setFullName(e.target.value)}
@@ -152,7 +152,7 @@ export default function ProfileEditModal({
                   </div>
                   {profile?.role === 'student' && (
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-1">Filière</label>
+                      <label className="text-[9px] font-bold text-muted-foreground/70 uppercase tracking-widest ml-1">Filière</label>
                       <input 
                         value={major} 
                         onChange={e => setMajor(e.target.value)}
@@ -164,7 +164,7 @@ export default function ProfileEditModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-1">Localisation</label>
+                  <label className="text-[9px] font-bold text-muted-foreground/70 uppercase tracking-widest ml-1">Localisation</label>
                   <input 
                     value={location} 
                     onChange={e => setLocation(e.target.value)}
@@ -174,7 +174,7 @@ export default function ProfileEditModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-1">Biographie</label>
+                  <label className="text-[9px] font-bold text-muted-foreground/70 uppercase tracking-widest ml-1">Biographie</label>
                   <textarea 
                     value={bio} 
                     onChange={e => setBio(e.target.value)} 
@@ -187,7 +187,7 @@ export default function ProfileEditModal({
 
               {/* Réseaux - Ultra Minimaliste */}
               <section className="space-y-4">
-                <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">Social</p>
+                <p className="text-[9px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">Social</p>
                 <div className="grid grid-cols-1 gap-2">
                   {[
                     { icon: Github, val: githubUrl, set: setGithubUrl, ph: "github.com/nom" },
@@ -195,7 +195,7 @@ export default function ProfileEditModal({
                     { icon: Globe, val: portfolioUrl, set: setPortfolioUrl, ph: "portfolio.com" }
                   ].map((item, i) => (
                     <div key={i} className="relative group">
-                      <item.icon className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-white/20 group-focus-within:text-primary transition-colors" />
+                      <item.icon className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground/50 group-focus-within:text-primary transition-colors" />
                       <input 
                         value={item.val} 
                         onChange={e => item.set(e.target.value)}
@@ -220,7 +220,7 @@ export default function ProfileEditModal({
                       "flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border transition-all",
                       toggle.state 
                         ? `bg-${toggle.color}-500/10 border-${toggle.color}-500/30 text-${toggle.color}-400` 
-                        : "bg-white/[0.02] border-white/5 text-white/20 hover:text-white/40"
+                        : "bg-white/[0.02] border-white/5 text-muted-foreground/50 hover:text-muted-foreground"
                     )}
                   >
                     <span className="text-[9px] font-black uppercase tracking-widest">{toggle.label}</span>
@@ -230,7 +230,7 @@ export default function ProfileEditModal({
               </section>
             </div>
 
-            <div className="p-5 bg-white/[0.03] border-t border-white/5 flex gap-3">
+            <div className="p-5 bg-muted/30 border-t border-white/5 flex gap-3">
               <button
                 onClick={handleSave}
                 disabled={isSaving}
@@ -240,7 +240,7 @@ export default function ProfileEditModal({
               </button>
               <button 
                 onClick={onClose} 
-                className="flex-1 py-3 rounded-xl bg-white/5 text-white/30 text-[10px] font-black uppercase tracking-widest hover:text-white transition-all"
+                className="flex-1 py-3 rounded-xl bg-white/5 text-muted-foreground/70 text-[10px] font-black uppercase tracking-widest hover:text-white transition-all"
               >
                 Annuler
               </button>

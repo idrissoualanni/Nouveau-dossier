@@ -57,7 +57,7 @@ export default function ClubsClient() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div>
             <h1 className="text-3xl font-bold text-white mb-2">Clubs Campus</h1>
-            <p className="text-white/40">Rejoins des passionnés et participe à la vie étudiante.</p>
+            <p className="text-muted-foreground">Rejoins des passionnés et participe à la vie étudiante.</p>
           </div>
           <Link 
             href="/clubs/new"
@@ -69,13 +69,13 @@ export default function ClubsClient() {
 
         {/* Search */}
         <div className="relative mb-8">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher un club (ex: Robotique, Sport...)"
-            className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+            className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
           />
         </div>
 
@@ -83,7 +83,7 @@ export default function ClubsClient() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 animate-pulse">
+              <div key={i} className="bg-muted/30 border border-border rounded-2xl p-6 animate-pulse">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="w-14 h-14 rounded-xl bg-white/10 shrink-0" />
                   <div className="flex-1 space-y-2">
@@ -105,7 +105,7 @@ export default function ClubsClient() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredClubs.map((club) => (
-              <div key={club.id} className="group relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300">
+              <div key={club.id} className="group relative bg-muted/30 border border-border rounded-2xl p-6 hover:bg-muted/50 transition-all duration-300">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="w-14 h-14 rounded-xl bg-blue-600/20 border border-blue-600/20 flex items-center justify-center text-xl font-bold text-blue-400">
                     {club.name.charAt(0)}
@@ -118,7 +118,7 @@ export default function ClubsClient() {
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-white/40 leading-relaxed mb-6 line-clamp-2">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6 line-clamp-2">
                   {club.description || "Aucune description fournie pour ce club."}
                 </p>
                 <div className="flex gap-2">

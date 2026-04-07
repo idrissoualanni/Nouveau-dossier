@@ -34,7 +34,7 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
               {projects.length} actifs
             </Badge>
           </div>
-          <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">
+          <p className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">
             Portfolio & Initiatives
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
               <Link key={project.id} href={`/projects/${project.id}`} className="group block">
                 <Card
                   className={cn(
-                    'bg-white/[0.03] border-white/[0.07] ring-0 text-white h-full flex flex-col',
+                    'bg-muted/30 border-white/[0.07] ring-0 text-white h-full flex flex-col',
                     'transition-all duration-300',
                     'hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10 hover:border-white/15',
                     'animate-slide-up'
@@ -86,7 +86,7 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
                       {project.title}
                     </CardTitle>
                     {project.description && (
-                      <CardDescription className="text-white/40 text-xs leading-relaxed line-clamp-2 mt-1">
+                      <CardDescription className="text-muted-foreground text-xs leading-relaxed line-clamp-2 mt-1">
                         {project.description}
                       </CardDescription>
                     )}
@@ -99,7 +99,7 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
                           <Badge
                             key={skill}
                             variant="secondary"
-                            className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 bg-white/[0.06] text-white/35 border-white/[0.08] rounded-full"
+                            className="text-[8px] font-bold uppercase tracking-widest px-2 py-0.5 bg-muted/60 text-white/35 border-border rounded-full"
                           >
                             {skill}
                           </Badge>
@@ -113,12 +113,12 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
                     )}
                   </CardContent>
 
-                  <CardFooter className="bg-transparent border-t border-white/[0.06] mt-3 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-white/25 text-[10px] font-bold">
+                  <CardFooter className="bg-transparent border-t border-border mt-3 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-muted-foreground/60 text-[10px] font-bold">
                       <Heart className="w-3 h-3" />
                       {project.likes_count ?? 0}
                     </span>
-                    <span className="flex items-center gap-1.5 text-white/20 text-[10px] font-bold">
+                    <span className="flex items-center gap-1.5 text-muted-foreground/50 text-[10px] font-bold">
                       <CalendarDays className="w-3 h-3" />
                       {formatDate(project.created_at)}
                     </span>
@@ -130,13 +130,13 @@ export default function ProfileProjects({ projects, isOwner, userName }: Profile
         </div>
       ) : (
         /* Empty state */
-        <div className="py-20 flex flex-col items-center justify-center text-center px-4 rounded-3xl border border-dashed border-white/[0.08] bg-white/[0.01] relative overflow-hidden group animate-blur-in">
+        <div className="py-20 flex flex-col items-center justify-center text-center px-4 rounded-3xl border border-dashed border-border bg-white/[0.01] relative overflow-hidden group animate-blur-in">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(99,102,241,0.05),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
           <div className="relative z-10">
-            <div className="w-20 h-20 rounded-2xl bg-white/[0.03] border border-white/5 flex items-center justify-center mb-6 mx-auto transition-transform group-hover:scale-110">
+            <div className="w-20 h-20 rounded-2xl bg-muted/30 border border-white/5 flex items-center justify-center mb-6 mx-auto transition-transform group-hover:scale-110">
               <Rocket className="w-9 h-9 text-white/10" />
             </div>
-            <h4 className="text-white/40 text-sm font-black uppercase tracking-[0.4em] mb-2 flex items-center justify-center gap-2">
+            <h4 className="text-muted-foreground text-sm font-black uppercase tracking-[0.4em] mb-2 flex items-center justify-center gap-2">
               Aucun Projet <Sparkles className="w-4 h-4" />
             </h4>
             <p className="text-white/15 text-xs font-bold uppercase tracking-widest leading-relaxed max-w-[260px] mx-auto italic mb-6">

@@ -1,7 +1,8 @@
 {
   "imports": {
-    "hono": "npm:hono@4.0.0",
-    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.39.0",
-    "@xenova/transformers": "npm:@xenova/transformers@2.14.0"
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.39.0"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window"]
   }
 }

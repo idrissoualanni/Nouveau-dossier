@@ -52,14 +52,14 @@ export default function AdminReportsPage() {
       <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           
-          <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span>Console Admin</span>
           </Link>
 
           <div className="mb-10">
             <h1 className="text-3xl font-bold text-white mb-2">Signalements & Modération</h1>
-            <p className="text-white/40">Traitez les signalements de la communauté.</p>
+            <p className="text-muted-foreground">Traitez les signalements de la communauté.</p>
           </div>
 
           {loading ? (
@@ -76,12 +76,12 @@ export default function AdminReportsPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-black text-white/20 uppercase tracking-widest">{report.target_type}</span>
+                        <span className="text-xs font-black text-muted-foreground/50 uppercase tracking-widest">{report.target_type}</span>
                         <span className="w-1 h-1 rounded-full bg-white/10" />
-                        <span className="text-[10px] text-white/40">{new Date(report.created_at).toLocaleDateString()}</span>
+                        <span className="text-[10px] text-muted-foreground">{new Date(report.created_at).toLocaleDateString()}</span>
                       </div>
                       <h3 className="text-white font-bold mb-1 line-clamp-1">{report.reason}</h3>
-                      <p className="text-xs text-white/30 font-mono">ID: {report.target_id}</p>
+                      <p className="text-xs text-muted-foreground/70 font-mono">ID: {report.target_id}</p>
                     </div>
                   </div>
 
@@ -96,7 +96,7 @@ export default function AdminReportsPage() {
                         </button>
                         <button 
                           onClick={() => resolveReport(report.id, 'dismissed')}
-                          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 text-white/40 text-xs font-bold hover:bg-white/10 transition-all border border-white/10"
+                          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 text-muted-foreground text-xs font-bold hover:bg-white/10 transition-all border border-white/10"
                         >
                           <XIcon className="w-4 h-4" /> Ignorer
                         </button>
@@ -105,7 +105,7 @@ export default function AdminReportsPage() {
                       <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border ${
                         report.status === 'resolved' 
                           ? 'bg-emerald-500/5 text-emerald-400/60 border-emerald-500/10' 
-                          : 'bg-white/5 text-white/20 border-white/10'
+                          : 'bg-white/5 text-muted-foreground/50 border-white/10'
                       }`}>
                         {report.status}
                       </span>
@@ -116,7 +116,7 @@ export default function AdminReportsPage() {
             </div>
           )}
           {reports.length === 0 && !loading && (
-            <div className="p-20 text-center text-white/20 italic bg-white/[0.01] border border-dashed border-white/5 rounded-[2rem]">
+            <div className="p-20 text-center text-muted-foreground/50 italic bg-white/[0.01] border border-dashed border-white/5 rounded-[2rem]">
               <Flag className="w-12 h-12 mx-auto mb-4 opacity-10" />
               Sifflement du vent... Aucun signalement en attente.
             </div>

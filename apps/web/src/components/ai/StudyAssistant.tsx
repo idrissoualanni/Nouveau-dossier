@@ -248,7 +248,7 @@ export default function StudyAssistant() {
              <div className="text-center">
                 <Bot className="w-16 h-16 text-indigo-500 mx-auto mb-4" />
                 <h1 className="text-2xl font-black text-white mb-2">Auras - Tuteur IA</h1>
-                <p className="text-white/60 mb-6">Vous devez être connecté pour accéder au tutorat IA.</p>
+                <p className="text-muted-foreground mb-6">Vous devez être connecté pour accéder au tutorat IA.</p>
                 <a href="/login" className="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold flex items-center gap-2 mx-auto justify-center w-fit">
                     <LogIn className="w-5 h-5" /> Se Connecter
                 </a>
@@ -282,14 +282,14 @@ export default function StudyAssistant() {
                   <button
                     onClick={() => createNewSession(session.user.id)}
                     aria-label="Nouvelle session"
-                    className="p-2 hover:bg-white/10 rounded-lg text-white/70 transition-colors"
+                    className="p-2 hover:bg-white/10 rounded-lg text-foreground/70 transition-colors"
                   >
                     <PlusCircle className="w-5 h-5" />
                   </button>
                   <button
                     onClick={() => setSidebarOpen(false)}
                     aria-label="Fermer"
-                    className="p-2 hover:bg-white/10 rounded-lg text-white/50 transition-colors md:hidden"
+                    className="p-2 hover:bg-white/10 rounded-lg text-muted-foreground transition-colors md:hidden"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -300,7 +300,7 @@ export default function StudyAssistant() {
                     <button
                         key={sess.id}
                         onClick={() => { setActiveSessionId(sess.id); loadMessages(sess.id); setSidebarOpen(false); }}
-                        className={`w-full text-left p-3 rounded-xl text-sm font-medium transition-all truncate ${activeSessionId === sess.id ? 'bg-primary/10 text-white border border-primary/20' : 'text-white/50 hover:bg-white/[0.05] hover:text-white'}`}
+                        className={`w-full text-left p-3 rounded-xl text-sm font-medium transition-all truncate ${activeSessionId === sess.id ? 'bg-primary/10 text-white border border-primary/20' : 'text-muted-foreground hover:bg-muted/50 hover:text-white'}`}
                     >
                         {sess.title}
                     </button>
@@ -311,15 +311,15 @@ export default function StudyAssistant() {
         {/* Chat Area */}
         <div className="flex-1 flex flex-col relative overflow-hidden">
             {/* Mobile header bar */}
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06] md:hidden">
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-border md:hidden">
               <button
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Ouvrir l'historique"
-                className="p-2 rounded-xl text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+                className="p-2 rounded-xl text-muted-foreground hover:text-white hover:bg-muted/60 transition-colors"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+              <span className="text-sm font-semibold text-foreground flex items-center gap-2">
                 <Bot className="w-4 h-4 text-primary" /> Auras
               </span>
             </div>
@@ -378,7 +378,7 @@ export default function StudyAssistant() {
 
                     <div className="relative flex items-center bg-[#0f172a] rounded-2xl border border-white/10 shadow-2xl focus-within:border-indigo-500/50 focus-within:ring-2 ring-indigo-500/20 transition-all p-1">
                         <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*,.pdf" className="hidden" />
-                        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-white/50 hover:text-blue-400 hover:bg-white/5 rounded-xl transition-colors">
+                        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-muted-foreground hover:text-blue-400 hover:bg-white/5 rounded-xl transition-colors">
                             <ImageIcon className="w-5 h-5" />
                         </button>
                         <textarea
@@ -392,13 +392,13 @@ export default function StudyAssistant() {
                         <button 
                             onClick={handleSendMessage}
                             disabled={isTyping || (!inputValue.trim() && !selectedImage)}
-                            className="p-3 bg-blue-600 hover:bg-blue-500 disabled:bg-white/[0.05] disabled:text-white/30 text-white rounded-xl transition-colors m-1 shadow-lg shadow-indigo-600/20"
+                            className="p-3 bg-blue-600 hover:bg-blue-500 disabled:bg-muted/50 disabled:text-muted-foreground/70 text-white rounded-xl transition-colors m-1 shadow-lg shadow-indigo-600/20"
                         >
                             <Send className="w-5 h-5 ml-0.5" />
                         </button>
                     </div>
                     <div className="text-center mt-2">
-                         <span className="text-[10px] text-white/30 uppercase tracking-widest font-black">Auras by Campus Connect • Llama 3.2 90B Vision</span>
+                         <span className="text-[10px] text-muted-foreground/70 uppercase tracking-widest font-black">Auras by Campus Connect • Llama 3.2 90B Vision</span>
                     </div>
                 </div>
             </div>

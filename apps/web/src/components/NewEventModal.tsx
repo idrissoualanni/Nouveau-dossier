@@ -79,7 +79,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] bg-white/[0.03] border-white/10 text-white rounded-[2rem]">
+      <DialogContent className="sm:max-w-[500px] bg-muted/30 border-white/10 text-white rounded-[2rem]">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold flex items-center gap-2">
             <Calendar className="w-5 h-5 text-primary" />
@@ -91,7 +91,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
           <div className="space-y-4">
             {/* Titre */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold text-white/60 uppercase tracking-widest flex items-center gap-2">
+              <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                 <Tag className="w-3 h-3" /> Titre
               </Label>
               <Input
@@ -106,17 +106,17 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
             {/* Type & Lieu */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-xs font-bold text-white/60 uppercase tracking-widest">Type</Label>
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Type</Label>
                 <select
                   value={formData.type}
                   onChange={e => setFormData({ ...formData, type: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 >
-                  {EVENT_TYPES.map(t => <option key={t.id} value={t.id} className="bg-white/[0.03]">{t.label}</option>)}
+                  {EVENT_TYPES.map(t => <option key={t.id} value={t.id} className="bg-muted/30">{t.label}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
-                <Label className="text-xs font-bold text-white/60 uppercase tracking-widest flex items-center gap-2">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                   <MapPin className="w-3 h-3" /> Lieu
                 </Label>
                 <Input
@@ -131,7 +131,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
             {/* Date & Heure */}
             <div className="grid grid-cols-2 gap-4 border border-white/5 rounded-2xl p-4 bg-white/[0.02]">
               <div className="space-y-2">
-                <Label className="text-xs font-bold text-white/60 uppercase tracking-widest flex items-center gap-2">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                   <Calendar className="w-3 h-3" /> Début
                 </Label>
                 <Input
@@ -150,7 +150,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs font-bold text-white/60 uppercase tracking-widest flex items-center gap-2">
+                <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                   <Clock className="w-3 h-3" /> Fin
                 </Label>
                 <Input
@@ -172,14 +172,14 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
 
             {/* Description */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold text-white/60 uppercase tracking-widest flex items-center gap-2">
+              <Label className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                 <AlignLeft className="w-3 h-3" /> Description
               </Label>
               <textarea
                 rows={3}
                 value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none text-sm"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none text-sm"
                 placeholder="Détails supplémentaires..."
               />
             </div>

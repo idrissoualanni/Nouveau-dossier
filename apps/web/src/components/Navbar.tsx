@@ -185,7 +185,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary via-indigo-500 to-primary flex items-center justify-center shadow-lg shadow-primary/20 group-hover:shadow-primary/40 group-hover:scale-105 transition-all duration-300">
                 <span className="text-sm sm:text-base font-black text-white italic tracking-tighter">C</span>
               </div>
-              <span className="text-base sm:text-xl font-black text-white tracking-tight">
+              <span className="text-base sm:text-xl font-black text-foreground tracking-tight">
                 Campus<span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-indigo-400">Connect</span>
               </span>
             </Link>
@@ -199,7 +199,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                   className={`flex items-center px-3 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
                     pathname === link.href
                       ? 'bg-primary/15 text-primary'
-                      : 'text-white/50 hover:text-white hover:bg-white/5'
+                      : 'text-muted-foreground hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span className="mr-2">{link.icon}</span>
@@ -214,7 +214,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                     className={`flex items-center px-3 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${
                       exploreLinks.some(link => pathname === link.href) || exploreOpen
                         ? 'bg-white/10 text-white'
-                        : 'text-white/50 hover:text-white hover:bg-white/5'
+                        : 'text-muted-foreground hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <Compass className="w-5 h-5 mr-2" />
@@ -230,10 +230,10 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                           href={link.href}
                           onClick={() => setExploreOpen(false)}
                           className={`flex items-center px-4 py-3 text-sm transition-all ${
-                            pathname === link.href ? 'text-primary bg-primary/5 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5 font-medium'
+                            pathname === link.href ? 'text-primary bg-primary/5 font-bold' : 'text-foreground/70 hover:text-white hover:bg-white/5 font-medium'
                           }`}
                         >
-                          <span className="mr-3 p-1.5 rounded-lg bg-white/[0.03] border border-white/5">{link.icon}</span>
+                          <span className="mr-3 p-1.5 rounded-lg bg-muted/30 border border-white/5">{link.icon}</span>
                           {link.label}
                         </Link>
                       ))}
@@ -257,17 +257,17 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                   {/* Desktop search */}
                   <button 
                     onClick={() => setIsSearchOpen(true)}
-                    className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-white/50 hover:text-white transition-all hidden md:flex items-center gap-2 border border-white/5"
+                    className="p-2 bg-white/5 hover:bg-white/10 rounded-full text-muted-foreground hover:text-white transition-all hidden md:flex items-center gap-2 border border-white/5"
                     title="Rechercher (Ctrl+K)"
                   >
                     <Search className="w-4 h-4" />
-                    <span className="text-xs font-medium mr-1 hidden lg:inline border border-white/10 bg-white/5 px-2 py-0.5 rounded-md text-white/40">Ctrl K</span>
+                    <span className="text-xs font-medium mr-1 hidden lg:inline border border-white/10 bg-white/5 px-2 py-0.5 rounded-md text-muted-foreground">Ctrl K</span>
                   </button>
 
                   {/* Mobile search */}
                   <button 
                     onClick={() => setIsSearchOpen(true)}
-                    className="p-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/50 hover:text-white transition-all md:hidden border border-white/5"
+                    className="p-2 bg-white/5 hover:bg-white/10 rounded-xl text-muted-foreground hover:text-white transition-all md:hidden border border-white/5"
                   >
                     <Search className="w-4 h-4" />
                   </button>
@@ -275,7 +275,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                   {isInstallable && !isInstalled && (
                     <button 
                       onClick={installApp}
-                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all animate-pulse shadow-lg shadow-primary/5"
+                      className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/5 border border-white/10 text-foreground/70 hover:text-white hover:bg-white/10 transition-all animate-pulse shadow-lg shadow-primary/5"
                     >
                       <Smartphone className="w-3.5 h-3.5 text-primary" />
                       Installer l&apos;App
@@ -301,15 +301,15 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                         </Avatar>
                       )}
                       <span className="text-sm font-bold text-white/80 hidden lg:block">{user?.full_name || 'Profil'}</span>
-                      <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
                     </button>
 
                     {menuOpen && (
                       <div className="absolute right-0 mt-2 w-60 bg-background/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-2xl py-2 animate-fade-in-up ring-1 ring-white/5">
-                        <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
+                        <Link href="/profile" className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                           <UserIcon className="w-4 h-4" /> Mon profil
                         </Link>
-                        <Link href="/settings" className="flex items-center gap-3 px-4 py-2.5 text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
+                        <Link href="/settings" className="flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/70 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                           <div className="w-4 h-4 flex items-center justify-center"><Settings className="w-4 h-4" /></div> Paramètres
                         </Link>
                         {user?.role === 'admin' && (
@@ -327,7 +327,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
 
                   {/* Mobile hamburger */}
                   <button 
-                    className="md:hidden p-2 text-white/60 hover:text-white rounded-xl hover:bg-white/5 transition-all" 
+                    className="md:hidden p-2 text-muted-foreground hover:text-white rounded-xl hover:bg-white/5 transition-all" 
                     onClick={() => setMenuOpen(!menuOpen)}
                     aria-label="Menu"
                   >
@@ -336,7 +336,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                 </>
               ) : (
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <Link href="/login" className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm text-white/70 hover:text-white hover:bg-white/5 transition-all font-medium">
+                  <Link href="/login" className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm text-foreground/70 hover:text-white hover:bg-white/5 transition-all font-medium">
                     Connexion
                   </Link>
                   <Link href="/signup" className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
@@ -356,7 +356,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
         <div className="md:hidden fixed inset-0 top-14 z-40 bg-background/98 backdrop-blur-3xl overflow-y-auto pb-24">
           <div className="px-4 py-5 space-y-1.5">
             {/* User info */}
-            <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/[0.03] border border-white/5 mb-5 uppercase tracking-wider">
+            <div className="flex items-center gap-3 p-4 rounded-2xl bg-muted/30 border border-white/5 mb-5 uppercase tracking-wider">
               <Avatar size="xl" className="border border-white/10 ring-4 ring-white/5">
                 {user?.avatar_url && <AvatarImage src={user.avatar_url} alt={user.full_name} />}
                 <AvatarFallback className="bg-gradient-to-br from-primary to-indigo-600 text-white font-black text-xl">
@@ -365,14 +365,14 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               </Avatar>
               <div className="min-w-0">
                 <p className="text-white font-bold text-sm truncate">{user?.full_name}</p>
-                <p className="text-white/40 text-xs capitalize">{user?.role ? (ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || user.role) : ''}</p>
+                <p className="text-muted-foreground text-xs capitalize">{user?.role ? (ROLE_LABELS[user.role as keyof typeof ROLE_LABELS] || user.role) : ''}</p>
               </div>
             </div>
 
             {/* Search */}
             <button 
               onClick={() => { setMenuOpen(false); setIsSearchOpen(true) }}
-              className="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/[0.02] border border-white/5 text-white/60 hover:text-white hover:bg-white/5 transition-all"
+              className="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/[0.02] border border-white/5 text-muted-foreground hover:text-white hover:bg-white/5 transition-all"
             >
               <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Search className="w-4 h-4" />
@@ -392,7 +392,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               </button>
             )}
 
-            <p className="px-2 pt-4 pb-1 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Navigation</p>
+            <p className="px-2 pt-4 pb-1 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Navigation</p>
             {primaryLinks.map((link) => (
               <Link
                 key={link.href}
@@ -401,7 +401,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                 className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all ${
                   pathname === link.href
                     ? 'bg-primary/15 text-primary border border-primary/20'
-                    : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                    : 'text-muted-foreground hover:text-white hover:bg-white/5 border border-transparent'
                 }`}
               >
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
@@ -415,7 +415,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
 
             {exploreLinks.length > 0 && (
               <>
-                <p className="px-2 pt-4 pb-1 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Explorer</p>
+                <p className="px-2 pt-4 pb-1 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Explorer</p>
                 {exploreLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -424,7 +424,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                     className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all ${
                       pathname === link.href
                         ? 'bg-primary/15 text-primary border border-primary/20'
-                        : 'text-white/60 hover:text-white hover:bg-white/5 border border-transparent'
+                        : 'text-muted-foreground hover:text-white hover:bg-white/5 border border-transparent'
                     }`}
                   >
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
@@ -438,14 +438,14 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               </>
             )}
 
-            <p className="px-2 pt-4 pb-1 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Compte</p>
-            <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-white/60 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+            <p className="px-2 pt-4 pb-1 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Compte</p>
+            <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-muted-foreground hover:text-white hover:bg-white/5 border border-transparent transition-all">
               <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center flex-shrink-0">
                 <UserIcon className="w-4 h-4" />
               </div>
               Mon profil
             </Link>
-            <Link href="/settings" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-white/60 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+            <Link href="/settings" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-muted-foreground hover:text-white hover:bg-white/5 border border-transparent transition-all">
               <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Settings className="w-4 h-4" />
               </div>
@@ -495,7 +495,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                       ? 'bg-primary text-white shadow-lg shadow-primary/30 -translate-y-1 scale-110'
                       : isActive 
                         ? 'text-primary' 
-                        : 'text-white/40 hover:text-white/70'
+                        : 'text-muted-foreground hover:text-foreground/70'
                   }`}
                 >
                   {link.icon}

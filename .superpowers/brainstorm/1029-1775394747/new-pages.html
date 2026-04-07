@@ -1,0 +1,307 @@
+<style>
+  .q-title { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .q-sub   { font-size: 0.85rem; color: #94a3b8; margin-bottom: 28px; }
+  .q-note  { font-size: 0.78rem; color: #6366f1; margin-bottom: 28px; font-weight: 600; }
+
+  .pages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+  .page-card {
+    border: 2px solid #1e293b; border-radius: 16px; overflow: hidden;
+    cursor: pointer; transition: all 0.2s; background: #0a0f1e;
+  }
+  .page-card:hover { border-color: #6366f1; transform: translateY(-3px); }
+  .page-card.selected { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+
+  .page-label {
+    padding: 12px 16px; font-weight: 800; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 10px; background: #0d1220;
+    color: #fff;
+  }
+  .pl { width: 26px; height: 26px; border-radius: 50%; background: #6366f1; color: white; font-size: 0.75rem; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .impact { margin-left: auto; font-size: 0.65rem; font-weight: 800; padding: 2px 8px; border-radius: 20px; }
+
+  .inner { padding: 12px; background: #020617; }
+  .pdesc { padding: 10px 14px 14px; font-size: 0.78rem; color: #64748b; line-height: 1.5; border-top: 1px solid #0f172a; }
+
+  /* ===== A — DÉCOUVRIR ===== */
+  .disc-search {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 8px 12px; font-size: 9px; color: #4f46e5; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .disc-filters { display: flex; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+  .disc-filter {
+    font-size: 7.5px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+    border: 1px solid rgba(99,102,241,0.3); color: #818cf8;
+  }
+  .disc-filter.active { background: #6366f1; color: white; border-color: #6366f1; }
+  .disc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 5px; }
+  .disc-person {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 8px; text-align: center;
+  }
+  .disc-av { width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 4px; }
+  .disc-name { font-size: 8.5px; font-weight: 800; color: #fff; margin-bottom: 1px; }
+  .disc-role { font-size: 7px; color: #4f46e5; margin-bottom: 4px; }
+  .disc-btn { font-size: 7px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: #6366f1; color: white; }
+
+  /* ===== B — LEADERBOARD ===== */
+  .lb-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .lb-title { font-size: 10px; font-weight: 800; color: #fff; }
+  .lb-period { font-size: 7.5px; color: #4f46e5; font-weight: 700; }
+  .lb-podium { display: flex; align-items: flex-end; justify-content: center; gap: 4px; margin-bottom: 10px; height: 80px; }
+  .lb-pod {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    width: 60px;
+  }
+  .lb-pod-av { width: 28px; height: 28px; border-radius: 50%; border: 2px solid; margin-bottom: 3px; }
+  .lb-pod-name { font-size: 7px; font-weight: 800; color: #fff; text-align: center; margin-bottom: 2px; }
+  .lb-pod-pts { font-size: 7px; font-weight: 700; }
+  .lb-pod-bar { width: 100%; border-radius: 6px 6px 0 0; }
+  .lb-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .lb-rank { font-size: 9px; font-weight: 900; color: #334155; width: 14px; text-align: center; }
+  .lb-rav { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; }
+  .lb-rname { font-size: 9px; font-weight: 700; color: #fff; flex: 1; }
+  .lb-rpts { font-size: 9px; font-weight: 900; color: #6366f1; }
+
+  /* ===== C — TABLEAU DE BORD ===== */
+  .dash-hello { font-size: 11px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+  .dash-hello span { color: #6366f1; }
+  .dash-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-bottom: 8px; }
+  .dash-stat {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 7px; text-align: center;
+  }
+  .dash-stat-n { font-size: 14px; font-weight: 900; color: #fff; }
+  .dash-stat-l { font-size: 7px; color: #4f46e5; text-transform: uppercase; font-weight: 700; }
+  .dash-section { font-size: 8px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
+  .dash-tasks { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .dash-task {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 6px;
+    padding: 5px 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .dash-task-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dash-task-text { font-size: 8.5px; color: #94a3b8; }
+  .dash-task-time { margin-left: auto; font-size: 7.5px; color: #334155; }
+  .dash-sugg { display: flex; gap: 5px; }
+  .dash-sugg-card {
+    flex: 1; background: #0d1220; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 8px; text-align: center;
+  }
+  .dash-sugg-av { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 3px; }
+  .dash-sugg-name { font-size: 7.5px; font-weight: 700; color: #fff; }
+  .dash-sugg-btn { font-size: 7px; font-weight: 700; padding: 2px 6px; border-radius: 10px; background: rgba(99,102,241,0.2); color: #818cf8; margin-top: 3px; display: inline-block; }
+
+  /* ===== D — NOTIFICATIONS ===== */
+  .notif-tabs { display: flex; gap: 0; margin-bottom: 8px; border-bottom: 1px solid #1e293b; }
+  .notif-tab { flex: 1; padding: 6px; text-align: center; font-size: 8px; font-weight: 800; color: #334155; text-transform: uppercase; }
+  .notif-tab.active { color: #6366f1; border-bottom: 2px solid #6366f1; }
+  .notif-list { display: flex; flex-direction: column; gap: 4px; }
+  .notif-item {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 8px;
+    padding: 8px 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .notif-item.unread { border-left: 3px solid #6366f1; }
+  .notif-av { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; }
+  .notif-text { font-size: 8.5px; color: #94a3b8; flex: 1; line-height: 1.3; }
+  .notif-text strong { color: #fff; }
+  .notif-time { font-size: 7px; color: #334155; white-space: nowrap; }
+  .notif-icon { font-size: 12px; flex-shrink: 0; }
+</style>
+
+<p class="q-title">Quelles pages supplémentaires ajouter ?</p>
+<p class="q-sub">Sélectionne toutes celles qui te semblent importantes — plusieurs choix possibles</p>
+<p class="q-note">Tu peux en choisir plusieurs en cliquant sur chacune</p>
+
+<div class="pages-grid" data-multiselect>
+
+  <!-- A — DÉCOUVRIR -->
+  <div class="page-card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="page-label">
+      <div class="pl">A</div>
+      Page Découvrir
+      <span class="impact" style="background:rgba(236,72,153,0.15);color:#f472b6;">🔥 Indispensable</span>
+    </div>
+    <div class="inner">
+      <div class="disc-search">🔍 Chercher un étudiant, skill, université...</div>
+      <div class="disc-filters">
+        <span class="disc-filter active">Tous</span>
+        <span class="disc-filter">Dev</span>
+        <span class="disc-filter">Design</span>
+        <span class="disc-filter">Dakar</span>
+        <span class="disc-filter">Open to work</span>
+      </div>
+      <div class="disc-grid">
+        <div class="disc-person">
+          <div class="disc-av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></div>
+          <div class="disc-name">Aminata S.</div>
+          <div class="disc-role">Designer · Abidjan</div>
+          <div class="disc-btn">+ Suivre</div>
+        </div>
+        <div class="disc-person">
+          <div class="disc-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
+          <div class="disc-name">Moussa D.</div>
+          <div class="disc-role">Dev · Dakar</div>
+          <div class="disc-btn">+ Suivre</div>
+        </div>
+        <div class="disc-person">
+          <div class="disc-av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></div>
+          <div class="disc-name">Fatou K.</div>
+          <div class="disc-role">IA · Bamako</div>
+          <div class="disc-btn">+ Suivre</div>
+        </div>
+        <div class="disc-person">
+          <div class="disc-av" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"></div>
+          <div class="disc-name">Kofi A.</div>
+          <div class="disc-role">Finance · Accra</div>
+          <div class="disc-btn">+ Suivre</div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">Trouver des étudiants par ville, compétence, université. Filtres intelligents. C'est le moteur de croissance n°1 — sans découverte, pas de réseau.</div>
+  </div>
+
+  <!-- B — LEADERBOARD -->
+  <div class="page-card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="page-label">
+      <div class="pl">B</div>
+      Classement & Réputation
+      <span class="impact" style="background:rgba(245,158,11,0.15);color:#fbbf24;">🏆 Engagement</span>
+    </div>
+    <div class="inner">
+      <div class="lb-header">
+        <div class="lb-title">Top Campus 🔥</div>
+        <div class="lb-period">Avril 2026</div>
+      </div>
+      <div class="lb-podium">
+        <div class="lb-pod">
+          <div class="lb-pod-av" style="background:linear-gradient(135deg,#94a3b8,#cbd5e1);border-color:#94a3b8;"></div>
+          <div class="lb-pod-name">Moussa</div>
+          <div class="lb-pod-pts" style="color:#94a3b8;">480 pts</div>
+          <div class="lb-pod-bar" style="height:40px;background:rgba(148,163,184,0.2);"></div>
+        </div>
+        <div class="lb-pod">
+          <div class="lb-pod-av" style="background:linear-gradient(135deg,#f59e0b,#fcd34d);border-color:#f59e0b;"></div>
+          <div class="lb-pod-name">Aminata</div>
+          <div class="lb-pod-pts" style="color:#f59e0b;">820 pts</div>
+          <div class="lb-pod-bar" style="height:60px;background:rgba(245,158,11,0.25);"></div>
+        </div>
+        <div class="lb-pod">
+          <div class="lb-pod-av" style="background:linear-gradient(135deg,#d97706,#b45309);border-color:#d97706;"></div>
+          <div class="lb-pod-name">Kofi</div>
+          <div class="lb-pod-pts" style="color:#d97706;">610 pts</div>
+          <div class="lb-pod-bar" style="height:50px;background:rgba(217,119,6,0.2);"></div>
+        </div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div>
+        <div class="lb-rav" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></div>
+        <div class="lb-rname">Idrissou M. (vous)</div>
+        <div class="lb-rpts">210 pts</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div>
+        <div class="lb-rav" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></div>
+        <div class="lb-rname">Fatou K.</div>
+        <div class="lb-rpts">198 pts</div>
+      </div>
+    </div>
+    <div class="pdesc">Podium mensuel + classement par université, ville, domaine. Crée de la compétition saine et pousse les étudiants à revenir chaque jour pour gagner des points.</div>
+  </div>
+
+  <!-- C — TABLEAU DE BORD -->
+  <div class="page-card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="page-label">
+      <div class="pl">C</div>
+      Tableau de Bord
+      <span class="impact" style="background:rgba(16,185,129,0.15);color:#34d399;">📊 Rétention</span>
+    </div>
+    <div class="inner">
+      <div class="dash-hello">Bonjour, <span>Idrissou</span> 👋</div>
+      <div class="dash-stats">
+        <div class="dash-stat"><div class="dash-stat-n">3</div><div class="dash-stat-l">Notifs</div></div>
+        <div class="dash-stat"><div class="dash-stat-n">2</div><div class="dash-stat-l">Messages</div></div>
+        <div class="dash-stat"><div class="dash-stat-n">🔥7</div><div class="dash-stat-l">Streak</div></div>
+      </div>
+      <div class="dash-section">Agenda du jour</div>
+      <div class="dash-tasks">
+        <div class="dash-task">
+          <div class="dash-task-dot" style="background:#6366f1"></div>
+          <div class="dash-task-text">Réunion Club Dev</div>
+          <div class="dash-task-time">14h00</div>
+        </div>
+        <div class="dash-task">
+          <div class="dash-task-dot" style="background:#f59e0b"></div>
+          <div class="dash-task-text">Deadline Projet React</div>
+          <div class="dash-task-time">23h59</div>
+        </div>
+      </div>
+      <div class="dash-section">Suggestions du réseau</div>
+      <div class="dash-sugg">
+        <div class="dash-sugg-card">
+          <div class="dash-sugg-av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></div>
+          <div class="dash-sugg-name">Aminata S.</div>
+          <span class="dash-sugg-btn">Suivre</span>
+        </div>
+        <div class="dash-sugg-card">
+          <div class="dash-sugg-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
+          <div class="dash-sugg-name">Moussa D.</div>
+          <span class="dash-sugg-btn">Suivre</span>
+        </div>
+        <div class="dash-sugg-card">
+          <div class="dash-sugg-av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></div>
+          <div class="dash-sugg-name">Fatou K.</div>
+          <span class="dash-sugg-btn">Suivre</span>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">Page d'accueil personnalisée : bonjour + résumé du jour (notifs, messages, événements agenda) + suggestions de connexions. Les gens reviennent pour leur récap quotidien.</div>
+  </div>
+
+  <!-- D — NOTIFICATIONS -->
+  <div class="page-card" data-choice="d" onclick="toggleSelect(this)">
+    <div class="page-label">
+      <div class="pl">D</div>
+      Centre de Notifications
+      <span class="impact" style="background:rgba(99,102,241,0.2);color:#818cf8;">🔔 UX</span>
+    </div>
+    <div class="inner">
+      <div class="notif-tabs">
+        <div class="notif-tab active">Tout</div>
+        <div class="notif-tab">Mentions</div>
+        <div class="notif-tab">Projets</div>
+        <div class="notif-tab">Réseau</div>
+      </div>
+      <div class="notif-list">
+        <div class="notif-item unread">
+          <div class="notif-icon">❤️</div>
+          <div class="notif-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
+          <div class="notif-text"><strong>Moussa D.</strong> a aimé ton projet Campus Navigator</div>
+          <div class="notif-time">2 min</div>
+        </div>
+        <div class="notif-item unread">
+          <div class="notif-icon">👥</div>
+          <div class="notif-av" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"></div>
+          <div class="notif-text"><strong>Fatou K.</strong> a commencé à te suivre</div>
+          <div class="notif-time">15 min</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon">💬</div>
+          <div class="notif-av" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></div>
+          <div class="notif-text"><strong>Club Dev</strong> a posté un nouvel événement</div>
+          <div class="notif-time">1h</div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon">🏆</div>
+          <div class="notif-av" style="background:linear-gradient(135deg,#f59e0b,#d97706)"></div>
+          <div class="notif-text">Tu as débloqué le badge <strong>Expert</strong> !</div>
+          <div class="notif-time">2h</div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">Page dédiée aux notifications groupées par type (likes, abonnements, clubs, badges). Aujourd'hui elles sont éparpillées — une page centralisée réduit la frustration.</div>
+  </div>
+
+</div>

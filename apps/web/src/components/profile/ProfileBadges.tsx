@@ -80,7 +80,7 @@ const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, gl
   'default': { 
     label: 'Succès Débloqué', 
     icon: Award, 
-    color: 'text-white/50 bg-white/5 border-white/10',
+    color: 'text-muted-foreground bg-white/5 border-white/10',
     glow: 'bg-white/10',
     description: 'Un accomplissement remarquable au sein de la communauté.'
   }
@@ -89,11 +89,11 @@ const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, gl
 export default function ProfileBadges({ badges, userName }: ProfileBadgesProps) {
   if (badges.length === 0) return (
      <div className="mt-16 p-12 rounded-[3.5rem] bg-white/[0.02] border border-dashed border-white/10 flex flex-col items-center justify-center text-center animate-blur-in">
-        <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-white/20 mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-muted-foreground/50 mb-4">
            <Medal className="w-8 h-8" />
         </div>
-        <h3 className="text-lg font-black text-white/40 uppercase tracking-widest">En quête de succès</h3>
-        <p className="text-sm text-white/20 max-w-xs mt-2">Partagez vos projets et aidez la communauté pour débloquer vos premières distinctions.</p>
+        <h3 className="text-lg font-black text-muted-foreground uppercase tracking-widest">En quête de succès</h3>
+        <p className="text-sm text-muted-foreground/50 max-w-xs mt-2">Partagez vos projets et aidez la communauté pour débloquer vos premières distinctions.</p>
      </div>
   )
 
@@ -106,10 +106,10 @@ export default function ProfileBadges({ badges, userName }: ProfileBadgesProps) 
            </div>
            <div>
               <h2 className="text-2xl font-black text-white uppercase tracking-tighter sm:tracking-normal">Succès & Distinctions</h2>
-              <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Tableau d'honneur de {userName}</p>
+              <p className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">Tableau d'honneur de {userName}</p>
            </div>
         </div>
-        <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white/40 text-[10px] font-black uppercase tracking-widest">
+        <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-muted-foreground text-[10px] font-black uppercase tracking-widest">
            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
            {badges.length} Badge{badges.length > 1 ? 's' : ''}
         </div>
@@ -140,7 +140,7 @@ export default function ProfileBadges({ badges, userName }: ProfileBadgesProps) 
                   <div className="w-14 h-14 rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/10 flex items-center justify-center text-current shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                     <Icon className="w-7 h-7" />
                   </div>
-                  <div className="text-[9px] font-black uppercase tracking-[0.2em] text-white/20 group-hover:text-white/40 transition-colors">
+                  <div className="text-[9px] font-black uppercase tracking-[0.2em] text-muted-foreground/50 group-hover:text-muted-foreground transition-colors">
                     {new Date(badge.awarded_at).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}
                   </div>
                 </div>
@@ -149,15 +149,15 @@ export default function ProfileBadges({ badges, userName }: ProfileBadgesProps) 
                   <h3 className="font-black text-white text-lg sm:text-xl tracking-tight leading-tight group-hover:translate-x-1 transition-transform">
                     {config.label}
                   </h3>
-                  <p className="text-white/40 text-xs sm:text-sm leading-relaxed font-medium">
+                  <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed font-medium">
                     {config.description}
                   </p>
                 </div>
 
                 <div className="pt-4 flex items-center gap-2">
-                   <div className="h-[2px] flex-1 bg-white/[0.05]" />
+                   <div className="h-[2px] flex-1 bg-muted/50" />
                    <Sparkles className="w-3 h-3 text-white/10 group-hover:text-amber-400 group-hover:animate-pulse transition-colors" />
-                   <div className="h-[2px] w-8 bg-white/[0.05]" />
+                   <div className="h-[2px] w-8 bg-muted/50" />
                 </div>
               </div>
             </div>

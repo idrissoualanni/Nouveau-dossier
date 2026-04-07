@@ -55,12 +55,12 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
 
   return (
     <div className="fixed inset-0 z-[120] bg-background/90 backdrop-blur-xl flex flex-col pt-6">
-      <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col bg-white/[0.03] rounded-t-[2.5rem] border-x border-t border-white/10 overflow-hidden shadow-2xl animate-fade-in-up">
+      <div className="max-w-6xl mx-auto w-full flex-1 flex flex-col bg-muted/30 rounded-t-[2.5rem] border-x border-t border-white/10 overflow-hidden shadow-2xl animate-fade-in-up">
         
         {/* Toolbar */}
-        <div className="p-4 border-b border-white/5 flex items-center justify-between bg-white/[0.03]">
+        <div className="p-4 border-b border-white/5 flex items-center justify-between bg-muted/30">
           <div className="flex items-center gap-4">
-            <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-white/40 transition-all">
+            <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-muted-foreground transition-all">
               <X className="w-6 h-6" />
             </button>
             <h2 className="text-sm font-bold text-white truncate max-w-xs md:max-w-md">{title}</h2>
@@ -72,7 +72,7 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
                <button 
                  disabled={pageNumber <= 1}
                  onClick={() => setPageNumber(prev => Math.max(prev - 1, 1))}
-                 className="text-white/40 hover:text-white disabled:opacity-20 transition-all"
+                 className="text-muted-foreground hover:text-white disabled:opacity-20 transition-all"
                >
                  Précédent
                </button>
@@ -80,7 +80,7 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
                <button 
                  disabled={pageNumber >= numPages}
                  onClick={() => setPageNumber(prev => Math.min(prev + 1, numPages))}
-                 className="text-white/40 hover:text-white disabled:opacity-20 transition-all"
+                 className="text-muted-foreground hover:text-white disabled:opacity-20 transition-all"
                >
                  Suivant
                </button>
@@ -92,14 +92,14 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
               <a 
                 href={url} 
                 download 
-                className="p-2.5 rounded-xl bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all"
+                className="p-2.5 rounded-xl bg-white/5 text-muted-foreground hover:text-white hover:bg-white/10 transition-all"
                 title="Télécharger"
               >
                 <Download className="w-5 h-5" />
               </a>
               <button 
                 onClick={() => window.print()} 
-                className="p-2.5 rounded-xl bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all hidden sm:block"
+                className="p-2.5 rounded-xl bg-white/5 text-muted-foreground hover:text-white hover:bg-white/10 transition-all hidden sm:block"
                 title="Imprimer"
               >
                 <Printer className="w-5 h-5" />
@@ -109,9 +109,9 @@ export default function PdfPreview({ url, title, onClose }: PdfPreviewProps) {
         </div>
 
         {/* PDF Viewer - native canvas */}
-        <div className="flex-1 overflow-auto bg-white/[0.05]/20 p-8 flex justify-center custom-scrollbar">
+        <div className="flex-1 overflow-auto bg-muted/50/20 p-8 flex justify-center custom-scrollbar">
           {loading && (
-            <div className="absolute inset-0 flex items-center justify-center z-10 bg-white/[0.03]">
+            <div className="absolute inset-0 flex items-center justify-center z-10 bg-muted/30">
               <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
             </div>
           )}

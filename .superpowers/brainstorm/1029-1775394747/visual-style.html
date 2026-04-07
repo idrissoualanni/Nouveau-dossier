@@ -1,0 +1,277 @@
+<style>
+  .q-title { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .q-sub   { font-size: 0.85rem; color: #94a3b8; margin-bottom: 28px; }
+
+  .styles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+  .style-card {
+    border: 2px solid #1e293b;
+    border-radius: 16px; overflow: hidden;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .style-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .style-card.selected { box-shadow: 0 0 0 3px #6366f1, 0 12px 40px rgba(99,102,241,0.3); border-color: #6366f1; }
+
+  .style-label {
+    padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .lbl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .tag {
+    margin-left: auto; font-size: 0.68rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px;
+  }
+
+  /* ========= STYLE A — Nuit Indigo ========= */
+  .sa { background: #020617; }
+  .sa .style-label { background: #0a0f1e; color: #a5b4fc; }
+  .sa .lbl-dot { background: #6366f1; }
+  .sa .tag { background: rgba(99,102,241,0.2); color: #818cf8; }
+
+  .sa-banner {
+    height: 110px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0f172a 100%);
+    position: relative; overflow: hidden;
+  }
+  .sa-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, #020617 0%, transparent 70%);
+  }
+  .sa-av-wrap { padding: 0 16px; margin-top: -24px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .sa-av {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: 3px solid #020617; position: relative; z-index: 1;
+  }
+  .sa-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 800;
+    background: #6366f1; color: white; border: none;
+  }
+  .sa-info { padding: 8px 16px 10px; }
+  .sa-name { font-size: 15px; font-weight: 900; color: #fff; font-style: italic; }
+  .sa-meta { font-size: 9px; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .sa-bio { font-size: 9px; color: rgba(255,255,255,0.4); font-style: italic; margin-bottom: 8px; }
+  .sa-stats { display: flex; gap: 0; border: 1px solid rgba(99,102,241,0.2); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .sa-stat { flex: 1; padding: 6px; text-align: center; }
+  .sa-stat + .sa-stat { border-left: 1px solid rgba(99,102,241,0.2); }
+  .sa-stat-n { font-size: 14px; font-weight: 900; color: #fff; }
+  .sa-stat-l { font-size: 7px; color: #4f46e5; text-transform: uppercase; }
+  .sa-tabs { display: flex; border-top: 1px solid rgba(255,255,255,0.05); }
+  .sa-tab { flex: 1; padding: 9px 4px; text-align: center; font-size: 8px; font-weight: 800; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+  .sa-tab.active { color: #6366f1; border-bottom: 2px solid #6366f1; }
+  .sa-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; padding: 2px; background: #020617; }
+  .sa-cell { aspect-ratio: 1; border-radius: 4px; }
+
+  /* ========= STYLE B — Or Africain ========= */
+  .sb { background: #0a0800; }
+  .sb .style-label { background: #120f00; color: #fcd34d; }
+  .sb .lbl-dot { background: #f59e0b; }
+  .sb .tag { background: rgba(245,158,11,0.2); color: #fbbf24; }
+
+  .sb-banner {
+    height: 110px;
+    background: linear-gradient(135deg, #1c1000 0%, #2d1f00 40%, #0a0800 100%);
+    position: relative; overflow: hidden;
+  }
+  .sb-banner::before {
+    content: ''; position: absolute; top: 20px; left: 20px;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.3) 0%, transparent 70%);
+  }
+  .sb-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, #0a0800 0%, transparent 70%);
+  }
+  .sb-av-wrap { padding: 0 16px; margin-top: -24px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .sb-av {
+    width: 50px; height: 50px; border-radius: 12px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: 3px solid #0a0800; position: relative; z-index: 1;
+  }
+  .sb-btn {
+    padding: 6px 14px; border-radius: 8px; font-size: 10px; font-weight: 800;
+    background: #f59e0b; color: #0a0800; border: none;
+  }
+  .sb-info { padding: 8px 16px 10px; }
+  .sb-name { font-size: 15px; font-weight: 900; color: #fcd34d; }
+  .sb-meta { font-size: 9px; color: rgba(245,158,11,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .sb-bio { font-size: 9px; color: rgba(255,255,255,0.3); font-style: italic; margin-bottom: 8px; }
+  .sb-stats { display: flex; gap: 0; border: 1px solid rgba(245,158,11,0.2); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .sb-stat { flex: 1; padding: 6px; text-align: center; }
+  .sb-stat + .sb-stat { border-left: 1px solid rgba(245,158,11,0.15); }
+  .sb-stat-n { font-size: 14px; font-weight: 900; color: #fcd34d; }
+  .sb-stat-l { font-size: 7px; color: rgba(245,158,11,0.4); text-transform: uppercase; }
+  .sb-tabs { display: flex; border-top: 1px solid rgba(245,158,11,0.1); }
+  .sb-tab { flex: 1; padding: 9px 4px; text-align: center; font-size: 8px; font-weight: 800; color: rgba(255,255,255,0.15); text-transform: uppercase; }
+  .sb-tab.active { color: #f59e0b; border-bottom: 2px solid #f59e0b; }
+  .sb-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; padding: 2px; background: #0a0800; }
+  .sb-cell { aspect-ratio: 1; border-radius: 4px; }
+
+  /* ========= STYLE C — Néon Moderne ========= */
+  .sc { background: #080b14; }
+  .sc .style-label { background: #0d1220; color: #34d399; }
+  .sc .lbl-dot { background: linear-gradient(135deg, #34d399, #3b82f6); }
+  .sc .tag { background: rgba(52,211,153,0.15); color: #34d399; }
+
+  .sc-banner {
+    height: 110px;
+    background: linear-gradient(135deg, #042f2e 0%, #064e3b 30%, #0c1a3a 70%, #080b14 100%);
+    position: relative; overflow: hidden;
+  }
+  .sc-banner::before {
+    content: ''; position: absolute; bottom: -10px; right: 20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(52,211,153,0.25) 0%, transparent 70%);
+  }
+  .sc-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, #080b14 0%, transparent 60%);
+  }
+  .sc-av-wrap { padding: 0 16px; margin-top: -24px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .sc-av {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, #34d399, #3b82f6);
+    border: 3px solid #080b14; position: relative; z-index: 1;
+    box-shadow: 0 0 16px rgba(52,211,153,0.4);
+  }
+  .sc-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 10px; font-weight: 800;
+    background: linear-gradient(135deg, #34d399, #3b82f6); color: #080b14; border: none;
+  }
+  .sc-info { padding: 8px 16px 10px; }
+  .sc-name { font-size: 15px; font-weight: 900; color: #fff; }
+  .sc-meta { font-size: 9px; color: #34d399; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .sc-bio { font-size: 9px; color: rgba(255,255,255,0.35); font-style: italic; margin-bottom: 8px; }
+  .sc-stats { display: flex; gap: 0; border: 1px solid rgba(52,211,153,0.2); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .sc-stat { flex: 1; padding: 6px; text-align: center; }
+  .sc-stat + .sc-stat { border-left: 1px solid rgba(52,211,153,0.15); }
+  .sc-stat-n { font-size: 14px; font-weight: 900; color: #34d399; }
+  .sc-stat-l { font-size: 7px; color: rgba(52,211,153,0.4); text-transform: uppercase; }
+  .sc-tabs { display: flex; border-top: 1px solid rgba(52,211,153,0.1); }
+  .sc-tab { flex: 1; padding: 9px 4px; text-align: center; font-size: 8px; font-weight: 800; color: rgba(255,255,255,0.2); text-transform: uppercase; }
+  .sc-tab.active { color: #34d399; border-bottom: 2px solid #34d399; }
+  .sc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; padding: 2px; background: #080b14; }
+  .sc-cell { aspect-ratio: 1; border-radius: 4px; }
+</style>
+
+<p class="q-title">Quelle ambiance visuelle pour le profil ?</p>
+<p class="q-sub">Même structure (Option A), 3 directions couleur/style différentes — clique pour sélectionner</p>
+
+<div class="styles-grid">
+
+  <!-- STYLE A — Nuit Indigo -->
+  <div class="style-card sa" data-choice="a" onclick="toggleSelect(this)">
+    <div class="style-label sa">
+      <div class="lbl-dot"></div>
+      Nuit Indigo
+      <span class="tag">Actuel amélioré</span>
+    </div>
+    <div class="sa-banner"></div>
+    <div class="sa-av-wrap">
+      <div class="sa-av"></div>
+      <button class="sa-btn">+ Suivre</button>
+    </div>
+    <div class="sa-info">
+      <div class="sa-name">IDRISSOU M.</div>
+      <div class="sa-meta">⚡ Expert · Étudiant · Entrepreneur</div>
+      <div class="sa-bio">"Développeur & entrepreneur passionné par l'innovation africaine"</div>
+      <div class="sa-stats">
+        <div class="sa-stat"><div class="sa-stat-n">248</div><div class="sa-stat-l">Abonnés</div></div>
+        <div class="sa-stat"><div class="sa-stat-n">12</div><div class="sa-stat-l">Projets</div></div>
+        <div class="sa-stat"><div class="sa-stat-n">210</div><div class="sa-stat-l">Points</div></div>
+      </div>
+    </div>
+    <div class="sa-tabs">
+      <div class="sa-tab active">Projets</div>
+      <div class="sa-tab">Docs</div>
+      <div class="sa-tab">Clubs</div>
+      <div class="sa-tab">Agenda</div>
+    </div>
+    <div class="sa-grid">
+      <div class="sa-cell" style="background:linear-gradient(135deg,#1e1b4b,#312e81)"></div>
+      <div class="sa-cell" style="background:linear-gradient(135deg,#1e3a8a,#1e1b4b)"></div>
+      <div class="sa-cell" style="background:linear-gradient(135deg,#312e81,#4f46e5)"></div>
+      <div class="sa-cell" style="background:linear-gradient(135deg,#1a1060,#1e293b)"></div>
+      <div class="sa-cell" style="background:linear-gradient(135deg,#1e3a8a,#312e81)"></div>
+      <div class="sa-cell" style="background:linear-gradient(135deg,#0f172a,#1e1b4b)"></div>
+    </div>
+  </div>
+
+  <!-- STYLE B — Or Africain -->
+  <div class="style-card sb" data-choice="b" onclick="toggleSelect(this)">
+    <div class="style-label sb">
+      <div class="lbl-dot"></div>
+      Or Africain
+      <span class="tag">★ Identitaire</span>
+    </div>
+    <div class="sb-banner"></div>
+    <div class="sb-av-wrap">
+      <div class="sb-av"></div>
+      <button class="sb-btn">+ Suivre</button>
+    </div>
+    <div class="sb-info">
+      <div class="sb-name">IDRISSOU M.</div>
+      <div class="sb-meta">⚡ Expert · Étudiant · Entrepreneur</div>
+      <div class="sb-bio">"Développeur & entrepreneur passionné par l'innovation africaine"</div>
+      <div class="sb-stats">
+        <div class="sb-stat"><div class="sb-stat-n">248</div><div class="sb-stat-l">Abonnés</div></div>
+        <div class="sb-stat"><div class="sb-stat-n">12</div><div class="sb-stat-l">Projets</div></div>
+        <div class="sb-stat"><div class="sb-stat-n">210</div><div class="sb-stat-l">Points</div></div>
+      </div>
+    </div>
+    <div class="sb-tabs">
+      <div class="sb-tab active">Projets</div>
+      <div class="sb-tab">Docs</div>
+      <div class="sb-tab">Clubs</div>
+      <div class="sb-tab">Agenda</div>
+    </div>
+    <div class="sb-grid">
+      <div class="sb-cell" style="background:linear-gradient(135deg,#1c1000,#2d1f00)"></div>
+      <div class="sb-cell" style="background:linear-gradient(135deg,#2d1f00,#3d2900)"></div>
+      <div class="sb-cell" style="background:linear-gradient(135deg,#3d2900,#1c1000)"></div>
+      <div class="sb-cell" style="background:linear-gradient(135deg,#120f00,#2d1f00)"></div>
+      <div class="sb-cell" style="background:linear-gradient(135deg,#2d1f00,#3d2900)"></div>
+      <div class="sb-cell" style="background:linear-gradient(135deg,#1c1000,#120f00)"></div>
+    </div>
+  </div>
+
+  <!-- STYLE C — Néon Moderne -->
+  <div class="style-card sc" data-choice="c" onclick="toggleSelect(this)">
+    <div class="style-label sc">
+      <div class="lbl-dot"></div>
+      Néon Moderne
+      <span class="tag">Très tendance</span>
+    </div>
+    <div class="sc-banner"></div>
+    <div class="sc-av-wrap">
+      <div class="sc-av"></div>
+      <button class="sc-btn">+ Suivre</button>
+    </div>
+    <div class="sc-info">
+      <div class="sc-name">IDRISSOU M.</div>
+      <div class="sc-meta">⚡ Expert · Étudiant · Entrepreneur</div>
+      <div class="sc-bio">"Développeur & entrepreneur passionné par l'innovation africaine"</div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="sc-stat-n">248</div><div class="sc-stat-l">Abonnés</div></div>
+        <div class="sc-stat"><div class="sc-stat-n">12</div><div class="sc-stat-l">Projets</div></div>
+        <div class="sc-stat"><div class="sc-stat-n">210</div><div class="sc-stat-l">Points</div></div>
+      </div>
+    </div>
+    <div class="sc-tabs">
+      <div class="sc-tab active">Projets</div>
+      <div class="sc-tab">Docs</div>
+      <div class="sc-tab">Clubs</div>
+      <div class="sc-tab">Agenda</div>
+    </div>
+    <div class="sc-grid">
+      <div class="sc-cell" style="background:linear-gradient(135deg,#042f2e,#064e3b)"></div>
+      <div class="sc-cell" style="background:linear-gradient(135deg,#0c1a3a,#042f2e)"></div>
+      <div class="sc-cell" style="background:linear-gradient(135deg,#064e3b,#065f46)"></div>
+      <div class="sc-cell" style="background:linear-gradient(135deg,#0c1a3a,#0f172a)"></div>
+      <div class="sc-cell" style="background:linear-gradient(135deg,#042f2e,#0c1a3a)"></div>
+      <div class="sc-cell" style="background:linear-gradient(135deg,#080b14,#042f2e)"></div>
+    </div>
+  </div>
+
+</div>

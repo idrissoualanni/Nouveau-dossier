@@ -86,7 +86,7 @@ export default function NotificationDropdown() {
     <div className="relative">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 rounded-xl text-white/40 hover:text-white hover:bg-white/5 transition-all"
+        className="relative p-2 rounded-xl text-muted-foreground hover:text-white hover:bg-white/5 transition-all"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
@@ -99,10 +99,10 @@ export default function NotificationDropdown() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2 w-80 bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in-up">
+          <div className="absolute right-0 mt-2 w-80 bg-muted/30 border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in-up">
             <div className="p-4 border-b border-white/5 flex items-center justify-between">
               <h3 className="text-sm font-bold text-white uppercase tracking-widest">Notifications</h3>
-              <button onClick={() => setIsOpen(false)} className="text-white/20 hover:text-white">
+              <button onClick={() => setIsOpen(false)} className="text-muted-foreground/50 hover:text-white">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -111,7 +111,7 @@ export default function NotificationDropdown() {
               {notifications.length === 0 ? (
                 <div className="p-8 text-center">
                   <Bell className="w-8 h-8 text-white/5 mx-auto mb-2" />
-                  <p className="text-xs text-white/30 font-medium font-bold italic">Aucune notification</p>
+                  <p className="text-xs text-muted-foreground/70 font-medium font-bold italic">Aucune notification</p>
                 </div>
               ) : (
                 <div className="divide-y divide-white/5">
@@ -123,9 +123,9 @@ export default function NotificationDropdown() {
                       <div className="flex gap-3">
                         <div className="mt-0.5">{getIcon(n.type)}</div>
                         <div className="flex-1">
-                          <p className={`text-xs font-bold mb-0.5 ${!n.is_read ? 'text-white' : 'text-white/60'}`}>{n.title}</p>
-                          <p className="text-[11px] text-white/40 leading-relaxed line-clamp-2">{n.content}</p>
-                          <p className="text-[9px] text-white/20 mt-2 font-bold uppercase">{new Date(n.created_at).toLocaleDateString()}</p>
+                          <p className={`text-xs font-bold mb-0.5 ${!n.is_read ? 'text-white' : 'text-muted-foreground'}`}>{n.title}</p>
+                          <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{n.content}</p>
+                          <p className="text-[9px] text-muted-foreground/50 mt-2 font-bold uppercase">{new Date(n.created_at).toLocaleDateString()}</p>
                         </div>
                       </div>
                       

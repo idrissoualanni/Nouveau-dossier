@@ -114,7 +114,7 @@ export default function NewListingForm() {
           <CheckCircle2 className="w-10 h-10 text-emerald-500" />
         </div>
         <h2 className="text-2xl font-black text-white mb-2">Annonce publiée !</h2>
-        <p className="text-white/40">Redirection vers la marketplace...</p>
+        <p className="text-muted-foreground">Redirection vers la marketplace...</p>
       </div>
     )
   }
@@ -124,12 +124,12 @@ export default function NewListingForm() {
   return (
     <div className="min-h-screen bg-background pt-6 pb-12 px-4">
       <div className="max-w-3xl mx-auto">
-        <Link href="/marketplace" className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors group">
+        <Link href="/marketplace" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white mb-8 transition-colors group">
           <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span>Retour à la Marketplace</span>
         </Link>
 
-        <div className="bg-white/[0.03] border border-white/[0.06] rounded-[2.5rem] p-8 shadow-2xl">
+        <div className="bg-muted/30 border border-border rounded-[2.5rem] p-8 shadow-2xl">
           
           {/* Header */}
           <div className="flex items-center gap-4 mb-10">
@@ -138,7 +138,7 @@ export default function NewListingForm() {
             </div>
             <div>
               <h1 className="text-2xl font-black text-white">Publier une annonce</h1>
-              <p className="text-sm text-white/40">Vends, donne ou propose un service à la communauté</p>
+              <p className="text-sm text-muted-foreground">Vends, donne ou propose un service à la communauté</p>
             </div>
           </div>
 
@@ -146,7 +146,7 @@ export default function NewListingForm() {
             
             {/* Type Selector */}
             <div className="space-y-3">
-              <label className="text-xs font-black uppercase tracking-widest text-white/40">Type d'annonce</label>
+              <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Type d'annonce</label>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
@@ -154,13 +154,13 @@ export default function NewListingForm() {
                   className={`relative flex items-center gap-3 p-4 rounded-2xl border font-bold text-sm transition-all ${
                     formData.type === 'product' 
                       ? 'bg-primary/10 border-primary/60 text-white' 
-                      : 'bg-white/[0.02] border-white/10 text-white/40 hover:bg-white/[0.04]'
+                      : 'bg-white/[0.02] border-white/10 text-muted-foreground hover:bg-muted/40'
                   }`}
                 >
                   <Package className={`w-5 h-5 ${formData.type === 'product' ? 'text-primary' : ''}`} />
                   <div className="text-left">
                     <div className="font-black">Produit</div>
-                    <div className="text-[10px] font-normal text-white/30">Livre, meuble, vêtement...</div>
+                    <div className="text-[10px] font-normal text-muted-foreground/70">Livre, meuble, vêtement...</div>
                   </div>
                 </button>
                 <button
@@ -169,13 +169,13 @@ export default function NewListingForm() {
                   className={`relative flex items-center gap-3 p-4 rounded-2xl border font-bold text-sm transition-all ${
                     formData.type === 'service' 
                       ? 'bg-violet-500/10 border-violet-500/60 text-white' 
-                      : 'bg-white/[0.02] border-white/10 text-white/40 hover:bg-white/[0.04]'
+                      : 'bg-white/[0.02] border-white/10 text-muted-foreground hover:bg-muted/40'
                   }`}
                 >
                   <Wrench className={`w-5 h-5 ${formData.type === 'service' ? 'text-blue-400' : ''}`} />
                   <div className="text-left">
                     <div className="font-black">Service</div>
-                    <div className="text-[10px] font-normal text-white/30">Cours, aide informatique...</div>
+                    <div className="text-[10px] font-normal text-muted-foreground/70">Cours, aide informatique...</div>
                   </div>
                 </button>
               </div>
@@ -183,7 +183,7 @@ export default function NewListingForm() {
 
             {/* Photos */}
             <div className="space-y-3">
-              <label className="text-xs font-black uppercase tracking-widest text-white/40">Photos {formData.type === 'service' ? '(optionnel)' : ''}</label>
+              <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Photos {formData.type === 'service' ? '(optionnel)' : ''}</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {previews.map((url, i) => (
                   <div key={i} className="relative aspect-square rounded-xl overflow-hidden border border-white/10 group">
@@ -199,8 +199,8 @@ export default function NewListingForm() {
                 ))}
                 {previews.length < 4 && (
                   <label className="aspect-square rounded-xl border-2 border-dashed border-white/10 flex flex-col items-center justify-center gap-2 hover:bg-white/[0.02] hover:border-primary/50 cursor-pointer transition-all">
-                    <Upload className="w-6 h-6 text-white/20" />
-                    <span className="text-[10px] font-bold text-white/20 uppercase">Ajouter</span>
+                    <Upload className="w-6 h-6 text-muted-foreground/50" />
+                    <span className="text-[10px] font-bold text-muted-foreground/50 uppercase">Ajouter</span>
                     <input type="file" className="hidden" accept="image/*" multiple onChange={handleImageChange} />
                   </label>
                 )}
@@ -210,26 +210,26 @@ export default function NewListingForm() {
             {/* Title + Category */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-widest text-white/40">Titre de l'annonce *</label>
+                <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Titre de l'annonce *</label>
                 <input
                   required
                   type="text"
                   placeholder={formData.type === 'service' ? 'Ex: Cours de Mathématiques' : 'Ex: MacBook Pro 2021'}
                   value={formData.title}
                   onChange={e => setFormData({...formData, title: e.target.value})}
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/20"
+                  className="w-full px-4 py-3.5 rounded-xl bg-muted/30 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground/50"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-widest text-white/40">Catégorie *</label>
+                <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Catégorie *</label>
                 <select
                   value={formData.category}
                   onChange={e => setFormData({...formData, category: e.target.value})}
-                  className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full px-4 py-3.5 rounded-xl bg-muted/30 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
                 >
                   {categories.map(cat => (
-                    <option key={cat} value={cat} className="bg-white/[0.03]">{cat}</option>
+                    <option key={cat} value={cat} className="bg-muted/30">{cat}</option>
                   ))}
                 </select>
               </div>
@@ -239,7 +239,7 @@ export default function NewListingForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-2">
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-black uppercase tracking-widest text-white/40">
+                  <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">
                     {formData.type === 'service' ? 'Tarif (FCFA / heure)' : 'Prix (FCFA)'}
                   </label>
                 </div>
@@ -251,22 +251,22 @@ export default function NewListingForm() {
                     placeholder="0"
                     value={formData.price}
                     onChange={e => setFormData({...formData, price: e.target.value})}
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/20"
+                    className="w-full px-4 py-3.5 rounded-xl bg-muted/30 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground/50"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 font-bold text-sm">FCFA</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground/50 font-bold text-sm">FCFA</span>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-widest text-white/40">Lieu de remise</label>
+                <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Lieu de remise</label>
                 <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
+                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
                   <input
                     type="text"
                     placeholder="Ex: Bibliothèque centrale, Campus A..."
                     value={formData.location}
                     onChange={e => setFormData({...formData, location: e.target.value})}
-                    className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-white/20"
+                    className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-muted/30 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground/50"
                   />
                 </div>
               </div>
@@ -274,7 +274,7 @@ export default function NewListingForm() {
 
             {/* Description */}
             <div className="space-y-2">
-              <label className="text-xs font-black uppercase tracking-widest text-white/40">Description *</label>
+              <label className="text-xs font-black uppercase tracking-widest text-muted-foreground">Description *</label>
               <textarea
                 required
                 rows={4}
@@ -283,7 +283,7 @@ export default function NewListingForm() {
                   : 'État, dimensions, raison de la vente, informations utiles...'}
                 value={formData.description}
                 onChange={e => setFormData({...formData, description: e.target.value})}
-                className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none placeholder:text-white/20"
+                className="w-full px-4 py-3.5 rounded-xl bg-muted/30 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none placeholder:text-muted-foreground/50"
               />
             </div>
 

@@ -35,7 +35,7 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
       className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div className="flex items-center justify-around px-2 py-2 bg-background/95 backdrop-blur-xl border-t border-white/[0.06]"
+      <div className="flex items-center justify-around px-2 py-2 bg-background/95 backdrop-blur-xl border-t border-border"
            style={{ height: 'var(--bottom-nav-height)' }}>
 
         {/* Accueil */}
@@ -45,8 +45,8 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
           className={cn(
             'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200',
             isActive('/feed')
-              ? 'text-white bg-white/[0.07]'
-              : 'text-white/40 hover:text-white/70'
+              ? 'text-foreground bg-muted'
+              : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <Home
@@ -63,8 +63,8 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
           className={cn(
             'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200',
             isActive('/discover')
-              ? 'text-white bg-white/[0.07]'
-              : 'text-white/40 hover:text-white/70'
+              ? 'text-foreground bg-muted'
+              : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <Search
@@ -83,7 +83,7 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
           <span className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/30 transition-transform duration-150 active:scale-95">
             <Plus className="w-6 h-6 text-white" strokeWidth={2.5} />
           </span>
-          <span className="text-[9px] font-medium text-white/40">Publier</span>
+          <span className="text-[9px] font-medium text-muted-foreground">Publier</span>
         </Link>
 
         {/* Messages */}
@@ -93,8 +93,8 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
           className={cn(
             'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200',
             isActive('/messages')
-              ? 'text-white bg-white/[0.07]'
-              : 'text-white/40 hover:text-white/70'
+              ? 'text-foreground bg-muted'
+              : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <MessageCircle
@@ -111,8 +111,8 @@ export default function MobileBottomNav({ role, isLoggedIn, userId }: MobileBott
           className={cn(
             'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all duration-200',
             pathname.startsWith('/profile')
-              ? 'text-white bg-white/[0.07]'
-              : 'text-white/40 hover:text-white/70'
+              ? 'text-foreground bg-muted'
+              : 'text-muted-foreground hover:text-foreground'
           )}
         >
           <User

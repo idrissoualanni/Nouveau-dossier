@@ -257,7 +257,7 @@ export default function MessagesClient() {
               ))}
             </div>
           ) : contacts.length === 0 ? (
-            <div className="text-center p-8 text-white/30 text-sm">
+            <div className="text-center p-8 text-muted-foreground/70 text-sm">
               <MessageCircle className="w-8 h-8 mx-auto mb-3 opacity-20" />
               Aucune conversation.<br/>Allez sur le profil d'un étudiant pour lancer une discussion !
             </div>
@@ -275,7 +275,7 @@ export default function MessagesClient() {
                     {contact.avatar_url ? (
                       <img src={contact.avatar_url} className="w-full h-full object-cover" loading="lazy" />
                     ) : (
-                      <UserIcon className="w-5 h-5 text-white/40" />
+                      <UserIcon className="w-5 h-5 text-muted-foreground" />
                     )}
                   </div>
                   <div className="flex-1 text-left min-w-0">
@@ -284,13 +284,13 @@ export default function MessagesClient() {
                         {contact.full_name}
                       </h4>
                       {contact.lastMessage && (
-                        <span className="text-[10px] text-white/30 shrink-0">
+                        <span className="text-[10px] text-muted-foreground/70 shrink-0">
                           {new Date(contact.lastMessage.created_at).toLocaleDateString([], { month: 'short', day: 'numeric' })}
                         </span>
                       )}
                     </div>
                     {contact.lastMessage && (
-                       <p className={`text-xs truncate ${!contact.lastMessage.read && contact.lastMessage.receiver_id === currentUser?.id ? 'text-white font-bold' : 'text-white/40'}`}>
+                       <p className={`text-xs truncate ${!contact.lastMessage.read && contact.lastMessage.receiver_id === currentUser?.id ? 'text-white font-bold' : 'text-muted-foreground'}`}>
                          {contact.lastMessage.sender_id === currentUser?.id ? 'Vous: ' : ''}{contact.lastMessage.content}
                        </p>
                     )}
@@ -307,10 +307,10 @@ export default function MessagesClient() {
         {!activeContact ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
              <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-6 ring-8 ring-white/[0.02]">
-                <MessageCircle className="w-10 h-10 text-white/20" />
+                <MessageCircle className="w-10 h-10 text-muted-foreground/50" />
              </div>
              <h3 className="text-xl font-bold text-white mb-2">Vos Messages</h3>
-             <p className="text-white/40 max-w-sm">Sélectionnez une conversation à gauche ou cherchez un étudiant pour commencer à discuter.</p>
+             <p className="text-muted-foreground max-w-sm">Sélectionnez une conversation à gauche ou cherchez un étudiant pour commencer à discuter.</p>
           </div>
         ) : (
           <>
@@ -319,7 +319,7 @@ export default function MessagesClient() {
               <div className="flex items-center gap-3">
                 <button 
                   onClick={() => setActiveContact(null)}
-                  className="md:hidden mr-2 p-2 bg-white/5 rounded-lg text-white/70"
+                  className="md:hidden mr-2 p-2 bg-white/5 rounded-lg text-foreground/70"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -352,7 +352,7 @@ export default function MessagesClient() {
                       >
                          <p className="text-[15px] leading-relaxed break-words">{msg.content}</p>
                       </div>
-                      <span className={`text-[10px] text-white/30 mt-1.5 px-2 ${isMe && msg.read && isLast ? 'text-blue-400 font-bold' : ''}`}>
+                      <span className={`text-[10px] text-muted-foreground/70 mt-1.5 px-2 ${isMe && msg.read && isLast ? 'text-blue-400 font-bold' : ''}`}>
                          {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                          {isMe && isLast && (msg.read ? ' • Lu' : ' • Envoyé')}
                       </span>

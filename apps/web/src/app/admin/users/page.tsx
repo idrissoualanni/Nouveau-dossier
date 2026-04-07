@@ -68,7 +68,7 @@ export default function AdminUsersPage() {
       <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
-          <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span>Console Admin</span>
           </Link>
@@ -76,22 +76,22 @@ export default function AdminUsersPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
             <div>
               <h1 className="text-3xl font-bold text-white mb-2">Gestion des Utilisateurs</h1>
-              <p className="text-white/40">Gérez les comptes et la modération des étudiants.</p>
+              <p className="text-muted-foreground">Gérez les comptes et la modération des étudiants.</p>
             </div>
-            <div className="flex items-center gap-4 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-white/40 text-sm">
+            <div className="flex items-center gap-4 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-muted-foreground text-sm">
               <Users className="w-4 h-4 text-blue-400" />
               <span className="font-bold text-white">{users.length}</span> inscrits
             </div>
           </div>
 
           <div className="relative mb-8">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Rechercher par nom ou email..."
-              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
             />
           </div>
 
@@ -104,10 +104,10 @@ export default function AdminUsersPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-white/5">
-                    <th className="p-6 text-xs font-black text-white/20 uppercase tracking-widest">Utilisateur</th>
-                    <th className="p-6 text-xs font-black text-white/20 uppercase tracking-widest">Rôle</th>
-                    <th className="p-6 text-xs font-black text-white/20 uppercase tracking-widest">Statut</th>
-                    <th className="p-6 text-xs font-black text-white/20 uppercase tracking-widest text-right">Actions</th>
+                    <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Utilisateur</th>
+                    <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Rôle</th>
+                    <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Statut</th>
+                    <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
@@ -120,7 +120,7 @@ export default function AdminUsersPage() {
                           </div>
                           <div>
                             <div className="text-sm font-bold text-white">{user.full_name}</div>
-                            <div className="text-xs text-white/30">{user.email}</div>
+                            <div className="text-xs text-muted-foreground/70">{user.email}</div>
                           </div>
                         </div>
                       </td>
@@ -128,12 +128,12 @@ export default function AdminUsersPage() {
                         <select 
                           value={user.role}
                           onChange={(e) => updateRole(user.id, e.target.value)}
-                          className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-white/60 uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
+                          className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
                         >
-                          <option value="student" className="bg-white/[0.03]">Étudiant</option>
-                          <option value="club_admin" className="bg-white/[0.03]">Resp. Club</option>
-                          <option value="company" className="bg-white/[0.03]">Entreprise</option>
-                          <option value="admin" className="bg-white/[0.03]">Admin</option>
+                          <option value="student" className="bg-muted/30">Étudiant</option>
+                          <option value="club_admin" className="bg-muted/30">Resp. Club</option>
+                          <option value="company" className="bg-muted/30">Entreprise</option>
+                          <option value="admin" className="bg-muted/30">Admin</option>
                         </select>
                       </td>
                       <td className="p-6">
@@ -165,7 +165,7 @@ export default function AdminUsersPage() {
                 </tbody>
               </table>
               {filteredUsers.length === 0 && (
-                <div className="p-20 text-center text-white/20 italic">
+                <div className="p-20 text-center text-muted-foreground/50 italic">
                   Aucun utilisateur trouvé.
                 </div>
               )}

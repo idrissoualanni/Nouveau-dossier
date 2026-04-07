@@ -79,7 +79,7 @@ export default function FeedClient() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 gap-3">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-white">Feed des projets</h1>
-            <p className="text-xs sm:text-sm text-white/30 mt-1">Découvre ce que créent les étudiants</p>
+            <p className="text-xs sm:text-sm text-muted-foreground/70 mt-1">Découvre ce que créent les étudiants</p>
           </div>
 
           {/* Filters - scrollable on mobile */}
@@ -95,7 +95,7 @@ export default function FeedClient() {
                 className={`flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
                   filter === f.key
                     ? 'bg-primary/15 text-primary border border-primary/20 shadow-lg shadow-primary/5'
-                    : 'bg-white/5 text-white/40 hover:text-white/60 border border-white/5'
+                    : 'bg-white/5 text-muted-foreground hover:text-muted-foreground border border-white/5'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
@@ -132,12 +132,12 @@ export default function FeedClient() {
               className="text-center py-20"
             >
               <div className="flex justify-center mb-6">
-                <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-white/20">
+                <div className="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground/50">
                   <Inbox className="w-10 h-10" />
                 </div>
               </div>
-              <h2 className="text-xl font-semibold text-white mb-2">Aucun projet pour le moment</h2>
-              <p className="text-white/40 mb-6">Sois le premier à publier un projet !</p>
+              <h2 className="text-xl font-semibold text-foreground mb-2">Aucun projet pour le moment</h2>
+              <p className="text-muted-foreground mb-6">Sois le premier à publier un projet !</p>
               <a
                 href="/projects/new"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-bold hover:from-primary/90 hover:to-indigo-500 shadow-xl shadow-primary/25 transition-all hover:-translate-y-0.5"

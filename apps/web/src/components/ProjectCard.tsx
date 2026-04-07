@@ -181,11 +181,11 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         whileHover={{ y: -4 }}
-        className="bg-white/[0.03] border border-white/[0.06] hover:border-white/10 rounded-[1.5rem] overflow-hidden transition-all duration-300 group h-full flex flex-col shadow-xl shadow-black/20"
+        className="bg-muted/30 border border-border hover:border-white/10 rounded-[1.5rem] overflow-hidden transition-all duration-300 group h-full flex flex-col shadow-xl shadow-black/20"
       >
         {/* Media preview — cliquable vers la page détail */}
         {project.media_urls && project.media_urls.length > 0 && (
-          <Link href={`/projects/${project.id}`} className="block aspect-video bg-white/[0.05] overflow-hidden relative">
+          <Link href={`/projects/${project.id}`} className="block aspect-video bg-muted/50 overflow-hidden relative">
             <img
               src={getOptimizedUrl(project.media_urls[0], 600)}
               alt={project.title}
@@ -214,10 +214,10 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-white/80 line-clamp-1 group-hover/author:text-primary transition-colors leading-none mb-0.5">{project.users.full_name}</p>
                 {project.users.university && (
-                  <p className="text-[10px] text-white/30 uppercase tracking-wider leading-none">{project.users.university}</p>
+                  <p className="text-[10px] text-muted-foreground/70 uppercase tracking-wider leading-none">{project.users.university}</p>
                 )}
               </div>
-              <span className="text-[10px] text-white/20 font-medium whitespace-nowrap">{timeAgo(project.created_at)}</span>
+              <span className="text-[10px] text-muted-foreground/50 font-medium whitespace-nowrap">{timeAgo(project.created_at)}</span>
             </Link>
           )}
 
@@ -227,7 +227,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
               {project.title}
             </h3>
           </Link>
-          <p className="text-[13px] text-white/40 leading-relaxed line-clamp-2 mb-4 flex-1">
+          <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-2 mb-4 flex-1">
             {project.description}
           </p>
 
@@ -240,7 +240,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                 </Badge>
               ))}
               {project.skills.length > 2 && (
-                <span className="text-[9px] text-white/20 font-bold ml-1 self-center">+{project.skills.length - 2}</span>
+                <span className="text-[9px] text-muted-foreground/50 font-bold ml-1 self-center">+{project.skills.length - 2}</span>
               )}
             </div>
           )}
@@ -252,7 +252,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
               whileTap={{ scale: 1.3 }}
               className={cn(
                 'flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] transition-all duration-300',
-                liked ? 'text-rose-400' : 'text-white/30 hover:text-rose-400'
+                liked ? 'text-rose-400' : 'text-muted-foreground/70 hover:text-rose-400'
               )}
             >
               <svg className="w-4.5 h-4.5" fill={liked ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={liked ? 0 : 2.5}>
@@ -271,7 +271,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                   toast.success('Lien du projet copié !')
                 }
               }}
-              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-white/30 hover:text-blue-400 transition-all duration-300"
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/70 hover:text-blue-400 transition-all duration-300"
             >
               <Share2 className="w-4 h-4" />
               Partager
@@ -280,7 +280,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             {/* Commentaires — ouvre un Sheet, n'affecte PAS le layout de la grille */}
             <button
               onClick={handleOpenComments}
-              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-white/30 hover:text-blue-400 transition-all duration-300"
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/70 hover:text-blue-400 transition-all duration-300"
             >
               <MessageSquare className="w-4 h-4" />
               {commentsCount > 0 ? commentsCount : 'Commenter'}
@@ -289,7 +289,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
             {!isAuthor && (
               <button
                 onClick={() => setShowHelpModal(true)}
-                className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-white/30 hover:text-emerald-400 transition-all duration-300 ml-auto"
+                className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/70 hover:text-emerald-400 transition-all duration-300 ml-auto"
                 aria-label="Demander de l'aide"
               >
                 <Handshake className="w-5 h-5 md:w-4 md:h-4" />
@@ -301,12 +301,12 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
       {/* ── COMMENT SHEET — superposé, indépendant du layout ── */}
       <Sheet open={showCommentSheet} onOpenChange={setShowCommentSheet}>
-        <SheetContent side="right" className="w-full sm:w-[420px] flex flex-col gap-0 p-0 bg-[#0a0f1a] border-l border-white/[0.06]">
-          <SheetHeader className="px-5 pt-5 pb-4 border-b border-white/[0.06] flex-shrink-0">
+        <SheetContent side="right" className="w-full sm:w-[420px] flex flex-col gap-0 p-0 bg-[#0a0f1a] border-l border-border">
+          <SheetHeader className="px-5 pt-5 pb-4 border-b border-border flex-shrink-0">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <SheetTitle className="text-sm font-black text-white line-clamp-1">{project.title}</SheetTitle>
-                <p className="text-[11px] text-white/30 mt-0.5">
+                <p className="text-[11px] text-muted-foreground/70 mt-0.5">
                   {commentsCount} commentaire{commentsCount !== 1 ? 's' : ''}
                 </p>
               </div>
@@ -317,13 +317,13 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 scrollbar-hide">
             {loadingComments ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="w-5 h-5 animate-spin text-white/20" />
+                <Loader2 className="w-5 h-5 animate-spin text-muted-foreground/50" />
               </div>
             ) : comments.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <MessageSquare className="w-8 h-8 text-white/10 mb-3" />
-                <p className="text-sm text-white/30">Aucun commentaire pour l&apos;instant</p>
-                <p className="text-xs text-white/20 mt-1">Sois le premier à réagir !</p>
+                <p className="text-sm text-muted-foreground/70">Aucun commentaire pour l&apos;instant</p>
+                <p className="text-xs text-muted-foreground/50 mt-1">Sois le premier à réagir !</p>
               </div>
             ) : (
               comments.map(comment => (
@@ -336,14 +336,14 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                       </AvatarFallback>
                     </Avatar>
                   </Link>
-                  <div className="bg-white/[0.04] border border-white/[0.06] rounded-2xl rounded-tl-sm px-4 py-3 flex-1">
+                  <div className="bg-muted/40 border border-border rounded-2xl rounded-tl-sm px-4 py-3 flex-1">
                     <div className="flex justify-between items-baseline mb-1.5">
                       <Link href={`/profile/${comment.user_id}`} className="font-bold text-xs text-white/80 hover:text-primary transition-colors">
                         {comment.users.full_name}
                       </Link>
-                      <span className="text-[10px] text-white/20">{timeAgo(comment.created_at)}</span>
+                      <span className="text-[10px] text-muted-foreground/50">{timeAgo(comment.created_at)}</span>
                     </div>
-                    <p className="text-sm text-white/60 leading-relaxed">{comment.content}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{comment.content}</p>
                   </div>
                 </div>
               ))
@@ -351,7 +351,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           </div>
 
           {/* Input */}
-          <div className="flex-shrink-0 px-5 pb-5 pt-3 border-t border-white/[0.06]">
+          <div className="flex-shrink-0 px-5 pb-5 pt-3 border-t border-border">
             {currentUserId ? (
               <form onSubmit={handlePostComment} className="relative flex items-center gap-2">
                 <input
@@ -359,7 +359,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
                   placeholder="Ton avis sur ce projet..."
-                  className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 py-3 pr-12 text-sm text-white placeholder-white/25 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                  className="w-full bg-muted/40 border border-border rounded-xl px-4 py-3 pr-12 text-sm text-foreground placeholder-white/25 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
                 />
                 <button
                   type="submit"
@@ -371,7 +371,7 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
                 </button>
               </form>
             ) : (
-              <p className="text-center text-xs text-white/25 py-2">
+              <p className="text-center text-xs text-muted-foreground/60 py-2">
                 <Link href="/login" className="text-primary hover:underline">Connecte-toi</Link> pour commenter
               </p>
             )}

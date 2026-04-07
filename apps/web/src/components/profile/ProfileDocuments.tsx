@@ -55,11 +55,11 @@ export default function ProfileDocuments({
         <div>
            <div className="flex items-center gap-3 mb-1">
               <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Bibliothèque</h2>
-              <Badge variant="glass" className="bg-white/5 text-white/20 border-white/5 rounded-lg text-[10px] font-black tracking-widest">
+              <Badge variant="glass" className="bg-white/5 text-muted-foreground/50 border-white/5 rounded-lg text-[10px] font-black tracking-widest">
                 {documents.length} FICHIER{documents.length > 1 ? 'S' : ''}
               </Badge>
            </div>
-           <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Coffre-fort académique & partages</p>
+           <p className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">Coffre-fort académique & partages</p>
         </div>
         
         {isOwner && (
@@ -79,7 +79,7 @@ export default function ProfileDocuments({
             return (
               <div 
                 key={doc.id} 
-                className="group relative p-6 rounded-[2.8rem] bg-white/[0.02] border border-white/5 hover:border-primary/20 hover:bg-white/[0.04] transition-all flex flex-col justify-between shadow-2xl overflow-hidden hover:-translate-y-1 animate-slide-up"
+                className="group relative p-6 rounded-[2.8rem] bg-white/[0.02] border border-white/5 hover:border-primary/20 hover:bg-muted/40 transition-all flex flex-col justify-between shadow-2xl overflow-hidden hover:-translate-y-1 animate-slide-up"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 {/* Decorative Background Blur */}
@@ -87,11 +87,11 @@ export default function ProfileDocuments({
                 
                 <div className="relative z-10 mb-8">
                   <div className="flex items-start justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-white/[0.04] backdrop-blur-2xl border border-white/10 flex items-center justify-center text-primary-400 shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                    <div className="w-14 h-14 rounded-2xl bg-muted/40 backdrop-blur-2xl border border-white/10 flex items-center justify-center text-primary-400 shadow-xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
                       <Icon className="w-6 h-6" />
                     </div>
                     <div className="flex flex-col items-end gap-2">
-                       <Badge variant="glass" className="rounded-xl text-[9px] font-black uppercase tracking-widest bg-white/5 text-white/30 border-white/5">
+                       <Badge variant="glass" className="rounded-xl text-[9px] font-black uppercase tracking-widest bg-white/5 text-muted-foreground/70 border-white/5">
                          {doc.category}
                        </Badge>
                        <span className="text-[9px] font-black text-white/10 uppercase tracking-widest italic group-hover:text-primary/40 transition-colors">
@@ -100,17 +100,17 @@ export default function ProfileDocuments({
                     </div>
                   </div>
                   <h3 className="font-black text-white text-lg tracking-tight group-hover:text-primary-400 transition-colors mb-3 line-clamp-1">{doc.title}</h3>
-                  <p className="text-white/30 text-xs leading-relaxed font-medium line-clamp-2">
+                  <p className="text-muted-foreground/70 text-xs leading-relaxed font-medium line-clamp-2">
                     {doc.description || "Aucune description technique pour ce document."}
                   </p>
                 </div>
                 
                 <div className="relative z-10 flex items-center justify-between pt-5 border-t border-white/5">
                   <div className="flex items-center gap-2 group/time">
-                    <div className="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-white/20 group-hover/time:text-primary/40 transition-colors">
+                    <div className="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-muted-foreground/50 group-hover/time:text-primary/40 transition-colors">
                        <Clock className="w-3 h-3" />
                     </div>
-                    <span className="text-white/20 text-[9px] font-black uppercase tracking-widest">
+                    <span className="text-muted-foreground/50 text-[9px] font-black uppercase tracking-widest">
                        Le {new Date(doc.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
                     </span>
                   </div>
@@ -118,7 +118,7 @@ export default function ProfileDocuments({
                     {isOwner && (
                       <button 
                         onClick={() => onDelete(doc.id, doc.file_url)}
-                        className="p-3 rounded-xl text-white/20 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20 active:scale-90"
+                        className="p-3 rounded-xl text-muted-foreground/50 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20 active:scale-90"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -141,10 +141,10 @@ export default function ProfileDocuments({
         <div className="py-24 flex flex-col items-center justify-center text-center px-4 rounded-[4rem] border border-dashed border-white/10 bg-white/[0.01] relative overflow-hidden group animate-blur-in">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(59,130,246,0.05),transparent)] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
           <div className="relative z-10">
-            <div className="w-24 h-24 rounded-[3rem] bg-white/[0.03] border border-white/5 flex items-center justify-center mb-8 mx-auto shadow-2xl transition-transform group-hover:scale-110">
+            <div className="w-24 h-24 rounded-[3rem] bg-muted/30 border border-white/5 flex items-center justify-center mb-8 mx-auto shadow-2xl transition-transform group-hover:scale-110">
               <BookOpen className="w-10 h-10 text-white/10" />
             </div>
-            <h4 className="text-white/40 text-sm font-black uppercase tracking-[0.4em] mb-2">Bibliothèque Vide</h4>
+            <h4 className="text-muted-foreground text-sm font-black uppercase tracking-[0.4em] mb-2">Bibliothèque Vide</h4>
             <p className="text-white/10 text-xs font-bold uppercase tracking-widest leading-relaxed max-w-[240px] mx-auto italic">
               Commencez à archiver vos ressources pour bâtir votre héritage académique.
             </p>
@@ -173,12 +173,12 @@ export default function ProfileDocuments({
                  </div>
                  <div>
                     <h2 className="text-xl font-black text-white uppercase tracking-tight">Nouvelle Ressource</h2>
-                    <p className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Publication de données publiques</p>
+                    <p className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.3em]">Publication de données publiques</p>
                  </div>
               </div>
               <button 
                 onClick={() => setShowModal(false)} 
-                className="p-3 text-white/20 hover:text-white transition-all bg-white/5 rounded-2xl border border-white/5 active:scale-90"
+                className="p-3 text-muted-foreground/50 hover:text-white transition-all bg-white/5 rounded-2xl border border-white/5 active:scale-90"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -186,24 +186,24 @@ export default function ProfileDocuments({
             
             <div className="p-10 space-y-8 overflow-y-auto custom-scrollbar flex-1 text-white">
               <div className="space-y-4">
-                <label className="flex items-center gap-2 text-[10px] font-black text-white/30 uppercase tracking-[0.3em] px-2 italic">
+                <label className="flex items-center gap-2 text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.3em] px-2 italic">
                    <Sparkles className="w-3.5 h-3.5 text-primary" /> Nom de l'archive
                 </label>
                 <input 
                   value={title}
                   onChange={e => setTitle(e.target.value)}
                   placeholder="Ex: Architecture logicielle - TP final"
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-3xl px-8 py-5 text-white placeholder:text-white/10 focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all text-sm font-bold"
+                  className="w-full bg-muted/30 border border-white/10 rounded-3xl px-8 py-5 text-white placeholder:text-white/10 focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all text-sm font-bold"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div className="space-y-4">
-                  <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] px-2">Catégorie technique</label>
+                  <label className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.3em] px-2">Catégorie technique</label>
                   <select 
                     value={category}
                     onChange={e => setCategory(e.target.value)}
-                    className="w-full bg-white/[0.03] border border-white/10 rounded-3xl px-8 py-5 text-white focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all text-sm font-bold appearance-none cursor-pointer"
+                    className="w-full bg-muted/30 border border-white/10 rounded-3xl px-8 py-5 text-white focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all text-sm font-bold appearance-none cursor-pointer"
                   >
                     <option value="Cours">Cours Magistral</option>
                     <option value="TD/TP">Travaux Pratiques</option>
@@ -214,40 +214,40 @@ export default function ProfileDocuments({
                 </div>
                 
                 <div className="space-y-4">
-                  <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] px-2">Visibilité</label>
+                  <label className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.3em] px-2">Visibilité</label>
                   <div className="w-full bg-white/[0.01] border border-white/5 rounded-3xl px-8 py-5 flex items-center justify-between">
-                     <span className="text-xs font-bold text-white/60">Public (Campus)</span>
+                     <span className="text-xs font-bold text-muted-foreground">Public (Campus)</span>
                      <div className="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] px-2">Note descriptive (Meta-data)</label>
+                <label className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.3em] px-2">Note descriptive (Meta-data)</label>
                 <textarea 
                   value={description}
                   onChange={e => setDescription(e.target.value)}
                   rows={3}
-                  className="w-full bg-white/[0.03] border border-white/10 rounded-[2rem] px-8 py-5 text-white placeholder:text-white/10 focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all resize-none text-sm font-medium leading-relaxed"
+                  className="w-full bg-muted/30 border border-white/10 rounded-[2rem] px-8 py-5 text-white placeholder:text-white/10 focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/5 transition-all resize-none text-sm font-medium leading-relaxed"
                   placeholder="Détails sur le contenu, pré-requis ou contexte..."
                 />
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] px-2">Fichier source</label>
+                <label className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.3em] px-2">Fichier source</label>
                 <div 
                   onClick={() => document.getElementById('profile-file-upload')?.click()}
                   className="w-full py-12 border-2 border-dashed border-white/10 rounded-[2.5rem] flex flex-col items-center justify-center gap-4 cursor-pointer hover:bg-white/[0.02] hover:border-primary/40 focus-within:border-primary/40 transition-all group relative overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="w-16 h-16 rounded-2xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 flex items-center justify-center text-white/10 group-hover:text-primary group-hover:scale-110 group-hover:rotate-3 transition-all shadow-2xl">
+                  <div className="w-16 h-16 rounded-2xl bg-muted/30 backdrop-blur-2xl border border-white/10 flex items-center justify-center text-white/10 group-hover:text-primary group-hover:scale-110 group-hover:rotate-3 transition-all shadow-2xl">
                     <FileText className="w-8 h-8" />
                   </div>
                   <div className="text-center space-y-1">
-                     <span className="block text-xs text-white/60 font-black uppercase tracking-widest group-hover:text-white transition-colors">
+                     <span className="block text-xs text-muted-foreground font-black uppercase tracking-widest group-hover:text-white transition-colors">
                         {file ? file.name : "Sélectionner un fichier"}
                      </span>
-                     <span className="block text-[9px] text-white/20 font-bold uppercase tracking-widest">PDF, ZIP, DOCX, IMG (MAX 50MB)</span>
+                     <span className="block text-[9px] text-muted-foreground/50 font-bold uppercase tracking-widest">PDF, ZIP, DOCX, IMG (MAX 50MB)</span>
                   </div>
                 </div>
                 <input 

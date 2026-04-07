@@ -51,7 +51,7 @@ export default function ProfileTabs({
           <TabsList
             className={cn(
               'h-auto p-1 gap-0.5 rounded-xl w-fit min-w-max',
-              'bg-white/[0.04] border border-white/[0.07]'
+              'bg-muted/40 border border-white/[0.07]'
             )}
           >
             {tabs.map((tab) => {
@@ -65,7 +65,7 @@ export default function ProfileTabs({
                   value={tab.id}
                   className={cn(
                     'flex items-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap h-auto',
-                    'text-white/30 hover:text-white/60',
+                    'text-muted-foreground/70 hover:text-muted-foreground',
                     'data-active:bg-background data-active:text-white data-active:shadow-md data-active:shadow-black/30',
                     isActive && 'bg-white/[0.08] text-white/80'
                   )}
@@ -77,7 +77,7 @@ export default function ProfileTabs({
                       'ml-0.5 px-1.5 py-0.5 rounded text-[8px] font-black tabular-nums',
                       isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-white/10 text-white/30',
+                        : 'bg-white/10 text-muted-foreground/70',
                     )}>
                       {tab.count}
                     </span>

@@ -100,7 +100,7 @@ export default function LeaderboardClient() {
 
   const medalColor = (rank: number) => {
     if (rank === 1) return 'text-amber-400'
-    if (rank === 2) return 'text-white/50'
+    if (rank === 2) return 'text-muted-foreground'
     return 'text-amber-700'
   }
 
@@ -114,7 +114,7 @@ export default function LeaderboardClient() {
         <h1 className="text-2xl md:text-3xl font-black text-white uppercase italic tracking-tight mb-1">
           Classement
         </h1>
-        <p className="text-sm text-white/40">Les etudiants les plus actifs du reseau</p>
+        <p className="text-sm text-muted-foreground">Les etudiants les plus actifs du reseau</p>
       </div>
 
       {/* Filters */}
@@ -127,7 +127,7 @@ export default function LeaderboardClient() {
               'flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-medium border transition-all',
               filter === f.id
                 ? 'bg-primary text-white border-primary/50'
-                : 'bg-white/[0.04] text-white/50 border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
+                : 'bg-muted/40 text-muted-foreground border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
             )}
           >
             {f.label}
@@ -201,10 +201,10 @@ export default function LeaderboardClient() {
                     'flex items-center gap-4 px-4 py-3 rounded-xl transition-all',
                     isMe
                       ? 'bg-primary/5 border border-primary/20'
-                      : 'bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] hover:bg-white/[0.04]'
+                      : 'bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] hover:bg-muted/40'
                   )}
                 >
-                  <span className="w-8 text-center text-sm font-black text-white/40">
+                  <span className="w-8 text-center text-sm font-black text-muted-foreground">
                     {rank}
                   </span>
                   <Avatar className="w-8 h-8 rounded-xl flex-shrink-0">
@@ -214,12 +214,12 @@ export default function LeaderboardClient() {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{user.full_name}</p>
+                    <p className="text-sm font-semibold text-foreground truncate">{user.full_name}</p>
                     {user.university && (
                       <p className="text-[10px] text-white/35 truncate">{user.university}</p>
                     )}
                   </div>
-                  <span className="text-sm font-black text-white/60 flex-shrink-0">
+                  <span className="text-sm font-black text-muted-foreground flex-shrink-0">
                     {user.reputation_points} <span className="text-[10px] font-medium">pts</span>
                   </span>
                 </Link>
@@ -231,13 +231,13 @@ export default function LeaderboardClient() {
 
       {/* Fixed bottom bar — if user is outside visible top */}
       {currentUser && !isInTop && (
-        <div className="fixed bottom-[var(--bottom-nav-height)] md:bottom-0 left-0 md:left-[var(--sidebar-width)] right-0 z-30 px-4 py-3 bg-background/90 backdrop-blur-md border-t border-white/[0.06]">
+        <div className="fixed bottom-[var(--bottom-nav-height)] md:bottom-0 left-0 md:left-[var(--sidebar-width)] right-0 z-30 px-4 py-3 bg-background/90 backdrop-blur-md border-t border-border">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-black text-white/40">Votre rang</span>
+              <span className="text-xs font-black text-muted-foreground">Votre rang</span>
               <span className="text-sm font-black text-white">#{currentUser.rank}</span>
             </div>
-            <span className="text-sm font-black text-white/60">
+            <span className="text-sm font-black text-muted-foreground">
               {currentUser.reputation_points} <span className="text-[10px] font-medium">pts</span>
             </span>
           </div>

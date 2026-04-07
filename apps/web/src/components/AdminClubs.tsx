@@ -82,7 +82,7 @@ export default function AdminClubs() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h1 className="text-3xl font-black text-white mb-2">Modération des Clubs</h1>
-          <p className="text-white/40 text-sm">Validez les nouveaux clubs et gérez les associations existantes.</p>
+          <p className="text-muted-foreground text-sm">Validez les nouveaux clubs et gérez les associations existantes.</p>
         </div>
         <div className="flex items-center gap-3 p-4 rounded-3xl bg-emerald-500/5 border border-emerald-500/10">
            <ShieldCheck className="w-5 h-5 text-emerald-500" />
@@ -99,7 +99,7 @@ export default function AdminClubs() {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {clubs.map((club) => (
-            <div key={club.id} className="group bg-white/[0.02] border border-white/[0.06] rounded-[2rem] p-6 hover:bg-white/[0.04] transition-all flex flex-col md:flex-row items-start md:items-center gap-6 relative overflow-hidden">
+            <div key={club.id} className="group bg-white/[0.02] border border-border rounded-[2rem] p-6 hover:bg-muted/40 transition-all flex flex-col md:flex-row items-start md:items-center gap-6 relative overflow-hidden">
               {/* Status Indicator Bar */}
               <div className={`absolute top-0 left-0 w-1 h-full ${
                 club.status === 'pending' ? 'bg-amber-500' : 
@@ -126,14 +126,14 @@ export default function AdminClubs() {
                   </span>
                 </div>
                 <div className="text-[10px] text-blue-400 font-bold uppercase tracking-widest mb-3">{club.university}</div>
-                <p className="text-sm text-white/40 line-clamp-2 max-w-2xl leading-relaxed italic">
+                <p className="text-sm text-muted-foreground line-clamp-2 max-w-2xl leading-relaxed italic">
                   "{club.description}"
                 </p>
               </div>
 
               <div className="flex flex-row md:flex-col gap-2 w-full md:w-auto">
                 {updating === club.id ? (
-                  <Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" />
+                  <Loader2 className="w-6 h-6 animate-spin text-muted-foreground/50 mx-auto" />
                 ) : (
                   <>
                     {club.status !== 'active' && (
@@ -155,7 +155,7 @@ export default function AdminClubs() {
                     {club.status === 'pending' && (
                       <button 
                         onClick={() => handleStatusChange(club.id, 'suspended')}
-                        className="flex-1 md:w-32 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 text-white/40 text-xs font-bold border border-white/10 hover:bg-red-600/10 hover:text-red-400 transition-all opacity-50 hover:opacity-100"
+                        className="flex-1 md:w-32 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/5 text-muted-foreground text-xs font-bold border border-white/10 hover:bg-red-600/10 hover:text-red-400 transition-all opacity-50 hover:opacity-100"
                       >
                         <XCircle className="w-4 h-4" /> Rejeter
                       </button>

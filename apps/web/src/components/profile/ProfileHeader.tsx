@@ -43,7 +43,7 @@ const REP_CONFIG: Record<string, { label: string; glow: string; ring: string; do
   elite:       { label: 'Mentor Elite',  glow: 'shadow-amber-500/40',   ring: 'from-amber-400 via-yellow-400 to-amber-600',   dot: 'bg-amber-500/10 border-amber-500/20 text-amber-400'  },
   expert:      { label: 'Expert',        glow: 'shadow-sky-500/40',     ring: 'from-sky-400 via-blue-400 to-indigo-500',      dot: 'bg-sky-500/10 border-sky-500/20 text-sky-400'        },
   contributor: { label: 'Contributeur',  glow: 'shadow-emerald-500/40', ring: 'from-emerald-400 via-teal-400 to-emerald-600', dot: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' },
-  novice:      { label: 'Novice',        glow: 'shadow-white/5',        ring: 'from-white/20 via-white/10 to-white/5',        dot: 'bg-white/5 border-white/10 text-white/30'            },
+  novice:      { label: 'Novice',        glow: 'shadow-white/5',        ring: 'from-white/20 via-white/10 to-white/5',        dot: 'bg-white/5 border-white/10 text-muted-foreground/70'            },
 }
 
 function getRep(points: number) {
@@ -106,7 +106,7 @@ export default function ProfileHeader({
               variant="ghost"
               size="sm"
               onClick={() => bannerRef.current?.click()}
-              className="h-7 px-2.5 bg-black/50 backdrop-blur-md text-white/60 border border-white/10 hover:bg-black/70 hover:text-white text-[9px] font-black uppercase tracking-widest"
+              className="h-7 px-2.5 bg-black/50 backdrop-blur-md text-muted-foreground border border-white/10 hover:bg-black/70 hover:text-white text-[9px] font-black uppercase tracking-widest"
             >
               <Camera className="w-3 h-3 mr-1" />
               <span className="hidden sm:inline">Banniere</span>
@@ -115,7 +115,7 @@ export default function ProfileHeader({
               variant="ghost"
               size="sm"
               onClick={onEdit}
-              className="h-7 px-2.5 bg-black/50 backdrop-blur-md text-white/60 border border-white/10 hover:bg-black/70 hover:text-white text-[9px] font-black uppercase tracking-widest"
+              className="h-7 px-2.5 bg-black/50 backdrop-blur-md text-muted-foreground border border-white/10 hover:bg-black/70 hover:text-white text-[9px] font-black uppercase tracking-widest"
             >
               <Edit className="w-3 h-3 mr-1" />
               <span className="hidden sm:inline">Editer</span>
@@ -161,11 +161,11 @@ export default function ProfileHeader({
                 <div className="flex items-center gap-3">
                   <Avatar className="w-10 h-10 rounded-xl">
                     {profile?.avatar_url && <AvatarImage src={profile.avatar_url} className="object-cover" />}
-                    <AvatarFallback className="bg-white/[0.03] text-white/30 font-black text-sm">{initial}</AvatarFallback>
+                    <AvatarFallback className="bg-muted/30 text-muted-foreground/70 font-black text-sm">{initial}</AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-white text-xs font-black uppercase tracking-tight">{profile?.full_name}</p>
-                    <p className="text-white/30 text-[10px] font-bold">{rep.label} — {profile?.reputation_points || 0} pts</p>
+                    <p className="text-muted-foreground/70 text-[10px] font-bold">{rep.label} — {profile?.reputation_points || 0} pts</p>
                   </div>
                 </div>
               </HoverCardContent>
@@ -200,7 +200,7 @@ export default function ProfileHeader({
                 variant="outline"
                 size="sm"
                 onClick={onEdit}
-                className="h-8 px-3 bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white text-[9px] font-black uppercase tracking-widest"
+                className="h-8 px-3 bg-white/5 border-white/10 text-muted-foreground hover:bg-white/10 hover:text-white text-[9px] font-black uppercase tracking-widest"
               >
                 <Edit className="w-3.5 h-3.5 mr-1.5" />
                 Modifier le profil
@@ -215,7 +215,7 @@ export default function ProfileHeader({
                   className={cn(
                     'h-8 px-4 text-[9px] font-black uppercase tracking-[0.15em]',
                     !isFollowing && 'shadow-lg shadow-primary/25',
-                    isFollowing && 'bg-white/5 border-white/10 text-white/40 hover:bg-white/10 hover:text-white/60'
+                    isFollowing && 'bg-white/5 border-white/10 text-muted-foreground hover:bg-white/10 hover:text-muted-foreground'
                   )}
                 >
                   {followLoading
@@ -225,7 +225,7 @@ export default function ProfileHeader({
                 </Button>
                 <Link
                   href="/messages"
-                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 text-white/40 hover:bg-white/10 hover:text-white transition-all"
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 text-muted-foreground hover:bg-white/10 hover:text-white transition-all"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline text-[9px] font-black uppercase tracking-widest">Message</span>
@@ -252,7 +252,7 @@ export default function ProfileHeader({
 
         {/* 4. LOCATION / UNIVERSITE / MAJOR */}
         {metaParts.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[10px] font-bold uppercase tracking-widest text-white/30">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
             {metaParts.map((part, i) => (
               <span key={i} className="flex items-center gap-x-2">
                 {i > 0 && <span className="text-white/10">·</span>}
@@ -266,25 +266,25 @@ export default function ProfileHeader({
         )}
 
         {/* 5. STATS — Abonnes | Pts | Streak */}
-        <div className="mt-4 flex items-center gap-0 w-fit rounded-xl bg-white/[0.04] border border-white/[0.07] overflow-hidden">
+        <div className="mt-4 flex items-center gap-0 w-fit rounded-xl bg-muted/40 border border-white/[0.07] overflow-hidden">
           <div className="px-4 py-2.5 text-center">
             <div className="text-lg sm:text-xl font-black text-white leading-none tabular-nums">{followersCount}</div>
-            <div className="text-[8px] font-bold uppercase tracking-widest text-white/20 mt-0.5">Abonnes</div>
+            <div className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/50 mt-0.5">Abonnes</div>
           </div>
-          <Separator orientation="vertical" className="self-stretch bg-white/[0.07] w-px h-auto" />
+          <Separator orientation="vertical" className="self-stretch bg-muted/70 w-px h-auto" />
           <div className="px-4 py-2.5 text-center">
             <div className="text-lg sm:text-xl font-black text-white leading-none tabular-nums">{profile?.reputation_points || 0}</div>
-            <div className="text-[8px] font-bold uppercase tracking-widest text-white/20 mt-0.5">Points</div>
+            <div className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/50 mt-0.5">Points</div>
           </div>
           {(profile?.streak_days || 0) > 0 && (
             <>
-              <Separator orientation="vertical" className="self-stretch bg-white/[0.07] w-px h-auto" />
+              <Separator orientation="vertical" className="self-stretch bg-muted/70 w-px h-auto" />
               <div className="px-4 py-2.5 text-center">
                 <div className="text-lg sm:text-xl font-black text-amber-400 leading-none tabular-nums flex items-center justify-center gap-1">
                   <Flame className="w-3.5 h-3.5" />
                   {profile.streak_days}
                 </div>
-                <div className="text-[8px] font-bold uppercase tracking-widest text-white/20 mt-0.5">Streak</div>
+                <div className="text-[8px] font-bold uppercase tracking-widest text-muted-foreground/50 mt-0.5">Streak</div>
               </div>
             </>
           )}
@@ -293,7 +293,7 @@ export default function ProfileHeader({
         {/* 6. BIO */}
         {profile?.bio && (
           <blockquote className="mt-5 pl-4 border-l-2 border-primary/30 max-w-2xl">
-            <p className="text-white/50 text-sm sm:text-[15px] leading-relaxed font-medium italic">
+            <p className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed font-medium italic">
               &ldquo;{profile.bio}&rdquo;
             </p>
           </blockquote>
@@ -303,7 +303,7 @@ export default function ProfileHeader({
         {(profile?.skills?.length ?? 0) > 0 && (
           <div className="flex flex-wrap gap-2 mt-4">
             {profile.skills.slice(0, 10).map((skill) => (
-              <Badge key={skill} variant="secondary" className="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/[0.06] text-white/40 border border-white/[0.08]">
+              <Badge key={skill} variant="secondary" className="text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-muted/60 text-muted-foreground border border-border">
                 {skill}
               </Badge>
             ))}
@@ -341,7 +341,7 @@ export default function ProfileHeader({
                 href={profile.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-white/25 hover:text-white/70 text-xs font-bold uppercase tracking-widest transition-colors"
+                className="flex items-center gap-1.5 text-muted-foreground/60 hover:text-foreground/70 text-xs font-bold uppercase tracking-widest transition-colors"
               >
                 <Github className="w-3.5 h-3.5" />
                 GitHub
@@ -352,7 +352,7 @@ export default function ProfileHeader({
                 href={profile.linkedin_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-white/25 hover:text-sky-400 text-xs font-bold uppercase tracking-widest transition-colors"
+                className="flex items-center gap-1.5 text-muted-foreground/60 hover:text-sky-400 text-xs font-bold uppercase tracking-widest transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5" />
                 LinkedIn
@@ -363,7 +363,7 @@ export default function ProfileHeader({
                 href={profile.portfolio_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-white/25 hover:text-primary text-xs font-bold uppercase tracking-widest transition-colors"
+                className="flex items-center gap-1.5 text-muted-foreground/60 hover:text-primary text-xs font-bold uppercase tracking-widest transition-colors"
               >
                 <Globe className="w-3.5 h-3.5" />
                 Portfolio

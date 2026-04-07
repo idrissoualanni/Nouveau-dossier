@@ -107,9 +107,9 @@ export default function LoginPage() {
           <div>
             <h1 className="text-4xl xl:text-5xl font-extrabold text-white leading-tight mb-4">
               Le réseau des<br />
-              <span className="text-white/70">étudiants africains</span>
+              <span className="text-foreground/70">étudiants africains</span>
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed max-w-sm">
+            <p className="text-muted-foreground text-lg leading-relaxed max-w-sm">
               Rejoins une communauté de milliers d'étudiants francophones qui partagent, collaborent et progressent ensemble.
             </p>
           </div>
@@ -122,7 +122,7 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <p className="text-white font-semibold text-sm">{title}</p>
-                  <p className="text-white/50 text-xs mt-0.5 leading-relaxed">{description}</p>
+                  <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">{description}</p>
                 </div>
               </div>
             ))}
@@ -131,7 +131,7 @@ export default function LoginPage() {
 
         {/* Footer quote */}
         <div className="relative z-10">
-          <p className="text-white/30 text-xs">
+          <p className="text-muted-foreground/70 text-xs">
             campus-connect-web-psi.vercel.app
           </p>
         </div>

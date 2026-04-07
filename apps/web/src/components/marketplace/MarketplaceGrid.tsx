@@ -75,7 +75,7 @@ export default function MarketplaceGrid({
           <ShoppingBag className="w-12 h-12 text-white/5" />
         </div>
         <h3 className="text-2xl font-black text-white mb-3 tracking-tight">Aucun article trouvé</h3>
-        <p className="text-white/20 max-w-sm mb-10 leading-relaxed font-medium italic">
+        <p className="text-muted-foreground/50 max-w-sm mb-10 leading-relaxed font-medium italic">
           {searchTerm 
             ? `Aucun résultat pour "${searchTerm}". Essaie d'autres mots-clés.`
             : 'Sois le premier à publier une annonce pour la communauté !'
@@ -94,7 +94,7 @@ export default function MarketplaceGrid({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between px-2 mb-6">
-        <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">
+        <p className="text-[10px] font-black text-muted-foreground/70 uppercase tracking-[0.2em]">
           {products.length} résultat{products.length > 1 ? 's' : ''}
           {searchTerm ? ` pour "${searchTerm}"` : ''}
         </p>

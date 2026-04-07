@@ -194,7 +194,7 @@ export default function ManageClubDashboard() {
       {/* Back link */}
       <Link
         href={`/clubs/${clubId}`}
-        className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-6 transition-colors group"
+        className="inline-flex items-center gap-2 text-muted-foreground hover:text-white text-sm mb-6 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
         Retour au club
@@ -222,7 +222,7 @@ export default function ManageClubDashboard() {
               )}>
                 {club?.status === 'active' ? 'Actif' : club?.status === 'pending' ? 'En attente' : 'Suspendu'}
               </span>
-              <span className="text-white/25 text-xs">Espace Responsable</span>
+              <span className="text-muted-foreground/60 text-xs">Espace Responsable</span>
             </div>
           </div>
         </div>
@@ -243,22 +243,22 @@ export default function ManageClubDashboard() {
           { label: 'En attente',      value: pendingMembers.length, color: pendingMembers.length > 0 ? 'text-amber-400' : 'text-white' },
           { label: 'Total',           value: members.length,         color: 'text-blue-400' },
         ].map(s => (
-          <div key={s.label} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] text-center">
+          <div key={s.label} className="p-4 rounded-xl bg-muted/30 border border-border text-center">
             <p className={cn('text-2xl font-black', s.color)}>{s.value}</p>
-            <p className="text-[11px] text-white/30 mt-0.5 font-medium">{s.label}</p>
+            <p className="text-[11px] text-muted-foreground/70 mt-0.5 font-medium">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.06] mb-6 w-fit">
+      <div className="flex gap-1 p-1 rounded-xl bg-muted/30 border border-border mb-6 w-fit">
         {(['members', 'announcements'] as const).map(t => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={cn(
               'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all',
-              tab === t ? 'bg-blue-600 text-white' : 'text-white/40 hover:text-white'
+              tab === t ? 'bg-blue-600 text-white' : 'text-muted-foreground hover:text-white'
             )}
           >
             {t === 'members' ? `Membres ${members.length > 0 ? `(${members.length})` : ''}` : 'Annonces'}
@@ -279,14 +279,14 @@ export default function ManageClubDashboard() {
               <div className="space-y-2">
                 {pendingMembers.map(member => (
                   <div key={member.id} className="flex items-center gap-3 p-3 rounded-xl bg-amber-400/5 border border-amber-400/10">
-                    <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <div className="w-9 h-9 rounded-lg bg-muted/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {member.users.avatar_url
                         ? <img src={member.users.avatar_url} alt="" className="w-full h-full object-cover" />
-                        : <span className="text-white/50 text-xs font-bold">{member.users.full_name?.[0]}</span>
+                        : <span className="text-muted-foreground text-xs font-bold">{member.users.full_name?.[0]}</span>
                       }
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-white text-sm truncate">{member.users.full_name}</p>
+                      <p className="font-semibold text-foreground text-sm truncate">{member.users.full_name}</p>
                       <p className="text-white/35 text-xs truncate">{member.users.university}</p>
                     </div>
                     <div className="flex gap-2 flex-shrink-0">
@@ -314,37 +314,37 @@ export default function ManageClubDashboard() {
 
           {/* Active members */}
           <section>
-            <h2 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-3">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground/70 mb-3">
               Membres actifs ({activeMembers.length})
             </h2>
             {activeMembers.length === 0 ? (
-              <div className="py-10 text-center border border-dashed border-white/[0.06] rounded-xl">
-                <Users className="w-6 h-6 text-white/20 mx-auto mb-2" />
-                <p className="text-white/30 text-sm">Aucun membre actif pour l'instant.</p>
+              <div className="py-10 text-center border border-dashed border-border rounded-xl">
+                <Users className="w-6 h-6 text-muted-foreground/50 mx-auto mb-2" />
+                <p className="text-muted-foreground/70 text-sm">Aucun membre actif pour l'instant.</p>
               </div>
             ) : (
-              <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+              <div className="rounded-xl border border-border overflow-hidden">
                 {activeMembers.map((member, i) => (
                   <div key={member.id} className={cn(
-                    'flex items-center gap-3 px-4 py-3 hover:bg-white/[0.03] transition-colors',
-                    i > 0 && 'border-t border-white/[0.04]'
+                    'flex items-center gap-3 px-4 py-3 hover:bg-muted/30 transition-colors',
+                    i > 0 && 'border-t border-border'
                   )}>
-                    <div className="w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <div className="w-8 h-8 rounded-lg bg-muted/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
                       {member.users.avatar_url
                         ? <img src={member.users.avatar_url} alt="" className="w-full h-full object-cover" />
-                        : <span className="text-white/40 text-xs font-bold">{member.users.full_name?.[0]}</span>
+                        : <span className="text-muted-foreground text-xs font-bold">{member.users.full_name?.[0]}</span>
                       }
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-white truncate">{member.users.full_name}</p>
-                      <p className="text-xs text-white/30 truncate">{member.users.university}</p>
+                      <p className="text-sm font-medium text-foreground truncate">{member.users.full_name}</p>
+                      <p className="text-xs text-muted-foreground/70 truncate">{member.users.university}</p>
                     </div>
-                    <span className="text-[10px] font-bold text-white/20 uppercase tracking-wider bg-white/[0.04] px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-wider bg-muted/40 px-2 py-0.5 rounded-md">
                       Membre
                     </span>
                     <button
                       onClick={() => handleRemoveMember(member.id)}
-                      className="p-1.5 text-white/20 hover:text-red-400 transition-colors ml-2"
+                      className="p-1.5 text-muted-foreground/50 hover:text-red-400 transition-colors ml-2"
                       title="Retirer"
                     >
                       <UserMinus className="w-3.5 h-3.5" />
@@ -360,12 +360,12 @@ export default function ManageClubDashboard() {
       {tab === 'announcements' && (
         <div>
           {/* Edit club info */}
-          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] mb-4">
+          <div className="p-4 rounded-xl bg-muted/30 border border-border mb-4">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-white">Informations du club</h3>
+              <h3 className="text-sm font-semibold text-foreground">Informations du club</h3>
               {editMode ? (
                 <div className="flex gap-2">
-                  <button onClick={() => setEditMode(false)} className="p-1.5 text-white/40 hover:text-white transition-colors">
+                  <button onClick={() => setEditMode(false)} className="p-1.5 text-muted-foreground hover:text-white transition-colors">
                     <X className="w-4 h-4" />
                   </button>
                   <button
@@ -380,7 +380,7 @@ export default function ManageClubDashboard() {
               ) : (
                 <button
                   onClick={() => setEditMode(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.06] text-xs font-semibold transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-muted-foreground hover:text-white hover:bg-muted/60 text-xs font-semibold transition-colors"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   Modifier
@@ -390,33 +390,33 @@ export default function ManageClubDashboard() {
             {editMode ? (
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs text-white/40 mb-1 block">Nom du club</label>
+                  <label className="text-xs text-muted-foreground mb-1 block">Nom du club</label>
                   <input
                     value={editName}
                     onChange={e => setEditName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full px-3 py-2 rounded-lg bg-muted/50 border border-border text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-white/40 mb-1 block">Description</label>
+                  <label className="text-xs text-muted-foreground mb-1 block">Description</label>
                   <textarea
                     value={editDesc}
                     onChange={e => setEditDesc(e.target.value)}
                     rows={3}
-                    className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full px-3 py-2 rounded-lg bg-muted/50 border border-border text-white text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
               </div>
             ) : (
               <div>
-                <p className="text-white/60 text-sm">{club?.description || <span className="text-white/25 italic">Aucune description</span>}</p>
+                <p className="text-muted-foreground text-sm">{club?.description || <span className="text-muted-foreground/60 italic">Aucune description</span>}</p>
               </div>
             )}
           </div>
 
           {/* Post announcement form */}
-          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-            <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+          <div className="p-4 rounded-xl bg-muted/30 border border-border">
+            <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
               <Bell className="w-4 h-4 text-blue-400" />
               Publier une annonce
             </h3>
@@ -425,14 +425,14 @@ export default function ManageClubDashboard() {
                 value={announceTitle}
                 onChange={e => setAnnounceTitle(e.target.value)}
                 placeholder="Titre de l'annonce..."
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-muted/50 border border-border text-white text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-blue-500 transition-colors"
               />
               <textarea
                 value={announceContent}
                 onChange={e => setAnnounceContent(e.target.value)}
                 placeholder="Contenu de l'annonce..."
                 rows={4}
-                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-3 py-2 rounded-lg bg-muted/50 border border-border text-white text-sm placeholder:text-muted-foreground/50 resize-none focus:outline-none focus:border-blue-500 transition-colors"
               />
               <button
                 onClick={handlePostAnnouncement}
@@ -450,13 +450,13 @@ export default function ManageClubDashboard() {
       {/* Announce modal overlay */}
       {showAnnounce && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#0f111a] border border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+          <div className="w-full max-w-md bg-[#0f111a] border border-border rounded-2xl p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-white flex items-center gap-2">
                 <Megaphone className="w-4 h-4 text-blue-400" />
                 Nouvelle annonce
               </h3>
-              <button onClick={() => setShowAnnounce(false)} className="text-white/40 hover:text-white">
+              <button onClick={() => setShowAnnounce(false)} className="text-muted-foreground hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -465,14 +465,14 @@ export default function ManageClubDashboard() {
                 value={announceTitle}
                 onChange={e => setAnnounceTitle(e.target.value)}
                 placeholder="Titre..."
-                className="w-full px-3 py-2.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-3 py-2.5 rounded-lg bg-muted/50 border border-border text-white text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-blue-500 transition-colors"
               />
               <textarea
                 value={announceContent}
                 onChange={e => setAnnounceContent(e.target.value)}
                 placeholder="Message pour vos membres..."
                 rows={4}
-                className="w-full px-3 py-2.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                className="w-full px-3 py-2.5 rounded-lg bg-muted/50 border border-border text-white text-sm placeholder:text-muted-foreground/50 resize-none focus:outline-none focus:border-blue-500 transition-colors"
               />
               <button
                 onClick={handlePostAnnouncement}

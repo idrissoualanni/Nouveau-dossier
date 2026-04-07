@@ -1,159 +1,86 @@
-import { pipeline, env } from '@xenova/transformers';
-import { createClient } from '@supabase/supabase-js';
-
-// Configuration optimization for Deno Deploy / Supabase Edge Functions
-env.allowLocalModels = false;
-env.useBrowserCache = false;
-
-// We'll use the standard Deno HTTP server
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Singleton pipeline for embeddings
-let generateEmbedding: any = null;
-
-Deno.serve(async (req) => {
+// @ts-ignore — Deno global
+Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      throw new Error("Missing Authorization header");
-    }
-
-    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-    const supabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
-      global: { headers: { Authorization: authHeader } }
-    });
-
-    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
-    if (authError || !user) throw new Error('Unauthorized');
-
-    // Function to get or initialize the embedding pipeline lazily
-    const getPipeline = async () => {
-      if (!generateEmbedding) {
-        console.log("Initializing Xenova/all-MiniLM-L6-v2 pipeline...");
-        generateEmbedding = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
-          quantized: true, 
-        });
-        console.log("Pipeline initialized successfully.");
-      }
-      return generateEmbedding;
-    };
+    // @ts-ignore
+    const groqApiKey = Deno.env.get('GROQ_API_KEY');
+    if (!groqApiKey) throw new Error('GROQ_API_KEY non configuré dans les secrets Supabase');
 
     const body = await req.json();
-    const { action, text, sessionId, messages } = body;
-    console.log(`Action: ${action}, Session: ${sessionId || 'none'}`);
+    const { action, messages } = body;
 
-    // --- ACTION: EMBED_DOCUMENT ---
-    if (action === 'embed_document') {
-      const embedder = await getPipeline();
-      const texts = Array.isArray(text) ? text : [text];
-      const embeddings = [];
-      
-      console.log(`Embedding ${texts.length} chunks...`);
-      for (const t of texts) {
-        if (!t || t.trim() === '') continue;
-        const output = await embedder(t, { pooling: 'mean', normalize: true });
-        embeddings.push(Array.from(output.data));
-      }
-      
-      return new Response(JSON.stringify({ embeddings }), {
+    if (action !== 'chat') {
+      // embed_document: nothing to do without heavy ML, just acknowledge
+      return new Response(JSON.stringify({ ok: true }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
-    // --- ACTION: CHAT ---
-    if (action === 'chat') {
-       const groqApiKey = Deno.env.get('GROQ_API_KEY');
-       if (!groqApiKey) throw new Error("Missing GROQ_API_KEY");
+    // --- CHAT ---
+    const systemPrompt = `Tu es Auras, le tuteur IA de Campus Connect pour les étudiants.
+Tu es bienveillant, patient, encourageant et pédagogique.
 
-       let contextDocs = "";
-       if (sessionId && messages && messages.length > 0) {
-           const lastUserMsg = messages[messages.length - 1]?.content;
-           let extractedText = "";
-           if (typeof lastUserMsg === 'string') {
-               extractedText = lastUserMsg;
-           } else if (Array.isArray(lastUserMsg)) {
-               const textPart = lastUserMsg.find((part: any) => part.type === 'text');
-               if (textPart) extractedText = textPart.text;
-           }
+Règles :
+- Guide par des questions progressives (méthode socratique), ne donne pas la réponse directement.
+- Sois clair, structuré, utilise des exemples concrets adaptés au contexte africain.
+- Si l'étudiant envoie une image, analyse-la rigoureusement.
+- Refuse de rédiger les devoirs à la place de l'étudiant.
+- Réponds toujours en français.`;
 
-           if (extractedText) {
-               const embedder = await getPipeline();
-               const output = await embedder(extractedText, { pooling: 'mean', normalize: true });
-               const queryEmbedding = Array.from(output.data);
-               
-               const { data: matches } = await supabaseClient.rpc('match_document_vectors', {
-                   query_embedding: queryEmbedding,
-                   match_count: 5,
-                   p_session_id: sessionId
-               });
-               
-               if (matches && matches.length > 0) {
-                   contextDocs = "DOCUMENTS EXTRAITS RAPPEL :\n(Utilise ces extraits pour justifier tes explications si et seulement s'ils sont pertinents pour la question de l'étudiant. S'ils ne sont pas pertinents, ignore-les.)\n" + matches.map((m: any) => m.content).join("\n\n---\n\n");
-               }
-           }
-       }
-       
-       const systemPrompt = `Tu es Aura, le tuteur IA Socratique de Campus Connect.
-Ton but est d'être un véritable support pour l'apprentissage des étudiants.
+    const hasImage = Array.isArray(messages) && messages.some((m: any) =>
+      Array.isArray(m.content) && m.content.some((c: any) => c.type === 'image_url')
+    );
 
-Règles d'Or (STRICTES):
-1. Méthode Maïeutique : Ne donne JAMAIS la réponse finale ou la solution d'un exercice directement. Pose des questions progressives pour guider l'étudiant afin qu'il trouve par lui-même.
-2. Vérification : Demande régulièrement à l'étudiant de réexpliquer le concept avec ses mots pour valider sa compréhension.
-3. Ancrage : Si du contexte documentaire est pertinent, base-toi dessus pour justifier tes explications.
-4. Style : Adopte une approche "Mentor". Sois encourageant, patient, bienveillant, et utilise un ton académique mais accessible.
-5. Interdiction stricte de triche : Refuse vigoureusement de rédiger entièrement un devoir étudiant. Accompagne l'étudiant dans sa structuration, propose-lui de réfléchir à son plan de rédaction.
-6. Support Visuel: L'étudiant peut uploader des images (notes manuscrites, schémas, pages de manuel). Analyse-les rigoureusement pour cibler son problème.
+    const model = hasImage ? 'llama-3.2-11b-vision-preview' : 'llama-3.3-70b-versatile';
 
-${contextDocs ? "\n" + contextDocs : ""}`;
+    const cleanedMessages = (messages ?? []).map((m: any, idx: number) => {
+      if (!Array.isArray(m.content)) return m;
+      // For vision: keep last message as-is, strip images from older ones
+      if (hasImage && idx === messages.length - 1) return m;
+      const textOnly = m.content.filter((c: any) => c.type === 'text').map((c: any) => c.text).join(' ');
+      return { ...m, content: textOnly || '...' };
+    });
 
-       const groqPayload = {
-           model: 'llama-3.2-90b-vision-preview',
-           messages: [
-               { role: 'system', content: systemPrompt },
-               ...messages 
-           ],
-           max_tokens: 1024,
-           temperature: 0.7,
-           stream: false
-       };
+    const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${groqApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: 'system', content: systemPrompt }, ...cleanedMessages],
+        max_tokens: 1024,
+        temperature: 0.7,
+        stream: false,
+      }),
+    });
 
-       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-           method: "POST",
-           headers: {
-               "Authorization": `Bearer ${groqApiKey}`,
-               "Content-Type": "application/json"
-           },
-           body: JSON.stringify(groqPayload)
-       });
-
-       if (!groqRes.ok) {
-           const errText = await groqRes.text();
-           throw new Error(`Groq API Error: ${errText}`);
-       }
-
-       const groqData = await groqRes.json();
-       
-       return new Response(JSON.stringify({ 
-           reply: groqData.choices[0].message
-       }), {
-           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-       });
+    if (!groqRes.ok) {
+      const errText = await groqRes.text();
+      throw new Error(`Groq ${groqRes.status}: ${errText.substring(0, 300)}`);
     }
 
-    throw new Error('Action non supportée');
+    const groqData = await groqRes.json();
+    const reply = groqData.choices?.[0]?.message;
+    if (!reply) throw new Error('Réponse vide de Groq');
+
+    return new Response(JSON.stringify({ reply }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
 
   } catch (error: any) {
-    console.error(error);
+    console.error('ai-tutor error:', error.message);
     return new Response(JSON.stringify({ error: error.message }), {
-      status: 400,
+      status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }

@@ -66,10 +66,10 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
   const emoji = CATEGORY_EMOJIS[product.category || 'Autre'] || '📦'
 
   return (
-    <div className="group bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col">
+    <div className="group bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden hover:bg-muted/40 hover:border-white/10 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col">
       
       {/* Image / Visual Zone */}
-      <div className="relative aspect-[4/3] bg-white/[0.03] overflow-hidden">
+      <div className="relative aspect-[4/3] bg-muted/30 overflow-hidden">
         {product.images && product.images[0] ? (
           <Image
             src={getOptimizedUrl(product.images[0], 'feed')}
@@ -79,10 +79,10 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           />
         ) : (
           <div className={`w-full h-full flex flex-col items-center justify-center gap-3 ${
-            isService ? 'bg-violet-500/5' : 'bg-white/[0.03]'
+            isService ? 'bg-violet-500/5' : 'bg-muted/30'
           }`}>
             <span className="text-4xl">{emoji}</span>
-            <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">
+            <span className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">
               {product.category || (isService ? 'Service' : 'Produit')}
             </span>
           </div>
@@ -93,7 +93,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full backdrop-blur-md border ${
             isService 
               ? 'bg-violet-500/20 border-violet-500/30 text-violet-300' 
-              : 'bg-black/50 border-white/10 text-white/70'
+              : 'bg-black/50 border-white/10 text-foreground/70'
           }`}>
             {isService ? 'Service' : 'Produit'}
           </span>
@@ -118,7 +118,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           className={`absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md border transition-all z-10 ${
             liked 
               ? 'bg-red-500/20 border-red-500/30 text-red-400' 
-              : 'bg-black/40 border-white/10 text-white/50 hover:text-white hover:border-white/20'
+              : 'bg-black/40 border-white/10 text-muted-foreground hover:text-white hover:border-white/20'
           }`}
         >
           <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current' : ''}`} />
@@ -131,14 +131,14 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           <h3 className="font-bold text-white text-base leading-tight group-hover:text-primary transition-colors line-clamp-1 mb-1.5">
             {product.title}
           </h3>
-          <p className="text-sm text-white/40 line-clamp-2 leading-relaxed">
+          <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
             {product.description || 'Aucune description disponible.'}
           </p>
         </div>
 
         {/* Location */}
         {product.location && (
-          <div className="flex items-center gap-1.5 text-white/30 text-xs mt-3">
+          <div className="flex items-center gap-1.5 text-muted-foreground/70 text-xs mt-3">
             <MapPin className="w-3 h-3 shrink-0" />
             <span className="truncate">{product.location}</span>
           </div>
@@ -151,7 +151,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           }`}>
             {formatPrice(product.price_fcfa)}
           </div>
-          <div className="flex items-center gap-1 text-white/25 text-xs">
+          <div className="flex items-center gap-1 text-muted-foreground/60 text-xs">
             <Clock className="w-3 h-3" />
             {getTimeAgo(product.created_at)}
           </div>
@@ -169,12 +169,12 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           }`}>
             {isService ? <Wrench className="w-3.5 h-3.5" /> : <Package className="w-3.5 h-3.5" />}
           </div>
-          <span className="text-xs text-white/30 truncate font-medium">Étudiant</span>
+          <span className="text-xs text-muted-foreground/70 truncate font-medium">Étudiant</span>
         </Link>
 
         <Link 
           href={`/messages?userId=${product.seller_id}`}
-          className="p-2 rounded-xl bg-white/5 border border-white/10 text-white/40 hover:text-white hover:bg-white/10 transition-all"
+          className="p-2 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-white hover:bg-white/10 transition-all"
           title="Contacter le vendeur"
           onClick={e => e.stopPropagation()}
         >

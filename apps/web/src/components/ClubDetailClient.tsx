@@ -195,7 +195,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
           {/* Back link skeleton */}
           <div className="h-5 w-32 bg-white/10 rounded-lg mb-8" />
           {/* Hero skeleton */}
-          <div className="rounded-[2.5rem] overflow-hidden bg-white/[0.03] border border-white/5 mb-12 p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center md:items-end">
+          <div className="rounded-[2.5rem] overflow-hidden bg-muted/30 border border-white/5 mb-12 p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center md:items-end">
             <div className="w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-white/10 shrink-0" />
             <div className="flex-1 space-y-4 w-full">
               <div className="h-4 bg-white/10 rounded-lg w-1/4" />
@@ -217,8 +217,8 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               <div className="h-4 bg-white/5 rounded-lg w-4/6" />
             </div>
             <div className="space-y-4">
-              <div className="h-40 bg-white/[0.03] border border-white/[0.06] rounded-3xl" />
-              <div className="h-32 bg-white/[0.03] border border-white/[0.06] rounded-3xl" />
+              <div className="h-40 bg-muted/30 border border-border rounded-3xl" />
+              <div className="h-32 bg-muted/30 border border-border rounded-3xl" />
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         
         {/* Back link */}
-        <Link href="/clubs" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+        <Link href="/clubs" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
           <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
           <span>Tous les clubs</span>
         </Link>
@@ -268,7 +268,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               <h1 className="text-4xl md:text-5xl font-black text-white mb-2 leading-tight">
                 {club.name}
               </h1>
-              <p className="text-white/40 max-w-2xl leading-relaxed italic">
+              <p className="text-muted-foreground max-w-2xl leading-relaxed italic">
                 &quot;{club.description || "Inspirer, Créer, Partager."}&quot;
               </p>
             </div>
@@ -290,7 +290,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               {isOwner && (
                 <Link 
                   href={`/clubs/${clubId}/manage`}
-                  className="w-14 h-14 rounded-2xl bg-white/5 text-white/50 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-xl flex items-center justify-center group"
+                  className="w-14 h-14 rounded-2xl bg-white/5 text-muted-foreground hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-xl flex items-center justify-center group"
                   title="Gérer le club"
                 >
                   <Settings className="w-6 h-6 group-hover:rotate-90 transition-transform duration-500" />
@@ -300,7 +300,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               <button 
                 onClick={handleShare}
                 title="Partager le club"
-                className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-white/60 hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-all"
+                className="w-14 h-14 rounded-2xl bg-muted/30 border border-border text-muted-foreground hover:text-white hover:bg-white/[0.08] flex items-center justify-center transition-all"
               >
                 <Share2 className="w-5 h-5" />
               </button>
@@ -312,14 +312,14 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
         <div className="flex gap-4 border-b border-white/5 mb-8">
           <button 
             onClick={() => setActiveTab('about')}
-            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'about' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'about' ? 'text-primary' : 'text-muted-foreground hover:text-white'}`}
           >
             À propos
             {activeTab === 'about' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
           </button>
           <button 
             onClick={() => setActiveTab('announcements')}
-            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'announcements' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+            className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'announcements' ? 'text-primary' : 'text-muted-foreground hover:text-white'}`}
           >
             Annonces ({announcements.length})
             {activeTab === 'announcements' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
@@ -327,7 +327,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
           {club.allow_events !== false && (
             <button 
               onClick={() => setActiveTab('events')}
-              className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'events' ? 'text-primary' : 'text-white/40 hover:text-white'}`}
+              className={`px-6 py-4 text-sm font-bold transition-all relative ${activeTab === 'events' ? 'text-primary' : 'text-muted-foreground hover:text-white'}`}
             >
               Événements
               {activeTab === 'events' && <div className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary" />}
@@ -341,7 +341,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
             {activeTab === 'about' ? (
               <section>
                 <div className="prose prose-invert max-w-none">
-                  <p className="text-white/60 leading-relaxed text-lg">
+                  <p className="text-muted-foreground leading-relaxed text-lg">
                     {club.description || "Ce club n'a pas encore ajouté de description détaillée."}
                   </p>
                 </div>
@@ -363,19 +363,19 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 {announcements.length === 0 ? (
                   <div className="p-12 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
                     <MessageSquare className="w-12 h-12 text-white/5 mb-4" />
-                    <p className="text-white/20">Aucune annonce pour le moment.</p>
+                    <p className="text-muted-foreground/50">Aucune annonce pour le moment.</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
                     {announcements.map((announce) => (
-                      <div key={announce.id} className="p-6 rounded-3xl bg-white/[0.03] border border-white/5 hover:border-white/10 transition-all group">
+                      <div key={announce.id} className="p-6 rounded-3xl bg-muted/30 border border-white/5 hover:border-white/10 transition-all group">
                         <div className="flex justify-between items-start mb-4">
                           <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">{announce.title}</h3>
-                          <span className="text-[10px] font-black uppercase tracking-widest text-white/20">
+                          <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                             {new Date(announce.created_at).toLocaleDateString()}
                           </span>
                         </div>
-                        <p className="text-white/60 text-sm leading-relaxed whitespace-pre-wrap">{announce.content}</p>
+                        <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap">{announce.content}</p>
                       </div>
                     ))}
                   </div>
@@ -385,14 +385,14 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               <section>
                 <div className="p-12 rounded-[2rem] border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-center">
                   <Calendar className="w-12 h-12 text-white/5 mb-4" />
-                  <p className="text-white/20">La gestion des événements est en cours de déploiement.</p>
+                  <p className="text-muted-foreground/50">La gestion des événements est en cours de déploiement.</p>
                 </div>
               </section>
             )}
           </div>
 
           <div className="space-y-8">
-             <div className="bg-white/[0.03] border border-white/[0.06] rounded-3xl p-6">
+             <div className="bg-muted/30 border border-border rounded-3xl p-6">
                 <h3 className="text-sm font-bold text-white mb-6 flex items-center gap-2">
                   <Users className="w-4 h-4 text-blue-400" /> Membres du Bureau
                 </h3>
@@ -401,11 +401,11 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-blue-400 font-bold">A</div>
                     <div>
                       <div className="text-sm font-bold text-white">Admin Club</div>
-                      <div className="text-[10px] text-white/40 uppercase tracking-widest">Président</div>
+                      <div className="text-[10px] text-muted-foreground uppercase tracking-widest">Président</div>
                     </div>
                   </div>
                 </div>
-                <button className="w-full mt-8 py-3 rounded-xl bg-white/5 text-white/60 text-xs font-bold hover:bg-white/10 transition-all">
+                <button className="w-full mt-8 py-3 rounded-xl bg-white/5 text-muted-foreground text-xs font-bold hover:bg-white/10 transition-all">
                    Voir tous les membres
                 </button>
              </div>
@@ -441,11 +441,11 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       {/* Announcements Modal */}
       {showAnnounceModal && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
-          <div className="w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-[2.5rem] p-8 shadow-2xl">
+          <div className="w-full max-w-lg bg-muted/30 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl">
             <h2 className="text-2xl font-bold text-white mb-6">Nouvelle Annonce</h2>
             <div className="space-y-4">
               <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2 block">Titre (Optionnel)</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Titre (Optionnel)</label>
                 <input 
                   type="text"
                   value={announceTitle}
@@ -455,7 +455,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40 mb-2 block">Contenu</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 block">Contenu</label>
                 <textarea 
                   value={announceContent}
                   onChange={(e) => setAnnounceContent(e.target.value)}

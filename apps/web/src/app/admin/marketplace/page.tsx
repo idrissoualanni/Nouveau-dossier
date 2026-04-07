@@ -66,7 +66,7 @@ export default function AdminMarketplacePage() {
     <AdminGuard>
       <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span className="text-xs font-black uppercase tracking-widest">Retour Dashboard</span>
           </Link>
@@ -74,7 +74,7 @@ export default function AdminMarketplacePage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
             <div>
               <h1 className="text-3xl font-bold text-white mb-2">Gestion Marketplace</h1>
-              <p className="text-white/40 text-sm">Supervisez l'activité commerciale des étudiants sur le campus.</p>
+              <p className="text-muted-foreground text-sm">Supervisez l'activité commerciale des étudiants sur le campus.</p>
             </div>
             <div className="flex items-center gap-3">
               <div className="px-5 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-3">
@@ -90,14 +90,14 @@ export default function AdminMarketplacePage() {
           {loading ? (
             <div className="flex flex-col items-center justify-center py-32 gap-4">
               <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
-              <p className="text-white/20 text-[10px] font-black uppercase tracking-widest">Analyse des flux commerciaux...</p>
+              <p className="text-muted-foreground/50 text-[10px] font-black uppercase tracking-widest">Analyse des flux commerciaux...</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Entrepreneurs Section */}
               <div className="space-y-6">
                 <div className="flex items-center justify-between mb-2 px-2">
-                  <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
                     <Users className="w-4 h-4" /> Entrepreneurs Actifs
                   </h2>
                   <span className="text-[10px] font-black text-blue-400 uppercase tracking-widest bg-primary/10 px-2 py-0.5 rounded-md">
@@ -108,21 +108,21 @@ export default function AdminMarketplacePage() {
                 <div className="space-y-3">
                   {entrepreneurs.length === 0 ? (
                     <div className="p-12 text-center bg-white/[0.02] border border-white/5 rounded-[2rem]">
-                      <p className="text-white/20 text-xs font-bold italic">Aucun entrepreneur pour le moment</p>
+                      <p className="text-muted-foreground/50 text-xs font-bold italic">Aucun entrepreneur pour le moment</p>
                     </div>
                   ) : (
                     entrepreneurs.map(e => (
-                      <div key={e.id} className="bg-white/[0.02] border border-white/5 p-4 rounded-3xl flex items-center justify-between hover:bg-white/[0.04] transition-all group">
+                      <div key={e.id} className="bg-white/[0.02] border border-white/5 p-4 rounded-3xl flex items-center justify-between hover:bg-muted/40 transition-all group">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-indigo-600/20 border border-white/5 flex items-center justify-center text-blue-400 font-bold">
                             {e.full_name.charAt(0)}
                           </div>
                           <div>
                             <p className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">{e.full_name}</p>
-                            <p className="text-[10px] text-white/30 truncate max-w-[150px]">{e.email}</p>
+                            <p className="text-[10px] text-muted-foreground/70 truncate max-w-[150px]">{e.email}</p>
                           </div>
                         </div>
-                        <Link href={`/profile/${e.id}`} className="p-2.5 rounded-xl bg-white/5 text-white/20 hover:text-white transition-all">
+                        <Link href={`/profile/${e.id}`} className="p-2.5 rounded-xl bg-white/5 text-muted-foreground/50 hover:text-white transition-all">
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -134,7 +134,7 @@ export default function AdminMarketplacePage() {
               {/* Recent Listings Section */}
               <div className="space-y-6">
                 <div className="flex items-center justify-between mb-2 px-2">
-                  <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] flex items-center gap-2">
+                  <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-[0.2em] flex items-center gap-2">
                     <Package className="w-4 h-4" /> Dernières Annonces
                   </h2>
                 </div>
@@ -142,11 +142,11 @@ export default function AdminMarketplacePage() {
                 <div className="space-y-3">
                   {recentListings.length === 0 ? (
                     <div className="p-12 text-center bg-white/[0.02] border border-white/5 rounded-[2rem]">
-                      <p className="text-white/20 text-xs font-bold italic">Aucun article en vente</p>
+                      <p className="text-muted-foreground/50 text-xs font-bold italic">Aucun article en vente</p>
                     </div>
                   ) : (
                     recentListings.map(l => (
-                      <div key={l.id} className="bg-white/[0.02] border border-white/5 p-5 rounded-3xl flex items-center gap-6 hover:bg-white/[0.04] transition-all relative overflow-hidden group">
+                      <div key={l.id} className="bg-white/[0.02] border border-white/5 p-5 rounded-3xl flex items-center gap-6 hover:bg-muted/40 transition-all relative overflow-hidden group">
                         <div className={`absolute top-0 right-0 w-24 h-24 blur-[40px] -z-10 opacity-0 group-hover:opacity-10 transition-opacity ${l.status === 'sold' ? 'bg-emerald-500' : 'bg-primary/90'}`} />
                         
                         <div className="flex-1 min-w-0">

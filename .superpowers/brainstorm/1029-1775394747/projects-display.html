@@ -1,0 +1,263 @@
+<style>
+  .q-title { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .q-sub   { font-size: 0.85rem; color: #94a3b8; margin-bottom: 28px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+
+  .pcard {
+    border: 2px solid #1e293b; border-radius: 16px; overflow: hidden;
+    cursor: pointer; transition: all 0.2s; background: #0a0f1e;
+  }
+  .pcard:hover { border-color: #6366f1; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+  .pcard.selected { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+
+  .pcard-label {
+    padding: 12px 16px; font-weight: 800; font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 10px; background: #0d1220;
+  }
+  .pl { width: 26px; height: 26px; border-radius: 50%; background: #6366f1; color: white; font-size: 0.75rem; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ptag { margin-left: auto; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+
+  /* shared dark base */
+  .inner { background: #020617; padding: 12px; }
+
+  /* ===== OPTION A — Grille Instagram ===== */
+  .grid-ig { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+  .ig-cell {
+    aspect-ratio: 1; border-radius: 6px; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .ig-cell-img { position: absolute; inset: 0; }
+  .ig-cell-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(2,6,23,0.85) 0%, transparent 60%);
+  }
+  .ig-cell-info { position: relative; z-index: 1; padding: 6px; width: 100%; }
+  .ig-cell-title { font-size: 7.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .ig-cell-likes { font-size: 7px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+  /* ===== OPTION B — Cards LinkedIn ===== */
+  .cards-lk { display: flex; flex-direction: column; gap: 8px; }
+  .lk-card {
+    background: #0d1220; border: 1px solid #1e293b; border-radius: 10px;
+    padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .lk-thumb { width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0; }
+  .lk-title { font-size: 11px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+  .lk-desc { font-size: 9px; color: #64748b; line-height: 1.4; margin-bottom: 5px; }
+  .lk-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .lk-tag { font-size: 7.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(99,102,241,0.15); color: #818cf8; }
+  .lk-stats { font-size: 8px; color: #334155; margin-top: 4px; }
+
+  /* ===== OPTION C — Featured + Grille ===== */
+  .feat-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .feat-hero {
+    border-radius: 10px; overflow: hidden; position: relative; height: 90px;
+  }
+  .feat-hero-img { position: absolute; inset: 0; }
+  .feat-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(99,102,241,0.8) 0%, rgba(139,92,246,0.5) 100%);
+  }
+  .feat-hero-content { position: relative; z-index: 1; padding: 12px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .feat-hero-badge { font-size: 7px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.6); margin-bottom: 3px; }
+  .feat-hero-title { font-size: 13px; font-weight: 900; color: #fff; }
+  .feat-hero-tags { display: flex; gap: 4px; margin-top: 4px; }
+  .feat-hero-tag { font-size: 7px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+
+  .feat-sub-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 5px; }
+  .feat-sub {
+    border-radius: 8px; overflow: hidden; position: relative; height: 60px;
+    display: flex; align-items: flex-end;
+  }
+  .feat-sub-bg { position: absolute; inset: 0; }
+  .feat-sub-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, transparent 70%); }
+  .feat-sub-info { position: relative; z-index: 1; padding: 6px 8px; width: 100%; }
+  .feat-sub-title { font-size: 8.5px; font-weight: 800; color: #fff; }
+  .feat-sub-meta { font-size: 7px; color: rgba(255,255,255,0.35); }
+
+  .pdesc { padding: 10px 14px 14px; font-size: 0.78rem; color: #64748b; line-height: 1.5; border-top: 1px solid #0f172a; }
+</style>
+
+<p class="q-title">Comment afficher les projets sur le profil ?</p>
+<p class="q-sub">Les projets sont la vitrine principale — comment veux-tu les présenter aux visiteurs ?</p>
+
+<div class="grid3">
+
+  <!-- OPTION A — Grille Instagram -->
+  <div class="pcard" data-choice="a" onclick="toggleSelect(this)">
+    <div class="pcard-label">
+      <div class="pl">A</div>
+      Grille Instagram
+      <span class="ptag" style="background:rgba(236,72,153,0.15);color:#f472b6;">📸 Visuel</span>
+    </div>
+    <div class="inner">
+      <div class="grid-ig">
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#312e81,#4f46e5)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">Campus Nav</div>
+            <div class="ig-cell-likes">❤️ 12</div>
+          </div>
+        </div>
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#064e3b,#0d9488)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">Résa Salles</div>
+            <div class="ig-cell-likes">❤️ 8</div>
+          </div>
+        </div>
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#78350f,#d97706)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">BudgetEtud</div>
+            <div class="ig-cell-likes">❤️ 5</div>
+          </div>
+        </div>
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">TutorBot</div>
+            <div class="ig-cell-likes">❤️ 20</div>
+          </div>
+        </div>
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#1e3a5f,#1d4ed8)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">EcoTrack</div>
+            <div class="ig-cell-likes">❤️ 3</div>
+          </div>
+        </div>
+        <div class="ig-cell">
+          <div class="ig-cell-img" style="background:linear-gradient(135deg,#042f2e,#059669)"></div>
+          <div class="ig-cell-overlay"></div>
+          <div class="ig-cell-info">
+            <div class="ig-cell-title">MediLink</div>
+            <div class="ig-cell-likes">❤️ 7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">Grille 3 colonnes compacte, image dominant. Très engageant visuellement. On voit beaucoup de projets d'un coup. Parfait pour les profils avec beaucoup de projets.</div>
+  </div>
+
+  <!-- OPTION B — Cards LinkedIn -->
+  <div class="pcard" data-choice="b" onclick="toggleSelect(this)">
+    <div class="pcard-label">
+      <div class="pl">B</div>
+      Cards Détaillées
+      <span class="ptag" style="background:rgba(14,165,233,0.15);color:#38bdf8;">📋 Info</span>
+    </div>
+    <div class="inner">
+      <div class="cards-lk">
+        <div class="lk-card">
+          <div class="lk-thumb" style="background:linear-gradient(135deg,#312e81,#4f46e5)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="lk-title">Campus Navigator App</div>
+            <div class="lk-desc">Application mobile pour naviguer dans le campus et trouver les salles libres.</div>
+            <div class="lk-tags">
+              <span class="lk-tag">React</span>
+              <span class="lk-tag">Node.js</span>
+              <span class="lk-tag">Maps API</span>
+            </div>
+            <div class="lk-stats">❤️ 12 · 👁 234 · Mars 2026</div>
+          </div>
+        </div>
+        <div class="lk-card">
+          <div class="lk-thumb" style="background:linear-gradient(135deg,#064e3b,#0d9488)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="lk-title">Système Réservation Salles</div>
+            <div class="lk-desc">Plateforme web pour réserver les salles de cours et bibliothèques.</div>
+            <div class="lk-tags">
+              <span class="lk-tag">Next.js</span>
+              <span class="lk-tag">Supabase</span>
+            </div>
+            <div class="lk-stats">❤️ 8 · 👁 156 · Fév 2026</div>
+          </div>
+        </div>
+        <div class="lk-card">
+          <div class="lk-thumb" style="background:linear-gradient(135deg,#78350f,#d97706)"></div>
+          <div style="flex:1;min-width:0">
+            <div class="lk-title">Budget Étudiant Intelligent</div>
+            <div class="lk-desc">App de gestion financière adaptée aux étudiants africains.</div>
+            <div class="lk-tags">
+              <span class="lk-tag">Flutter</span>
+              <span class="lk-tag">Firebase</span>
+            </div>
+            <div class="lk-stats">❤️ 5 · 👁 98 · Jan 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">Cards avec titre, description, tags techno et stats. Très informatif. Le visiteur comprend le projet sans cliquer. Idéal pour recruter ou chercher des collaborateurs.</div>
+  </div>
+
+  <!-- OPTION C — Featured + Mini grille -->
+  <div class="pcard" data-choice="c" onclick="toggleSelect(this)">
+    <div class="pcard-label">
+      <div class="pl">C</div>
+      Featured + Grille
+      <span class="ptag" style="background:rgba(99,102,241,0.2);color:#818cf8;">★ Premium</span>
+    </div>
+    <div class="inner">
+      <div class="feat-wrap">
+        <div class="feat-hero">
+          <div class="feat-hero-img" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#4338ca)"></div>
+          <div class="feat-hero-overlay"></div>
+          <div class="feat-hero-content">
+            <div class="feat-hero-badge">⭐ Projet phare</div>
+            <div class="feat-hero-title">Campus Navigator App</div>
+            <div class="feat-hero-tags">
+              <span class="feat-hero-tag">React</span>
+              <span class="feat-hero-tag">Node.js</span>
+              <span class="feat-hero-tag">❤️ 12</span>
+            </div>
+          </div>
+        </div>
+        <div class="feat-sub-grid">
+          <div class="feat-sub">
+            <div class="feat-sub-bg" style="background:linear-gradient(135deg,#064e3b,#0d9488)"></div>
+            <div class="feat-sub-grad"></div>
+            <div class="feat-sub-info">
+              <div class="feat-sub-title">Résa Salles</div>
+              <div class="feat-sub-meta">❤️ 8 · Next.js</div>
+            </div>
+          </div>
+          <div class="feat-sub">
+            <div class="feat-sub-bg" style="background:linear-gradient(135deg,#78350f,#b45309)"></div>
+            <div class="feat-sub-grad"></div>
+            <div class="feat-sub-info">
+              <div class="feat-sub-title">BudgetEtud</div>
+              <div class="feat-sub-meta">❤️ 5 · Flutter</div>
+            </div>
+          </div>
+          <div class="feat-sub">
+            <div class="feat-sub-bg" style="background:linear-gradient(135deg,#4c1d95,#6d28d9)"></div>
+            <div class="feat-sub-grad"></div>
+            <div class="feat-sub-info">
+              <div class="feat-sub-title">TutorBot AI</div>
+              <div class="feat-sub-meta">❤️ 20 · Python</div>
+            </div>
+          </div>
+          <div class="feat-sub">
+            <div class="feat-sub-bg" style="background:linear-gradient(135deg,#1e3a5f,#1d4ed8)"></div>
+            <div class="feat-sub-grad"></div>
+            <div class="feat-sub-info">
+              <div class="feat-sub-title">EcoTrack</div>
+              <div class="feat-sub-meta">❤️ 3 · Vue.js</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pdesc">1 projet mis en avant en grand (le plus récent ou le plus liké), puis grille 2×2 pour les autres. Effet "vitrine de portfolio". Donne envie de cliquer et d'explorer.</div>
+  </div>
+
+</div>

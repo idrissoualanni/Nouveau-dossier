@@ -98,7 +98,7 @@ export default function InstallPWA() {
 
             <button
               onClick={() => setIsVisible(false)}
-              className="absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
+              className="absolute top-4 right-4 text-muted-foreground hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -111,7 +111,7 @@ export default function InstallPWA() {
                 <h4 className="text-base font-black text-white uppercase tracking-tight">
                   Installer Campus Connect
                 </h4>
-                <p className="text-xs text-white/50 leading-relaxed font-medium">
+                <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                   Accédez à l&apos;application depuis votre écran d&apos;accueil.
                 </p>
               </div>
@@ -151,7 +151,7 @@ export default function InstallPWA() {
                 <Button
                   onClick={() => setIsVisible(false)}
                   variant="outline"
-                  className="rounded-2xl border-white/10 hover:bg-white/5 text-white/70 font-bold uppercase text-[11px] h-12"
+                  className="rounded-2xl border-white/10 hover:bg-white/5 text-foreground/70 font-bold uppercase text-[11px] h-12"
                 >
                   Plus tard
                 </Button>
@@ -164,7 +164,7 @@ export default function InstallPWA() {
                 <div className="bg-white/5 rounded-2xl p-4 border border-white/5 space-y-3">
                   <p className="text-xs text-white/80 flex items-center gap-2">
                     <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">1</span>
-                    Appuyez sur <MoreVertical className="w-4 h-4 text-white/60 inline mx-1" /> <strong>le menu Chrome</strong> (⋮)
+                    Appuyez sur <MoreVertical className="w-4 h-4 text-muted-foreground inline mx-1" /> <strong>le menu Chrome</strong> (⋮)
                   </p>
                   <p className="text-xs text-white/80 flex items-center gap-2">
                     <span className="w-6 h-6 flex items-center justify-center bg-white/10 rounded-full font-bold text-[11px]">2</span>

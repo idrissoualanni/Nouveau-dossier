@@ -115,11 +115,11 @@ export default function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col h-full bg-white/[0.03] backdrop-blur-sm border-l border-white/5">
+    <div className="flex flex-col h-full bg-muted/30 backdrop-blur-sm border-l border-white/5">
       {/* Header */}
       <div className="p-4 border-b border-white/5 flex items-center gap-3">
         {onClose && (
-          <button onClick={onClose} className="md:hidden p-1 text-white/40 hover:text-white">
+          <button onClick={onClose} className="md:hidden p-1 text-muted-foreground hover:text-white">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
@@ -129,7 +129,7 @@ export default function ChatWindow({
           {recipient?.full_name?.charAt(0)?.toUpperCase()}
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">{recipient?.full_name}</h3>
+          <h3 className="text-sm font-semibold text-foreground">{recipient?.full_name}</h3>
           <p className="text-xs text-blue-400 font-medium">En ligne</p>
         </div>
       </div>
@@ -141,7 +141,7 @@ export default function ChatWindow({
             <div className="animate-spin w-6 h-6 border-2 border-primary/90 border-t-transparent rounded-full" />
           </div>
         ) : messages.length === 0 ? (
-          <p className="text-center text-white/20 text-sm mt-10">Envoyez votre premier message !</p>
+          <p className="text-center text-muted-foreground/50 text-sm mt-10">Envoyez votre premier message !</p>
         ) : (
           messages.map((msg) => (
             <div
@@ -156,7 +156,7 @@ export default function ChatWindow({
                 }`}
               >
                 {msg.content}
-                <p className={`text-[10px] mt-1.5 ${msg.sender_id === currentUserId ? 'text-white/60' : 'text-white/20'}`}>
+                <p className={`text-[10px] mt-1.5 ${msg.sender_id === currentUserId ? 'text-muted-foreground' : 'text-muted-foreground/50'}`}>
                   {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </p>
               </div>
@@ -174,7 +174,7 @@ export default function ChatWindow({
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder="Écrire un message..."
-            className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+            className="flex-1 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
           />
           <button
             type="submit"

@@ -1,0 +1,351 @@
+<style>
+  .q-title { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .q-sub   { font-size: 0.85rem; color: #94a3b8; margin-bottom: 32px; }
+
+  .layouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  .layout-card {
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #0f172a;
+  }
+  .layout-card:hover { border-color: #6366f1; transform: translateY(-2px); }
+  .layout-card.selected { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99,102,241,0.2); }
+
+  .layout-label {
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid #1e293b;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lbl-letter {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #6366f1; color: white;
+    font-size: 0.75rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .inspo { margin-left: auto; font-size: 0.7rem; color: #64748b; font-weight: 600; }
+
+  .mockup-wrap { padding: 14px; }
+
+  /* === OPTION A — Instagram-style === */
+  .mock-a { font-size: 0; }
+  .mock-a-banner {
+    height: 100px; border-radius: 10px 10px 0 0;
+    background: linear-gradient(135deg, #312e81 0%, #1e3a8a 50%, #0f172a 100%);
+    position: relative;
+  }
+  .mock-a-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: 3px solid #0f172a;
+    position: absolute; bottom: -24px; left: 16px;
+  }
+  .mock-a-info {
+    background: #0f172a; padding: 28px 14px 10px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .mock-a-name { font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 2px; }
+  .mock-a-role { font-size: 9px; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; }
+  .mock-a-stats { display: flex; gap: 12px; }
+  .mock-a-stat { text-align: center; }
+  .mock-a-stat-n { font-size: 13px; font-weight: 900; color: #fff; }
+  .mock-a-stat-l { font-size: 8px; color: #64748b; text-transform: uppercase; }
+  .mock-a-bio { padding: 0 14px 10px; font-size: 9px; color: #94a3b8; line-height: 1.4; }
+  .mock-a-tabs {
+    display: flex; border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b;
+  }
+  .mock-a-tab {
+    flex: 1; padding: 8px 4px; text-align: center;
+    font-size: 8px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .mock-a-tab.active { color: #6366f1; border-bottom: 2px solid #6366f1; }
+  .mock-a-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px;
+  }
+  .mock-a-cell {
+    aspect-ratio: 1; border-radius: 4px;
+  }
+
+  /* === OPTION B — LinkedIn-style (sidebar) === */
+  .mock-b { display: flex; gap: 8px; }
+  .mock-b-side {
+    width: 90px; flex-shrink: 0;
+    background: #0d1117; border-radius: 10px; padding: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .mock-b-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: 2px solid #1e293b;
+  }
+  .mock-b-name { font-size: 9px; font-weight: 900; color: #fff; text-align: center; line-height: 1.3; }
+  .mock-b-badge {
+    font-size: 7px; font-weight: 700; color: #6366f1;
+    background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 20px; padding: 2px 6px;
+  }
+  .mock-b-divider { width: 100%; height: 1px; background: #1e293b; }
+  .mock-b-stat { text-align: center; }
+  .mock-b-stat-n { font-size: 14px; font-weight: 900; color: #fff; }
+  .mock-b-stat-l { font-size: 7px; color: #64748b; text-transform: uppercase; }
+  .mock-b-skill {
+    width: 100%; font-size: 7px; font-weight: 700;
+    background: #1e293b; border-radius: 4px;
+    padding: 3px 6px; color: #94a3b8; text-align: center;
+  }
+  .mock-b-main { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .mock-b-banner {
+    height: 56px; border-radius: 8px;
+    background: linear-gradient(135deg, #312e81, #1e3a8a);
+    position: relative;
+  }
+  .mock-b-card {
+    background: #0d1117; border-radius: 8px; padding: 8px;
+    border: 1px solid #1e293b;
+  }
+  .mock-b-card-title { font-size: 8px; font-weight: 800; color: #6366f1; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+  .mock-b-proj { display: flex; gap: 5px; }
+  .mock-b-proj-item {
+    flex: 1; height: 36px; border-radius: 5px;
+    background: #1e293b;
+  }
+
+  /* === OPTION C — TikTok/Story style === */
+  .mock-c { }
+  .mock-c-banner {
+    height: 140px; border-radius: 10px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #312e81 0%, #1e3a8a 40%, #0f172a 100%);
+  }
+  .mock-c-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, #0f172a 0%, transparent 60%);
+  }
+  .mock-c-story-row {
+    position: absolute; bottom: 10px; left: 10px; right: 10px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .mock-c-left {}
+  .mock-c-avatar-wrap { display: flex; align-items: center; gap: 8px; }
+  .mock-c-av {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    border: 2px solid #fff;
+  }
+  .mock-c-uname { font-size: 12px; font-weight: 900; color: #fff; }
+  .mock-c-urole { font-size: 8px; color: rgba(255,255,255,0.5); }
+  .mock-c-follow-btn {
+    background: #6366f1; color: white; border: none;
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 9px; font-weight: 800; cursor: pointer;
+  }
+  .mock-c-stories {
+    display: flex; gap: 8px; padding: 10px 0;
+  }
+  .mock-c-story {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .mock-c-story-ring {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mock-c-story-inner {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #1e293b; border: 2px solid #0f172a;
+  }
+  .mock-c-story-lbl { font-size: 7px; color: #64748b; text-align: center; }
+  .mock-c-actions {
+    display: flex; gap: 6px; padding: 6px 0;
+  }
+  .mock-c-pill {
+    flex: 1; padding: 6px 8px; border-radius: 20px;
+    font-size: 8px; font-weight: 700; text-align: center;
+    background: #1e293b; color: #94a3b8;
+  }
+  .mock-c-pill.active { background: #6366f1; color: white; }
+  .mock-c-feed { display: flex; flex-direction: column; gap: 6px; }
+  .mock-c-post {
+    background: #0d1117; border: 1px solid #1e293b;
+    border-radius: 8px; padding: 8px;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .mock-c-post-img { width: 36px; height: 36px; border-radius: 6px; background: #1e293b; flex-shrink: 0; }
+  .mock-c-post-title { font-size: 9px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .mock-c-post-meta { font-size: 8px; color: #64748b; }
+
+  .pro-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 20px; margin-left: 6px;
+  }
+  .pro-recommended { background: rgba(99,102,241,0.2); color: #818cf8; }
+  .pro-mobile { background: rgba(16,185,129,0.2); color: #34d399; }
+  .pro-engagement { background: rgba(245,158,11,0.2); color: #fbbf24; }
+
+  .desc { padding: 10px 14px 14px; font-size: 0.78rem; color: #64748b; line-height: 1.5; }
+</style>
+
+<p class="q-title">Quelle structure de profil tu veux ?</p>
+<p class="q-sub">Clique sur une option pour la sélectionner — chaque maquette montre comment le profil serait organisé visuellement</p>
+
+<div class="layouts">
+
+  <!-- OPTION A -->
+  <div class="layout-card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="layout-label">
+      <div class="lbl-letter">A</div>
+      Instagram + LinkedIn
+      <span class="inspo pro-recommended">★ Recommandé</span>
+    </div>
+    <div class="mockup-wrap">
+      <div class="mock-a">
+        <div class="mock-a-banner">
+          <div class="mock-a-avatar"></div>
+        </div>
+        <div class="mock-a-info">
+          <div>
+            <div class="mock-a-name">Idrissou M.</div>
+            <div class="mock-a-role">Étudiant · Expert ⚡</div>
+          </div>
+          <div class="mock-a-stats">
+            <div class="mock-a-stat"><div class="mock-a-stat-n">248</div><div class="mock-a-stat-l">Abonnés</div></div>
+            <div class="mock-a-stat"><div class="mock-a-stat-n">12</div><div class="mock-a-stat-l">Projets</div></div>
+            <div class="mock-a-stat"><div class="mock-a-stat-n">210</div><div class="mock-a-stat-l">Points</div></div>
+          </div>
+        </div>
+        <div class="mock-a-bio">"Entrepreneur & développeur passionné. Open to work 🚀"</div>
+        <div class="mock-a-tabs">
+          <div class="mock-a-tab active">Projets</div>
+          <div class="mock-a-tab">Docs</div>
+          <div class="mock-a-tab">Clubs</div>
+          <div class="mock-a-tab">Agenda</div>
+        </div>
+        <div class="mock-a-grid">
+          <div class="mock-a-cell" style="background:#1e293b"></div>
+          <div class="mock-a-cell" style="background:#1e3a5f"></div>
+          <div class="mock-a-cell" style="background:#1a1060"></div>
+          <div class="mock-a-cell" style="background:#1e3a5f"></div>
+          <div class="mock-a-cell" style="background:#1e293b"></div>
+          <div class="mock-a-cell" style="background:#1a1060"></div>
+        </div>
+      </div>
+    </div>
+    <div class="desc">Banner → avatar → nom/stats → bio → onglets → grille de contenu. Familier comme Instagram, mais avec sections LinkedIn. Très reconnaissable, facile à scroller.</div>
+  </div>
+
+  <!-- OPTION B -->
+  <div class="layout-card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="layout-label">
+      <div class="lbl-letter">B</div>
+      Sidebar + Contenu (Desktop)
+      <span class="inspo pro-recommended">Pro</span>
+    </div>
+    <div class="mockup-wrap">
+      <div class="mock-b">
+        <div class="mock-b-side">
+          <div class="mock-b-avatar"></div>
+          <div class="mock-b-name">Idrissou M.</div>
+          <div class="mock-b-badge">⚡ Expert</div>
+          <div class="mock-b-divider"></div>
+          <div class="mock-b-stat"><div class="mock-b-stat-n">248</div><div class="mock-b-stat-l">Abonnés</div></div>
+          <div class="mock-b-stat"><div class="mock-b-stat-n">210</div><div class="mock-b-stat-l">Points</div></div>
+          <div class="mock-b-divider"></div>
+          <div class="mock-b-skill">React</div>
+          <div class="mock-b-skill">Python</div>
+          <div class="mock-b-skill">Design</div>
+        </div>
+        <div class="mock-b-main">
+          <div class="mock-b-banner"></div>
+          <div class="mock-b-card">
+            <div class="mock-b-card-title">📁 Projets récents</div>
+            <div class="mock-b-proj">
+              <div class="mock-b-proj-item"></div>
+              <div class="mock-b-proj-item"></div>
+              <div class="mock-b-proj-item"></div>
+            </div>
+          </div>
+          <div class="mock-b-card">
+            <div class="mock-b-card-title">🏆 Badges</div>
+            <div class="mock-b-proj">
+              <div class="mock-b-proj-item" style="height:24px"></div>
+              <div class="mock-b-proj-item" style="height:24px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="desc">Sidebar fixe avec infos profil + compétences, contenu principal à droite. Très LinkedIn. Excellent sur desktop. Sur mobile : sidebar devient header collapsé.</div>
+  </div>
+
+  <!-- OPTION C -->
+  <div class="layout-card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="layout-label">
+      <div class="lbl-letter">C</div>
+      Stories + Feed (TikTok / X)
+      <span class="inspo pro-engagement">Max engagement</span>
+    </div>
+    <div class="mockup-wrap">
+      <div class="mock-c">
+        <div class="mock-c-banner">
+          <div class="mock-c-gradient"></div>
+          <div class="mock-c-story-row">
+            <div class="mock-c-left">
+              <div class="mock-c-avatar-wrap">
+                <div class="mock-c-av"></div>
+                <div>
+                  <div class="mock-c-uname">@idrissou</div>
+                  <div class="mock-c-urole">Étudiant · Entrepreneur</div>
+                </div>
+              </div>
+            </div>
+            <button class="mock-c-follow-btn">+ Suivre</button>
+          </div>
+        </div>
+
+        <div class="mock-c-stories">
+          <div class="mock-c-story">
+            <div class="mock-c-story-ring"><div class="mock-c-story-inner"></div></div>
+            <div class="mock-c-story-lbl">Projets</div>
+          </div>
+          <div class="mock-c-story">
+            <div class="mock-c-story-ring" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><div class="mock-c-story-inner"></div></div>
+            <div class="mock-c-story-lbl">Docs</div>
+          </div>
+          <div class="mock-c-story">
+            <div class="mock-c-story-ring" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><div class="mock-c-story-inner"></div></div>
+            <div class="mock-c-story-lbl">Clubs</div>
+          </div>
+          <div class="mock-c-story">
+            <div class="mock-c-story-ring" style="background:linear-gradient(135deg,#10b981,#0ea5e9)"><div class="mock-c-story-inner"></div></div>
+            <div class="mock-c-story-lbl">Agenda</div>
+          </div>
+        </div>
+
+        <div class="mock-c-actions">
+          <div class="mock-c-pill active">🚀 Projets</div>
+          <div class="mock-c-pill">📄 Docs</div>
+          <div class="mock-c-pill">🏛 Clubs</div>
+        </div>
+
+        <div class="mock-c-feed">
+          <div class="mock-c-post">
+            <div class="mock-c-post-img" style="background:linear-gradient(135deg,#312e81,#1e3a8a)"></div>
+            <div><div class="mock-c-post-title">App Campus Navigator</div><div class="mock-c-post-meta">12 ❤️ · React · Python</div></div>
+          </div>
+          <div class="mock-c-post">
+            <div class="mock-c-post-img" style="background:linear-gradient(135deg,#064e3b,#065f46)"></div>
+            <div><div class="mock-c-post-title">Système de réservation salles</div><div class="mock-c-post-meta">8 ❤️ · Node.js · PostgreSQL</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="desc">Banner cinématique → avatar intégré → sections en "stories" (bulles) → feed de contenu type X/TikTok. Ultra engageant, navigation intuitive, très mobile-first.</div>
+  </div>
+
+</div>

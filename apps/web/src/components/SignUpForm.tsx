@@ -138,7 +138,7 @@ export default function SignUpForm() {
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-medium transition-all duration-200 ${
             accountType === 'student'
               ? 'bg-primary/20 border border-primary/30 text-blue-300'
-              : 'bg-white/5 border border-white/10 text-white/50 hover:text-white/70'
+              : 'bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground/70'
           }`}
         >
           <GraduationCap className="w-4 h-4" /> Étudiant
@@ -149,7 +149,7 @@ export default function SignUpForm() {
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-medium transition-all duration-200 ${
             accountType === 'company'
               ? 'bg-primary/20 border border-primary/30 text-blue-300'
-              : 'bg-white/5 border border-white/10 text-white/50 hover:text-white/70'
+              : 'bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground/70'
           }`}
         >
           <Building className="w-4 h-4" /> Entreprise
@@ -168,7 +168,7 @@ export default function SignUpForm() {
             onChange={(e) => setFullName(e.target.value)}
             placeholder={accountType === 'company' ? 'Ma Startup SAS' : 'Prénom Nom'}
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
           />
         </div>
 
@@ -183,7 +183,7 @@ export default function SignUpForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="votre@email.com"
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
           />
         </div>
 
@@ -198,7 +198,7 @@ export default function SignUpForm() {
               value={university}
               onChange={(e) => setUniversity(e.target.value)}
               placeholder="Université Cheikh Anta Diop"
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
             />
           </div>
         )}
@@ -217,12 +217,12 @@ export default function SignUpForm() {
               placeholder="••••••••"
               required
               minLength={8}
-              className="w-full px-4 py-3 pr-12 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
+              className="w-full px-4 py-3 pr-12 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-muted-foreground transition-colors"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -253,7 +253,7 @@ export default function SignUpForm() {
               <div className="grid grid-cols-2 gap-1 pt-1">
                 {passwordStrength.checks.map((check, i) => (
                   <div key={i} className={`flex items-center gap-1.5 text-[11px] font-medium ${
-                    check.passed ? 'text-emerald-400' : 'text-white/30'
+                    check.passed ? 'text-emerald-400' : 'text-muted-foreground/70'
                   }`}>
                     <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                       check.passed ? 'bg-emerald-400' : 'bg-white/20'

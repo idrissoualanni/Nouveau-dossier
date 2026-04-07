@@ -39,18 +39,18 @@ export default function MarketplaceFilters({
       {/* Search Bar */}
       <div className="relative group">
         <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
-        <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors" />
+        <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50 group-focus-within:text-primary transition-colors" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Recherche un livre, un service, un meuble..."
-          className="w-full pl-16 pr-8 py-5 rounded-3xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all shadow-2xl"
+          className="w-full pl-16 pr-8 py-5 rounded-3xl bg-muted/30 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition-all shadow-2xl"
         />
         {searchTerm && (
           <button 
             onClick={() => onSearchChange('')}
-            className="absolute right-6 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest bg-white/5 py-1 px-3 rounded-lg"
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest bg-white/5 py-1 px-3 rounded-lg"
           >
             Effacer
           </button>
@@ -70,7 +70,7 @@ export default function MarketplaceFilters({
                 "flex items-center gap-3 px-6 py-3.5 rounded-2xl border text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all relative group shadow-lg",
                 isActive
                   ? 'text-primary'
-                  : 'bg-white/[0.02] border-white/5 text-white/30 hover:bg-white/[0.05] hover:text-white/60'
+                  : 'bg-white/[0.02] border-white/5 text-muted-foreground/70 hover:bg-muted/50 hover:text-muted-foreground'
               )}
             >
               {isActive && (

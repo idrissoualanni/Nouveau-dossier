@@ -60,7 +60,7 @@ interface UserProfile {
 
 const menuBtnBase = 'rounded-lg transition-all duration-150'
 const menuBtnActive = 'bg-blue-600/15 text-blue-400 font-medium'
-const menuBtnIdle = 'text-white/60 hover:text-white hover:bg-white/[0.05]'
+const menuBtnIdle = 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
 
 export function AppSidebar() {
   const [user, setUser] = useState<UserProfile | null>(null)
@@ -168,7 +168,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <Sidebar collapsible="offcanvas" className="border-r border-white/[0.06]">
+      <Sidebar collapsible="offcanvas" className="border-r border-border">
 
         {/* ── HEADER ── */}
         <SidebarHeader className="pb-0">
@@ -178,13 +178,13 @@ export function AppSidebar() {
               <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/25">
                 <span className="text-white font-black text-xs">C</span>
               </div>
-              <span className="font-black text-sm uppercase tracking-widest text-white">
+              <span className="font-black text-sm uppercase tracking-widest text-foreground">
                 Campus<span className="text-blue-400">Connect</span>
               </span>
             </Link>
 
             {/* Toggle button — fermer la sidebar (comme Claude) */}
-            <SidebarTrigger className="w-7 h-7 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.06] transition-colors flex-shrink-0" />
+            <SidebarTrigger className="w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors flex-shrink-0" />
           </div>
 
           {/* CTA Publier — student only */}
@@ -231,9 +231,9 @@ export function AppSidebar() {
           {/* Explore */}
           {exploreLinks.length > 0 && (
             <>
-              <SidebarSeparator className="bg-white/[0.06]" />
+              <SidebarSeparator className="bg-muted/60" />
               <SidebarGroup className="py-0">
-                <SidebarGroupLabel className="text-[10px] font-semibold tracking-widest text-white/25 uppercase px-3 pb-1 pt-2">
+                <SidebarGroupLabel className="text-[10px] font-semibold tracking-widest text-muted-foreground/60 uppercase px-3 pb-1 pt-2">
                   Explorer
                 </SidebarGroupLabel>
                 <SidebarGroupContent>
@@ -258,7 +258,7 @@ export function AppSidebar() {
           )}
 
           {/* Tools */}
-          <SidebarSeparator className="bg-white/[0.06]" />
+          <SidebarSeparator className="bg-muted/60" />
           <SidebarGroup className="py-0">
             <SidebarGroupContent>
               <SidebarMenu>
@@ -312,14 +312,14 @@ export function AppSidebar() {
         </SidebarContent>
 
         {/* ── FOOTER — User dropdown ── */}
-        <SidebarFooter className="border-t border-white/[0.06] pt-2">
+        <SidebarFooter className="border-t border-border pt-2">
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
                 <DropdownMenuTrigger
                   className={cn(
                     'flex w-full items-center gap-2 overflow-hidden rounded-lg p-2 text-left text-sm',
-                    'transition-colors hover:bg-white/[0.05]',
+                    'transition-colors hover:bg-muted/50',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring'
                   )}
                 >
@@ -330,12 +330,12 @@ export function AppSidebar() {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col flex-1 min-w-0 leading-tight">
-                    <span className="text-sm font-semibold text-white truncate">{user?.full_name}</span>
-                    <span className="text-[11px] text-white/40 truncate capitalize">
+                    <span className="text-sm font-semibold text-foreground truncate">{user?.full_name}</span>
+                    <span className="text-[11px] text-muted-foreground truncate capitalize">
                       {ROLE_LABELS[role as keyof typeof ROLE_LABELS] ?? role}
                     </span>
                   </div>
-                  <ChevronDown className="ml-auto w-3.5 h-3.5 text-white/30 flex-shrink-0" />
+                  <ChevronDown className="ml-auto w-3.5 h-3.5 text-muted-foreground/70 flex-shrink-0" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent side="top" align="start" className="w-56 mb-1">
                   <DropdownMenuItem render={<Link href={user?.id ? `/profile/${user.id}` : '/profile'} />}>

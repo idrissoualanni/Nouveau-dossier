@@ -95,7 +95,7 @@ export default function SettingsPage() {
       icon: Smartphone,
       label: 'Application',
       content: (
-        <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+        <div className="rounded-xl border border-border overflow-hidden">
           {isInstallable && !isInstalled && (
             <button
               onClick={installApp}

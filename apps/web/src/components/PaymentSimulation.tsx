@@ -40,7 +40,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] bg-white/[0.03] border-white/10 text-white rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[425px] bg-muted/30 border-white/10 text-white rounded-[2.5rem]">
         <DialogHeader className="p-4 pb-0 items-start">
           <DialogTitle className="text-xl font-bold">Finaliser l&apos;achat</DialogTitle>
         </DialogHeader>
@@ -49,19 +49,19 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
           {step === 'method' && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-1">
-                <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">Article</span>
+                <span className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest">Article</span>
                 <p className="text-white font-medium truncate">{product.title}</p>
                 <p className="text-primary font-black text-xl">{formatPrice(product.price_fcfa)}</p>
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-bold text-white/40 uppercase tracking-widest">Choisir le mode de paiement</p>
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Choisir le mode de paiement</p>
                 
                 {/* Wave */}
                 <button 
                   onClick={() => setMethod('wave')}
                   className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                    method === 'wave' ? 'bg-primary/10 border-primary text-primary' : 'bg-white/5 border-white/5 text-white/60 hover:bg-white/10'
+                    method === 'wave' ? 'bg-primary/10 border-primary text-primary' : 'bg-white/5 border-white/5 text-muted-foreground hover:bg-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-4">
@@ -75,7 +75,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
                 <button 
                   onClick={() => setMethod('orange_money')}
                   className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                    method === 'orange_money' ? 'bg-orange-500/10 border-orange-500 text-orange-400' : 'bg-white/5 border-white/5 text-white/60 hover:bg-white/10'
+                    method === 'orange_money' ? 'bg-orange-500/10 border-orange-500 text-orange-400' : 'bg-white/5 border-white/5 text-muted-foreground hover:bg-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-4">
@@ -94,7 +94,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
                 Payer {formatPrice(product.price_fcfa)}
               </Button>
 
-              <div className="flex items-center justify-center gap-2 text-[10px] text-white/20 font-bold uppercase tracking-widest">
+              <div className="flex items-center justify-center gap-2 text-[10px] text-muted-foreground/50 font-bold uppercase tracking-widest">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Paiement sécurisé par CampusConnect</span>
               </div>
@@ -106,12 +106,12 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
               <div className="relative">
                 <Loader2 className="w-16 h-16 text-primary animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Smartphone className="w-6 h-6 text-white/40" />
+                  <Smartphone className="w-6 h-6 text-muted-foreground" />
                 </div>
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white mb-2">Authentification...</h3>
-                <p className="text-white/40 text-sm max-w-[200px]">
+                <p className="text-muted-foreground text-sm max-w-[200px]">
                   Veuillez confirmer la transaction sur votre application <span className="text-white font-bold capitalize">{method?.replace('_', ' ')}</span>.
                 </p>
               </div>
@@ -125,7 +125,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
               </div>
               <div>
                 <h3 className="text-2xl font-black text-white mb-2">Paiement Réussi !</h3>
-                <p className="text-white/40 text-sm">
+                <p className="text-muted-foreground text-sm">
                   Ta commande a été enregistrée. Le vendeur a été notifié.
                 </p>
               </div>

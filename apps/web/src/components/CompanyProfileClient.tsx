@@ -118,7 +118,7 @@ export default function CompanyProfileClient() {
     return (
       <div className="flex flex-col items-center justify-center py-32 gap-4">
         <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
-        <p className="text-white/20 font-medium tracking-widest uppercase text-[10px]">Chargement de votre espace...</p>
+        <p className="text-muted-foreground/50 font-medium tracking-widest uppercase text-[10px]">Chargement de votre espace...</p>
       </div>
     )
   }
@@ -127,7 +127,7 @@ export default function CompanyProfileClient() {
     <div className="max-w-4xl mx-auto py-12 px-4">
       
       {/* Header Statut */}
-      <div className="bg-white/[0.03] border border-white/[0.06] rounded-[2.5rem] p-8 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
+      <div className="bg-muted/30 border border-border rounded-[2.5rem] p-8 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
         {/* Glow */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[80px] -z-10" />
         
@@ -162,12 +162,12 @@ export default function CompanyProfileClient() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Info Form */}
         <div className="lg:col-span-2">
-          <form onSubmit={handleSave} className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-8 space-y-6">
-            <h2 className="text-sm font-bold text-white/40 uppercase tracking-[0.2em] mb-4">Informations de l&apos;entreprise</h2>
+          <form onSubmit={handleSave} className="bg-muted/30 border border-border rounded-[2rem] p-8 space-y-6">
+            <h2 className="text-sm font-bold text-muted-foreground uppercase tracking-[0.2em] mb-4">Informations de l&apos;entreprise</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-1">Nom Public</label>
+                <label className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest ml-1">Nom Public</label>
                 <input
                   required
                   type="text"
@@ -177,7 +177,7 @@ export default function CompanyProfileClient() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-1">Secteur d&apos;activité</label>
+                <label className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest ml-1">Secteur d&apos;activité</label>
                 <input
                   placeholder="Ex: Technologie, Banque, Design..."
                   type="text"
@@ -189,7 +189,7 @@ export default function CompanyProfileClient() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-1">À propos de nous</label>
+              <label className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest ml-1">À propos de nous</label>
               <textarea
                 rows={4}
                 placeholder="Décrivez votre entreprise et ce que vous cherchez chez les étudiants..."
@@ -201,9 +201,9 @@ export default function CompanyProfileClient() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-1">Site Web (URL)</label>
+                <label className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest ml-1">Site Web (URL)</label>
                 <div className="relative">
-                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
+                  <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
                   <input
                     type="url"
                     value={formData.website}
@@ -214,9 +214,9 @@ export default function CompanyProfileClient() {
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-white/20 uppercase tracking-widest ml-1">Localisation</label>
+                <label className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest ml-1">Localisation</label>
                 <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
+                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
                   <input
                     type="text"
                     value={formData.address}
@@ -249,17 +249,17 @@ export default function CompanyProfileClient() {
               <Search className="w-7 h-7 text-white" />
             </div>
             <h3 className="text-lg font-bold text-white mb-2">Rechercher des Talents</h3>
-            <p className="text-white/40 text-xs leading-relaxed">
+            <p className="text-muted-foreground text-xs leading-relaxed">
               Explorez les portfolios et projets des étudiants du campus.
             </p>
           </Link>
 
-          <div className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/[0.06] space-y-4">
-            <h4 className="text-[10px] font-black text-white/20 uppercase tracking-widest text-center">Contact & Support</h4>
+          <div className="p-6 rounded-[2rem] bg-muted/30 border border-border space-y-4">
+            <h4 className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest text-center">Contact & Support</h4>
             <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
               <Mail className="w-4 h-4 text-blue-400" />
               <div className="min-w-0">
-                <p className="text-[10px] text-white/40 font-bold uppercase">Support Recruteur</p>
+                <p className="text-[10px] text-muted-foreground font-bold uppercase">Support Recruteur</p>
                 <p className="text-xs text-white truncate font-medium">support@campusconnect.com</p>
               </div>
             </div>

@@ -62,16 +62,16 @@ export default function AdminUsers() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h1 className="text-3xl font-black text-white mb-2">Gestion des Utilisateurs</h1>
-          <p className="text-white/40 text-sm">Modérez les comptes et gérez les permissions du campus.</p>
+          <p className="text-muted-foreground text-sm">Modérez les comptes et gérez les permissions du campus.</p>
         </div>
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher un membre..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm font-medium"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-muted/30 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm font-medium"
           />
         </div>
       </div>
@@ -81,15 +81,15 @@ export default function AdminUsers() {
           <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
         </div>
       ) : (
-        <div className="bg-white/[0.02] border border-white/[0.06] rounded-[2rem] overflow-hidden shadow-2xl">
+        <div className="bg-white/[0.02] border border-border rounded-[2rem] overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/5 bg-white/[0.02]">
-                  <th className="px-6 py-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Utilisateur</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Rôle</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Inscrit le</th>
-                  <th className="px-6 py-4 text-[10px] font-black text-white/20 uppercase tracking-[0.2em] text-right">Actions</th>
+                  <th className="px-6 py-4 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Utilisateur</th>
+                  <th className="px-6 py-4 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Rôle</th>
+                  <th className="px-6 py-4 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Inscrit le</th>
+                  <th className="px-6 py-4 text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em] text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
@@ -102,7 +102,7 @@ export default function AdminUsers() {
                         </div>
                         <div>
                           <div className="text-sm font-bold text-white">{user.full_name}</div>
-                          <div className="text-[10px] text-white/40 flex items-center gap-1">
+                          <div className="text-[10px] text-muted-foreground flex items-center gap-1">
                             <Mail className="w-3 h-3" /> {user.email}
                           </div>
                         </div>
@@ -118,7 +118,7 @@ export default function AdminUsers() {
                       </span>
                     </td>
                     <td className="px-6 py-5">
-                      <div className="text-xs text-white/40 flex items-center gap-2">
+                      <div className="text-xs text-muted-foreground flex items-center gap-2">
                         <Calendar className="w-3 h-3" />
                         {new Date(user.created_at).toLocaleDateString('fr-FR')}
                       </div>
@@ -134,10 +134,10 @@ export default function AdminUsers() {
                               onChange={(e) => handleRoleChange(user.id, e.target.value)}
                               className="bg-white/5 border border-white/10 rounded-lg text-[10px] font-bold text-white px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary/90 appearance-none cursor-pointer"
                             >
-                              <option value="student" className="bg-white/[0.03]">Élève</option>
-                              <option value="company" className="bg-white/[0.03]">Entreprise</option>
-                              <option value="club_admin" className="bg-white/[0.03]">Club Admin</option>
-                              <option value="admin" className="bg-white/[0.03]">Admin</option>
+                              <option value="student" className="bg-muted/30">Élève</option>
+                              <option value="company" className="bg-muted/30">Entreprise</option>
+                              <option value="club_admin" className="bg-muted/30">Club Admin</option>
+                              <option value="admin" className="bg-muted/30">Admin</option>
                             </select>
                             <button className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all">
                               <ShieldAlert className="w-4 h-4" />
@@ -152,7 +152,7 @@ export default function AdminUsers() {
             </table>
           </div>
           {filteredUsers.length === 0 && (
-            <div className="text-center py-20 text-white/20 font-black uppercase tracking-widest text-xs">
+            <div className="text-center py-20 text-muted-foreground/50 font-black uppercase tracking-widest text-xs">
               Aucun utilisateur trouvé
             </div>
           )}

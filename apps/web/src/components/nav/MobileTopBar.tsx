@@ -83,12 +83,12 @@ export default function MobileTopBar({ isLoggedIn, role, userId, onSearchOpen }:
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 md:hidden flex items-center justify-between px-4 bg-background/95 backdrop-blur-xl border-b border-white/[0.06]"
+        className="fixed top-0 left-0 right-0 z-50 md:hidden flex items-center justify-between px-4 bg-background/95 backdrop-blur-xl border-b border-border"
         style={{ height: 'var(--topbar-height)' }}
       >
         {/* Logo */}
         <Link href="/feed" className="flex items-center gap-2">
-          <span className="text-base font-black uppercase tracking-tight text-white">
+          <span className="text-base font-black uppercase tracking-tight text-foreground">
             Campus<span className="text-blue-400">Connect</span>
           </span>
         </Link>
@@ -98,7 +98,7 @@ export default function MobileTopBar({ isLoggedIn, role, userId, onSearchOpen }:
           <button
             onClick={onSearchOpen}
             aria-label="Rechercher"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
           >
             <Search className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -109,7 +109,7 @@ export default function MobileTopBar({ isLoggedIn, role, userId, onSearchOpen }:
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label="Menu de navigation"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
           >
             <Menu className="w-5 h-5" strokeWidth={1.75} />
           </button>
@@ -127,16 +127,16 @@ export default function MobileTopBar({ isLoggedIn, role, userId, onSearchOpen }:
 
           {/* Panel (slide from right) */}
           <div
-            className="absolute top-0 right-0 bottom-0 w-72 bg-[#0f0f11] border-l border-white/[0.08] flex flex-col"
+            className="absolute top-0 right-0 bottom-0 w-72 bg-background border-l border-border flex flex-col"
             style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
             onClick={e => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-4 border-b border-white/[0.06]">
-              <span className="text-sm font-semibold text-white">Menu</span>
+            <div className="flex items-center justify-between px-4 py-4 border-b border-border">
+              <span className="text-sm font-semibold text-foreground">Menu</span>
               <button
                 onClick={() => setDrawerOpen(false)}
-                className="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center text-white/40 hover:text-white transition-colors"
+                className="w-7 h-7 rounded-full bg-muted/60 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -156,7 +156,7 @@ export default function MobileTopBar({ isLoggedIn, role, userId, onSearchOpen }:
                       'flex items-center gap-3 px-4 py-3 transition-colors',
                       active
                         ? 'text-blue-400 bg-blue-600/10'
-                        : 'text-white/60 hover:text-white hover:bg-white/[0.04]'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/40'
                     )}
                   >
                     <Icon className="w-5 h-5 flex-shrink-0" strokeWidth={active ? 2.5 : 1.75} />

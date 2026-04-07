@@ -61,7 +61,7 @@ export default function AdminReports() {
     switch (status) {
       case 'pending': return 'bg-red-500/10 border-red-500/20 text-red-400'
       case 'resolved': return 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
-      default: return 'bg-white/5 border-white/10 text-white/40'
+      default: return 'bg-white/5 border-white/10 text-muted-foreground'
     }
   }
 
@@ -70,7 +70,7 @@ export default function AdminReports() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h1 className="text-3xl font-black text-white mb-2">Centre de Modération</h1>
-          <p className="text-white/40 text-sm">Gérez les signalements de contenu et assurez la sécurité de la communauté.</p>
+          <p className="text-muted-foreground text-sm">Gérez les signalements de contenu et assurez la sécurité de la communauté.</p>
         </div>
         <div className="flex items-center gap-3 p-4 rounded-3xl bg-red-500/5 border border-red-500/10">
            <AlertTriangle className="w-5 h-5 text-red-500" />
@@ -87,7 +87,7 @@ export default function AdminReports() {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {reports.map((report) => (
-            <div key={report.id} className="group bg-white/[0.02] border border-white/[0.06] rounded-[2rem] p-8 hover:bg-white/[0.04] transition-all flex flex-col md:flex-row items-start gap-8 relative overflow-hidden">
+            <div key={report.id} className="group bg-white/[0.02] border border-border rounded-[2rem] p-8 hover:bg-muted/40 transition-all flex flex-col md:flex-row items-start gap-8 relative overflow-hidden">
               
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border ${getStatusColor(report.status)}`}>
                 <Flag className="w-6 h-6" />
@@ -99,25 +99,25 @@ export default function AdminReports() {
                   <span className={`px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${getStatusColor(report.status)}`}>
                     {report.status}
                   </span>
-                  <span className="text-[10px] text-white/30 font-bold uppercase tracking-widest">
+                  <span className="text-[10px] text-muted-foreground/70 font-bold uppercase tracking-widest">
                     Posté le {new Date(report.created_at).toLocaleDateString()}
                   </span>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/5 space-y-3">
+                <div className="p-5 rounded-2xl bg-muted/30 border border-white/5 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-bold text-red-400/80 uppercase tracking-widest">
                     <ShieldAlert className="w-4 h-4" />
                     Raison du signalement
                   </div>
-                  <p className="text-sm text-white/60 leading-relaxed italic">
+                  <p className="text-sm text-muted-foreground leading-relaxed italic">
                     "{report.reason}"
                   </p>
                 </div>
 
                 <div className="flex items-center gap-6">
-                   <div className="flex items-center gap-2 text-xs text-white/30">
+                   <div className="flex items-center gap-2 text-xs text-muted-foreground/70">
                       <User className="w-4 h-4" />
-                      Signalé par : <span className="text-white/60 font-bold">{report.reporter?.full_name}</span>
+                      Signalé par : <span className="text-muted-foreground font-bold">{report.reporter?.full_name}</span>
                    </div>
                    <Link href={`/${report.reported_item_type}s/${report.reported_item_id}`} className="flex items-center gap-2 text-xs text-blue-400 font-bold hover:underline">
                       <ExternalLink className="w-4 h-4" />
@@ -128,7 +128,7 @@ export default function AdminReports() {
 
               <div className="w-full md:w-auto flex flex-row md:flex-col gap-2 min-w-[160px]">
                 {updating === report.id ? (
-                  <Loader2 className="w-6 h-6 animate-spin text-white/20 mx-auto" />
+                  <Loader2 className="w-6 h-6 animate-spin text-muted-foreground/50 mx-auto" />
                 ) : (
                   <>
                     {report.status === 'pending' && (
@@ -141,14 +141,14 @@ export default function AdminReports() {
                         </button>
                         <button 
                           onClick={() => handleStatusChange(report.id, 'dismissed')}
-                          className="flex-1 md:w-40 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 text-white/40 text-xs font-black uppercase tracking-widest border border-white/10 hover:bg-white/10 hover:text-white transition-all"
+                          className="flex-1 md:w-40 flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 text-muted-foreground text-xs font-black uppercase tracking-widest border border-white/10 hover:bg-white/10 hover:text-white transition-all"
                         >
                           <XCircle className="w-4 h-4" /> Ignorer
                         </button>
                       </>
                     )}
                     {report.status !== 'pending' && (
-                       <button className="flex-1 md:w-40 py-3 rounded-xl bg-white/5 text-white/20 text-xs font-black uppercase tracking-widest cursor-not-allowed">
+                       <button className="flex-1 md:w-40 py-3 rounded-xl bg-white/5 text-muted-foreground/50 text-xs font-black uppercase tracking-widest cursor-not-allowed">
                         Traité
                       </button>
                     )}

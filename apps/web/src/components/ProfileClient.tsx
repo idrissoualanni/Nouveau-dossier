@@ -25,7 +25,7 @@ const CalendarClient = dynamic(() => import('@/components/CalendarClient'), {
         <Loader2 className="w-12 h-12 text-primary/20 animate-spin" />
         <Calendar className="w-6 h-6 text-primary absolute inset-0 m-auto" />
       </div>
-      <span className="mt-6 text-white/20 text-[10px] font-black uppercase tracking-[0.4em]">Initialisation de l'agenda universitaire...</span>
+      <span className="mt-6 text-muted-foreground/50 text-[10px] font-black uppercase tracking-[0.4em]">Initialisation de l'agenda universitaire...</span>
     </div>
   )
 })
@@ -66,7 +66,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Banner Skeleton */}
-          <div className="relative h-[250px] sm:h-[350px] rounded-[2.5rem] bg-white/[0.03] border border-white/5 animate-pulse overflow-hidden">
+          <div className="relative h-[250px] sm:h-[350px] rounded-[2.5rem] bg-muted/30 border border-white/5 animate-pulse overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60" />
           </div>
 
@@ -115,7 +115,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
           </div>
           <div className="space-y-4">
             <h2 className="text-3xl font-black text-white uppercase tracking-tighter leading-none italic">Profil Introuvable<span className="text-red-500">.</span></h2>
-            <p className="text-white/20 text-xs font-bold uppercase tracking-widest leading-relaxed">
+            <p className="text-muted-foreground/50 text-xs font-bold uppercase tracking-widest leading-relaxed">
               L'étudiant recherché n'apparaît plus sur le radar du Campus Connect.
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
             className="group relative px-10 py-5 rounded-2xl bg-white/5 border border-white/10 overflow-hidden transition-all hover:border-white/20"
           >
             <div className="absolute inset-0 bg-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="flex items-center gap-3 relative z-10 text-white/60 text-xs font-black uppercase tracking-[0.3em] group-hover:text-white transition-colors">
+            <span className="flex items-center gap-3 relative z-10 text-muted-foreground text-xs font-black uppercase tracking-[0.3em] group-hover:text-white transition-colors">
               <ArrowLeft className="w-4 h-4" /> Retourner au HUD
             </span>
           </button>

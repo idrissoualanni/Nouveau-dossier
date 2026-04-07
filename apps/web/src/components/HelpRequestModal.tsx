@@ -58,14 +58,14 @@ export default function HelpRequestModal({ projectId, projectTitle, authorId, on
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
+      <div className="relative w-full max-w-lg bg-muted/30 border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
         
         <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
           <div>
             <h3 className="text-xl font-bold text-white">Proposer votre aide</h3>
-            <p className="text-sm text-white/40 mt-1 line-clamp-1">Projet : {projectTitle}</p>
+            <p className="text-sm text-muted-foreground mt-1 line-clamp-1">Projet : {projectTitle}</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-white/40">
+          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-muted-foreground">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -77,19 +77,19 @@ export default function HelpRequestModal({ projectId, projectTitle, authorId, on
                 <CheckCircle2 className="w-8 h-8 text-emerald-500" />
               </div>
               <h4 className="text-lg font-bold text-white">Demande envoyée !</h4>
-              <p className="text-sm text-white/40 mt-2">L'auteur a été notifié de votre proposition.</p>
+              <p className="text-sm text-muted-foreground mt-2">L'auteur a été notifié de votre proposition.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-black text-white/30 uppercase tracking-widest">Votre Message</label>
+                <label className="text-xs font-black text-muted-foreground/70 uppercase tracking-widest">Votre Message</label>
                 <textarea
                   required
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Décrivez comment vous souhaitez aider ou vos compétences pour ce projet..."
-                  className="w-full px-5 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 resize-none transition-all"
+                  className="w-full px-5 py-4 rounded-2xl bg-muted/30 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 resize-none transition-all"
                 />
               </div>
 

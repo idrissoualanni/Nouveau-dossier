@@ -66,7 +66,7 @@ function Carousel({ images }: { images: string[] }) {
   return (
     <>
       {/* ── MAIN CAROUSEL ── */}
-      <div className="relative rounded-2xl overflow-hidden bg-black/40 border border-white/[0.06] mb-10 select-none">
+      <div className="relative rounded-2xl overflow-hidden bg-black/40 border border-border mb-10 select-none">
 
         {/* Main image */}
         <div
@@ -107,7 +107,7 @@ function Carousel({ images }: { images: string[] }) {
           </span>
 
           {/* Expand hint */}
-          <span className="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-black/50 text-white/60 text-[10px] backdrop-blur-sm hidden sm:block">
+          <span className="absolute bottom-3 right-3 px-2 py-1 rounded-lg bg-black/50 text-muted-foreground text-[10px] backdrop-blur-sm hidden sm:block">
             Cliquer pour agrandir
           </span>
         </div>
@@ -161,7 +161,7 @@ function Carousel({ images }: { images: string[] }) {
             >
               {isVideo(url) ? (
                 <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                  <Play className="w-4 h-4 text-white/60" />
+                  <Play className="w-4 h-4 text-muted-foreground" />
                 </div>
               ) : (
                 <Image src={getOptimizedUrl(url, 120)} alt={`Thumb ${i + 1}`} fill className="object-cover" sizes="64px" />
@@ -214,7 +214,7 @@ function Carousel({ images }: { images: string[] }) {
             />
           </div>
 
-          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/40 text-sm">
+          <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-muted-foreground text-sm">
             {lightbox + 1} / {images.length}
           </span>
         </div>
@@ -319,7 +319,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
 
         {/* Back */}
-        <Link href="/feed" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
+        <Link href="/feed" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
           <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
           <span>Retour au flux</span>
         </Link>
@@ -339,7 +339,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
 
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
+              <h1 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight mb-4">
                 {project.title}
               </h1>
 
@@ -358,14 +358,14 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                   <div>
                     <p className="text-sm font-bold text-white group-hover/author:text-primary transition-colors">{project.users.full_name}</p>
                     {project.users.university && (
-                      <p className="text-[10px] text-white/30 uppercase tracking-wider">{project.users.university}</p>
+                      <p className="text-[10px] text-muted-foreground/70 uppercase tracking-wider">{project.users.university}</p>
                     )}
                   </div>
                 </Link>
 
                 <div className="h-4 w-px bg-white/10" />
 
-                <div className="flex items-center gap-1.5 text-white/40">
+                <div className="flex items-center gap-1.5 text-muted-foreground">
                   <Calendar className="w-3.5 h-3.5" />
                   <span className="text-xs">{new Date(project.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
@@ -380,7 +380,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                   'flex items-center gap-2 px-4 py-2.5 rounded-xl border transition-all text-sm font-bold',
                   isLiked
                     ? 'bg-rose-500/10 border-rose-500/20 text-rose-400'
-                    : 'bg-white/5 border-white/5 text-white/60 hover:text-white hover:bg-white/10'
+                    : 'bg-white/5 border-white/5 text-muted-foreground hover:text-white hover:bg-white/10'
                 )}
               >
                 <Heart className={cn('w-4 h-4', isLiked && 'fill-current')} />
@@ -388,7 +388,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
               </button>
               <button
                 onClick={handleShare}
-                className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all"
+                className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-muted-foreground hover:text-white hover:bg-white/10 transition-all"
               >
                 <Share2 className="w-4 h-4" />
               </button>
@@ -413,7 +413,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                 </div>
                 Description du projet
               </h2>
-              <div className="text-white/70 leading-relaxed text-[15px] whitespace-pre-wrap bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
+              <div className="text-foreground/70 leading-relaxed text-[15px] whitespace-pre-wrap bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
                 {project.description}
               </div>
             </section>
@@ -427,7 +427,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                   </div>
                   L&apos;aventure du projet
                 </h2>
-                <div className="text-white/70 leading-relaxed text-[15px] whitespace-pre-wrap bg-white/[0.03] border border-white/5 p-6 rounded-2xl relative overflow-hidden">
+                <div className="text-foreground/70 leading-relaxed text-[15px] whitespace-pre-wrap bg-muted/30 border border-white/5 p-6 rounded-2xl relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
                   {project.journey}
                 </div>
@@ -450,18 +450,18 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                       href={res.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/[0.04] transition-all group"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-muted/40 transition-all group"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="p-2 rounded-xl bg-white/5 group-hover:bg-primary/10 transition-colors flex-shrink-0">
-                          <ExternalLink className="w-4 h-4 text-white/40 group-hover:text-primary transition-colors" />
+                          <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-bold text-white truncate">{res.name}</p>
-                          <p className="text-[10px] text-white/30 truncate">{res.url}</p>
+                          <p className="text-[10px] text-muted-foreground/70 truncate">{res.url}</p>
                         </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-white/10 group-hover:text-white/60 transition-all group-hover:translate-x-0.5 flex-shrink-0 ml-2" />
+                      <ArrowRight className="w-4 h-4 text-white/10 group-hover:text-muted-foreground transition-all group-hover:translate-x-0.5 flex-shrink-0 ml-2" />
                     </a>
                   ))}
                 </div>
@@ -477,7 +477,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                   </div>
                   Détails techniques
                 </h2>
-                <div className="text-white/60 leading-relaxed text-[15px] bg-white/[0.01] p-6 rounded-2xl border border-white/5">
+                <div className="text-muted-foreground leading-relaxed text-[15px] bg-white/[0.01] p-6 rounded-2xl border border-white/5">
                   {project.content}
                 </div>
               </section>
@@ -499,10 +499,10 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                       </div>
                       <div>
                         <p className="text-sm font-bold text-white">Code Source</p>
-                        <p className="text-xs text-white/40">GitHub Repository</p>
+                        <p className="text-xs text-muted-foreground">GitHub Repository</p>
                       </div>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-white/20 group-hover:text-white transition-colors" />
+                    <ExternalLink className="w-4 h-4 text-muted-foreground/50 group-hover:text-white transition-colors" />
                   </a>
                 )}
                 {project.live_url && (
@@ -518,7 +518,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
                       </div>
                       <div>
                         <p className="text-sm font-bold text-white">Démo Live</p>
-                        <p className="text-xs text-white/40">Application déployée</p>
+                        <p className="text-xs text-muted-foreground">Application déployée</p>
                       </div>
                     </div>
                     <ExternalLink className="w-4 h-4 text-blue-400/20 group-hover:text-blue-400 transition-colors" />
@@ -545,13 +545,13 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
 
             {/* Stack */}
             {(project.tags?.length > 0 || project.skills?.length > 0) && (
-              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/5">
-                <h3 className="text-xs font-black text-white/50 uppercase tracking-widest mb-4 flex items-center gap-2">
+              <div className="p-5 rounded-2xl bg-muted/30 border border-white/5">
+                <h3 className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-4 flex items-center gap-2">
                   <TagIcon className="w-3.5 h-3.5" /> Stack technique
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {[...(project.tags || []), ...(project.skills || [])].map((tag, i) => (
-                    <span key={i} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-white/60 text-[10px] font-bold">
+                    <span key={i} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-muted-foreground text-[10px] font-bold">
                       {tag}
                     </span>
                   ))}
@@ -561,7 +561,7 @@ export default function ProjectDetailClient({ projectId }: { projectId: string }
 
             <Link
               href="/feed"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-white/5 border border-white/5 text-white/60 text-sm font-bold hover:bg-white/10 transition-all"
+              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-white/5 border border-white/5 text-muted-foreground text-sm font-bold hover:bg-white/10 transition-all"
             >
               Plus de projets <ArrowRight className="w-4 h-4" />
             </Link>

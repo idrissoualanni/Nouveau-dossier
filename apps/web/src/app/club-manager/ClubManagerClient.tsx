@@ -30,10 +30,10 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">
+          <h1 className="text-2xl font-black text-foreground tracking-tight">
             Mes <span className="text-blue-400">Clubs</span>
           </h1>
-          <p className="text-white/40 text-sm mt-1">Gérez vos clubs et leurs membres</p>
+          <p className="text-muted-foreground text-sm mt-1">Gérez vos clubs et leurs membres</p>
         </div>
         <Link
           href="/clubs/new"
@@ -46,12 +46,12 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
 
       {/* Club cards */}
       {clubs.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-white/[0.08] rounded-2xl">
+        <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-border rounded-2xl">
           <div className="w-14 h-14 rounded-2xl bg-blue-600/10 flex items-center justify-center mb-4">
             <Users className="w-7 h-7 text-blue-400" />
           </div>
-          <p className="text-white/60 font-medium mb-1">Aucun club créé</p>
-          <p className="text-white/25 text-sm mb-6">Commencez par créer votre premier club.</p>
+          <p className="text-muted-foreground font-medium mb-1">Aucun club créé</p>
+          <p className="text-muted-foreground/60 text-sm mb-6">Commencez par créer votre premier club.</p>
           <Link
             href="/clubs/new"
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
@@ -68,7 +68,7 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
             return (
               <div
                 key={club.id}
-                className="group flex items-center gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] hover:border-white/10 transition-all"
+                className="group flex items-center gap-4 p-4 rounded-xl bg-muted/30 border border-border hover:bg-muted/60 hover:border-white/10 transition-all"
               >
                 {/* Avatar */}
                 <div className="w-12 h-12 rounded-xl bg-blue-600/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
@@ -81,14 +81,14 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-semibold text-white truncate">{club.name}</span>
+                    <span className="font-semibold text-foreground truncate">{club.name}</span>
                     <span className={cn('inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border', status.bg, status.color)}>
                       <StatusIcon className="w-3 h-3" />
                       {status.label}
                     </span>
                   </div>
                   {club.university && (
-                    <p className="text-white/40 text-xs mt-0.5 truncate">{club.university}</p>
+                    <p className="text-muted-foreground text-xs mt-0.5 truncate">{club.university}</p>
                   )}
                 </div>
 
@@ -96,7 +96,7 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <Link
                     href={`/clubs/${club.id}`}
-                    className="p-2 rounded-lg text-white/30 hover:text-white hover:bg-white/[0.06] transition-colors"
+                    className="p-2 rounded-lg text-muted-foreground/70 hover:text-white hover:bg-muted/60 transition-colors"
                     title="Voir le club"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -121,7 +121,7 @@ export default function ClubManagerClient({ clubs, userId }: { clubs: Club[]; us
           <ShieldCheck className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-white/80">Droits Responsable</p>
-            <p className="text-xs text-white/40 mt-0.5 leading-relaxed">
+            <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
               Vous pouvez approuver les membres, publier des annonces, et organiser des événements pour vos clubs actifs.
             </p>
           </div>

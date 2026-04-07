@@ -59,7 +59,7 @@ export default function AdminCompanies() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h1 className="text-3xl font-black text-white mb-2">Vérification Entreprises</h1>
-          <p className="text-white/40 text-sm">Validez les comptes recruteurs pour activer les fonctionnalités de recherche de talents.</p>
+          <p className="text-muted-foreground text-sm">Validez les comptes recruteurs pour activer les fonctionnalités de recherche de talents.</p>
         </div>
         <div className="flex items-center gap-3 p-4 rounded-3xl bg-blue-500/5 border border-indigo-500/10">
            <Briefcase className="w-5 h-5 text-blue-400" />
@@ -76,7 +76,7 @@ export default function AdminCompanies() {
       ) : (
         <div className="grid grid-cols-1 gap-6">
           {companies.map((company) => (
-            <div key={company.id} className="group bg-white/[0.02] border border-white/[0.06] rounded-[2rem] p-8 hover:bg-white/[0.04] transition-all flex flex-col lg:flex-row items-start gap-8 relative overflow-hidden">
+            <div key={company.id} className="group bg-white/[0.02] border border-border rounded-[2rem] p-8 hover:bg-muted/40 transition-all flex flex-col lg:flex-row items-start gap-8 relative overflow-hidden">
               
               <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500/10 to-purple-600/10 border border-indigo-500/20 flex items-center justify-center text-3xl font-black text-blue-400 shadow-xl shadow-indigo-600/5 transition-transform group-hover:scale-105">
                 {company.name.charAt(0).toUpperCase()}
@@ -84,7 +84,7 @@ export default function AdminCompanies() {
 
               <div className="flex-1 space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="text-xl font-bold text-white tracking-tight">{company.name}</h3>
+                  <h3 className="text-xl font-bold text-foreground tracking-tight">{company.name}</h3>
                   <span className={`px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${
                     company.verified 
                     ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
@@ -92,17 +92,17 @@ export default function AdminCompanies() {
                   }`}>
                     {company.verified ? 'Vérifié' : 'En attente'}
                   </span>
-                  <span className="text-[10px] text-white/20 font-bold uppercase tracking-widest bg-white/5 px-2 py-1 rounded-lg">
+                  <span className="text-[10px] text-muted-foreground/50 font-bold uppercase tracking-widest bg-white/5 px-2 py-1 rounded-lg">
                     {company.sector || "Secteur inconnu"}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-                  <div className="flex items-center gap-2 text-xs text-white/40">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <Mail className="w-4 h-4 text-white/10" />
                     {company.email}
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-white/40">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <MapPin className="w-4 h-4 text-white/10" />
                     {company.address || "Non renseigné"}
                   </div>
@@ -114,7 +114,7 @@ export default function AdminCompanies() {
                   )}
                 </div>
 
-                <p className="text-sm text-white/30 leading-relaxed italic max-w-3xl border-l-2 border-white/5 pl-4 py-1">
+                <p className="text-sm text-muted-foreground/70 leading-relaxed italic max-w-3xl border-l-2 border-white/5 pl-4 py-1">
                   "{company.bio || "Aucune description fournie par l'entreprise."}"
                 </p>
               </div>
@@ -122,7 +122,7 @@ export default function AdminCompanies() {
               <div className="w-full lg:w-auto flex lg:flex-col gap-3 min-w-[180px]">
                 {updating === company.id ? (
                   <div className="flex items-center justify-center w-full py-4">
-                    <Loader2 className="w-6 h-6 animate-spin text-white/20" />
+                    <Loader2 className="w-6 h-6 animate-spin text-muted-foreground/50" />
                   </div>
                 ) : (
                   <>
@@ -142,7 +142,7 @@ export default function AdminCompanies() {
                     </button>
                     
                     {!company.verified && (
-                       <button className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 text-white/40 text-xs font-black uppercase tracking-widest border border-white/10 hover:bg-white/10 hover:text-white transition-all">
+                       <button className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl bg-white/5 text-muted-foreground text-xs font-black uppercase tracking-widest border border-white/10 hover:bg-white/10 hover:text-white transition-all">
                         <XCircle className="w-4 h-4" /> Supprimer
                       </button>
                     )}

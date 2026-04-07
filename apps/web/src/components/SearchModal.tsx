@@ -121,7 +121,7 @@ export default function SearchModal({
           {loading && <Loader2 className="w-5 h-5 text-blue-400 animate-spin ml-3" />}
           <button 
             onClick={onClose}
-            className="ml-3 p-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/50 hover:text-white transition-colors"
+            className="ml-3 p-2 bg-white/5 hover:bg-white/10 rounded-xl text-muted-foreground hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -130,13 +130,13 @@ export default function SearchModal({
         {/* Results Area */}
         <div className="max-h-[60vh] overflow-y-auto custom-scrollbar p-2">
           {!query.trim() ? (
-            <div className="p-8 text-center text-white/30 text-sm">
+            <div className="p-8 text-center text-muted-foreground/70 text-sm">
               Commencez à taper pour lancer la recherche...
             </div>
           ) : results.length === 0 && !loading ? (
             <div className="p-8 text-center">
-              <p className="text-white/50 font-medium">Aucun résultat trouvé pour "{query}"</p>
-              <p className="text-white/30 text-xs mt-2">Vérifiez l'orthographe ou essayez un autre mot.</p>
+              <p className="text-muted-foreground font-medium">Aucun résultat trouvé pour "{query}"</p>
+              <p className="text-muted-foreground/70 text-xs mt-2">Vérifiez l'orthographe ou essayez un autre mot.</p>
             </div>
           ) : (
             <div className="space-y-1">
@@ -195,7 +195,7 @@ export default function SearchModal({
                           {typeLabel}
                         </span>
                       </div>
-                      <p className="text-white/40 text-[11px] line-clamp-1">{hit.description || hit.university || 'Aucune description'}</p>
+                      <p className="text-muted-foreground text-[11px] line-clamp-1">{hit.description || hit.university || 'Aucune description'}</p>
                     </div>
                   </button>
                 )
@@ -205,7 +205,7 @@ export default function SearchModal({
         </div>
         
         {/* Footer */}
-        <div className="px-4 py-3 bg-white/[0.01] border-t border-white/5 flex items-center justify-between text-[10px] text-white/30 uppercase tracking-widest font-bold">
+        <div className="px-4 py-3 bg-white/[0.01] border-t border-white/5 flex items-center justify-between text-[10px] text-muted-foreground/70 uppercase tracking-widest font-bold">
           <div className="flex items-center gap-2">
             <span>Navigation Rapide</span>
           </div>

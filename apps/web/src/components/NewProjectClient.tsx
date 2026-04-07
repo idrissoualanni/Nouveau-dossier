@@ -121,12 +121,12 @@ export default function NewProjectClient() {
             <CheckCircle2 className="w-12 h-12 text-emerald-500 animate-fade-in-up" />
           </div>
           <h2 className="text-3xl font-black text-white">🎉 Projet publié !</h2>
-          <p className="text-white/40 leading-relaxed font-medium">Félicitations ! Votre projet est maintenant visible par toute la communauté Campus Connect.</p>
+          <p className="text-muted-foreground leading-relaxed font-medium">Félicitations ! Votre projet est maintenant visible par toute la communauté Campus Connect.</p>
           <div className="pt-4">
             <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                <div className="h-full bg-emerald-500 animate-[progress_2s_ease-in-out]" />
             </div>
-            <p className="text-[10px] text-white/20 uppercase tracking-[0.2em] font-bold mt-4">Redirection vers le feed...</p>
+            <p className="text-[10px] text-muted-foreground/50 uppercase tracking-[0.2em] font-bold mt-4">Redirection vers le feed...</p>
           </div>
         </div>
       </div>
@@ -138,10 +138,10 @@ export default function NewProjectClient() {
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">Publier un projet</h1>
-          <p className="text-sm text-white/30 mt-1">Montre tes compétences au monde entier</p>
+          <p className="text-sm text-muted-foreground/70 mt-1">Montre tes compétences au monde entier</p>
         </div>
 
-        <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8">
+        <div className="bg-muted/30 border border-border rounded-2xl p-8">
           {error && (
             <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 text-red-500 rounded-xl flex items-center gap-3">
               <AlertTriangle className="w-5 h-5 flex-shrink-0" />
@@ -163,7 +163,7 @@ export default function NewProjectClient() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex: Application mobile de livraison"
                 required
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
               />
             </div>
 
@@ -178,7 +178,7 @@ export default function NewProjectClient() {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
                 placeholder="Décris ton projet, le contexte, ce que tu as appris..."
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
               />
             </div>
 
@@ -194,7 +194,7 @@ export default function NewProjectClient() {
                   onChange={(e) => setSkillsInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addSkill() } }}
                   placeholder="Ex: React, Python, Design..."
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
                 />
                 <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl bg-primary/20 text-blue-300 text-sm font-medium hover:bg-primary/30 transition-all">
                   Ajouter
@@ -226,9 +226,9 @@ export default function NewProjectClient() {
                 onChange={(e) => setJourney(e.target.value)}
                 rows={8}
                 placeholder="Décris ici ton aventure : les étapes, les obstacles surmontés, tes victoires... (Format Markdown possible)"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none font-sans leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none font-sans leading-relaxed"
               />
-              <p className="text-[10px] text-white/30 mt-2 italic font-medium">Explique comment tu es passé de l&apos;idée au résultat final.</p>
+              <p className="text-[10px] text-muted-foreground/70 mt-2 italic font-medium">Explique comment tu es passé de l&apos;idée au résultat final.</p>
             </div>
 
             {/* Resources Section */}
@@ -242,7 +242,7 @@ export default function NewProjectClient() {
                   value={resName}
                   onChange={(e) => setResName(e.target.value)}
                   placeholder="Nom (ex: Dépôt GitHub)"
-                  className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                  className="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
                 />
                 <div className="flex gap-2">
                   <input
@@ -250,7 +250,7 @@ export default function NewProjectClient() {
                     value={resUrl}
                     onChange={(e) => setResUrl(e.target.value)}
                     placeholder="URL (https://...)"
-                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
                   />
                   <button 
                     type="button" 
@@ -278,7 +278,7 @@ export default function NewProjectClient() {
                       <button 
                         type="button" 
                         onClick={() => setResources(resources.filter((_, idx) => idx !== i))}
-                        className="text-white/20 hover:text-red-400 p-1 transition-colors"
+                        className="text-muted-foreground/50 hover:text-red-400 p-1 transition-colors"
                       >
                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
                       </button>
@@ -293,11 +293,11 @@ export default function NewProjectClient() {
               <label className="block text-sm font-medium text-blue-200/80 mb-1.5">
                 Médias (photos, vidéos)
               </label>
-              <label className="flex flex-col items-center justify-center w-full h-32 rounded-xl bg-white/[0.02] border-2 border-dashed border-white/10 hover:border-primary/30 hover:bg-white/[0.04] transition-all cursor-pointer">
-                <svg className="w-8 h-8 text-white/20 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <label className="flex flex-col items-center justify-center w-full h-32 rounded-xl bg-white/[0.02] border-2 border-dashed border-white/10 hover:border-primary/30 hover:bg-muted/40 transition-all cursor-pointer">
+                <svg className="w-8 h-8 text-muted-foreground/50 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
                 </svg>
-                <p className="text-xs text-white/30">Cliquez pour ajouter des fichiers</p>
+                <p className="text-xs text-muted-foreground/70">Cliquez pour ajouter des fichiers</p>
                 <input type="file" className="hidden" multiple accept="image/*,video/*,.pdf" onChange={handleFileChange} />
               </label>
 

@@ -45,7 +45,7 @@ function repLevel(pts: number) {
   if (pts >= 500)  return { label: 'Mentor Elite', color: 'text-amber-400 bg-amber-400/10 border-amber-400/20' }
   if (pts >= 200)  return { label: 'Expert',       color: 'text-sky-400   bg-sky-400/10   border-sky-400/20' }
   if (pts >= 50)   return { label: 'Contributeur', color: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20' }
-  return                    { label: 'Novice',      color: 'text-white/40 bg-white/5 border-white/10' }
+  return                    { label: 'Novice',      color: 'text-muted-foreground bg-white/5 border-white/10' }
 }
 
 const PAGE_SIZE = 20
@@ -180,18 +180,18 @@ export default function DiscoverClient() {
         <h1 className="text-2xl md:text-3xl font-black text-white uppercase italic tracking-tight mb-1">
           Decouvrir
         </h1>
-        <p className="text-sm text-white/40">Trouve des etudiants, competences et universites</p>
+        <p className="text-sm text-muted-foreground">Trouve des etudiants, competences et universites</p>
       </div>
 
       {/* Search bar */}
       <div className="relative mb-4">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" strokeWidth={1.75} />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/70" strokeWidth={1.75} />
         <input
           type="text"
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Rechercher un etudiant, une competence, une universite..."
-          className="w-full bg-white/[0.04] border border-white/[0.07] rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-primary/50 focus:bg-white/[0.06] transition-all"
+          className="w-full bg-muted/40 border border-white/[0.07] rounded-xl pl-11 pr-4 py-3 text-sm text-foreground placeholder-white/30 focus:outline-none focus:border-primary/50 focus:bg-muted/60 transition-all"
         />
       </div>
 
@@ -206,7 +206,7 @@ export default function DiscoverClient() {
                 'flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-all',
                 filter === f.id
                   ? 'bg-primary text-white border-primary/50'
-                  : 'bg-white/[0.04] text-white/50 border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
+                  : 'bg-muted/40 text-muted-foreground border-white/[0.07] hover:text-white hover:bg-white/[0.08]'
               )}
             >
               {f.label}
@@ -217,7 +217,7 @@ export default function DiscoverClient() {
         <select
           value={sort}
           onChange={e => setSort(e.target.value)}
-          className="flex-shrink-0 bg-white/[0.04] border border-white/[0.07] rounded-xl px-3 py-1.5 text-xs text-white/60 focus:outline-none focus:border-primary/50 transition-all"
+          className="flex-shrink-0 bg-muted/40 border border-white/[0.07] rounded-xl px-3 py-1.5 text-xs text-muted-foreground focus:outline-none focus:border-primary/50 transition-all"
           aria-label="Trier par"
         >
           {SORT_OPTIONS.map(o => (
@@ -230,7 +230,7 @@ export default function DiscoverClient() {
       {loading && members.length === 0 ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-4 flex flex-col items-center gap-3">
+            <div key={i} className="rounded-2xl bg-muted/30 border border-border p-4 flex flex-col items-center gap-3">
               <div className="w-14 h-14 rounded-2xl skeleton" />
               <div className="w-24 h-3 rounded skeleton" />
               <div className="w-16 h-2 rounded skeleton" />
@@ -239,7 +239,7 @@ export default function DiscoverClient() {
           ))}
         </div>
       ) : members.length === 0 ? (
-        <div className="text-center py-20 text-white/30 text-sm">
+        <div className="text-center py-20 text-muted-foreground/70 text-sm">
           Aucun membre trouve pour cette recherche.
         </div>
       ) : (
@@ -253,7 +253,7 @@ export default function DiscoverClient() {
               return (
                 <div
                   key={member.id}
-                  className="rounded-2xl bg-white/[0.03] border border-white/[0.06] p-4 flex flex-col items-center gap-2 hover:border-white/[0.12] hover:bg-white/[0.05] transition-all"
+                  className="rounded-2xl bg-muted/30 border border-border p-4 flex flex-col items-center gap-2 hover:border-white/[0.12] hover:bg-muted/50 transition-all"
                 >
                   <Link href={`/profile/${member.id}`} className="flex flex-col items-center gap-2 w-full group">
                     <Avatar className="w-14 h-14 rounded-2xl group-hover:ring-2 group-hover:ring-primary/40 transition-all">
@@ -265,7 +265,7 @@ export default function DiscoverClient() {
                     <p className="text-sm font-black text-white text-center line-clamp-1 group-hover:text-primary transition-colors">
                       {member.full_name}
                     </p>
-                    <p className="text-[10px] text-white/40 text-center line-clamp-1 -mt-1">
+                    <p className="text-[10px] text-muted-foreground text-center line-clamp-1 -mt-1">
                       {ROLE_LABELS[member.role] ?? member.role}
                       {member.university ? ` · ${member.university}` : ''}
                     </p>
@@ -283,7 +283,7 @@ export default function DiscoverClient() {
                       className={cn(
                         'mt-1 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all w-full justify-center',
                         isFollowing
-                          ? 'bg-white/[0.04] text-white/50 border-white/[0.08] hover:bg-red-500/10 hover:text-red-400 hover:border-red-400/20'
+                          ? 'bg-muted/40 text-muted-foreground border-border hover:bg-red-500/10 hover:text-red-400 hover:border-red-400/20'
                           : 'bg-primary/10 text-primary border-primary/20 hover:bg-primary hover:text-white'
                       )}
                     >
@@ -307,7 +307,7 @@ export default function DiscoverClient() {
               <button
                 onClick={() => fetchMembers(false)}
                 disabled={loading}
-                className="px-6 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-sm text-white/60 hover:text-white hover:bg-white/[0.08] transition-all disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-muted/40 border border-border text-sm text-muted-foreground hover:text-white hover:bg-white/[0.08] transition-all disabled:opacity-50"
               >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Voir plus'}
               </button>

@@ -156,7 +156,7 @@ export default function StudentSearch() {
           <h1 className="text-4xl font-black text-white">
             Découvrez les <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">Talents</span> de demain
           </h1>
-          <p className="text-white/40 max-w-lg">
+          <p className="text-muted-foreground max-w-lg">
             Explorez les projets concrets des étudiants et recrutez sur la base de compétences réelles, pas sur un CV.
           </p>
         </div>
@@ -165,20 +165,20 @@ export default function StudentSearch() {
       {/* Filters & Search */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-10">
         <div className="lg:col-span-8 relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Rechercher par nom, bio ou université..."
-            className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium"
+            className="w-full pl-12 pr-4 py-4 rounded-2xl bg-muted/30 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium"
           />
         </div>
         <div className="lg:col-span-4">
           <select 
             value={selectedSkill}
             onChange={(e) => setSelectedSkill(e.target.value)}
-            className="w-full px-5 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white/70 appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium cursor-pointer"
+            className="w-full px-5 py-4 rounded-2xl bg-muted/30 border border-white/10 text-foreground/70 appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all font-medium cursor-pointer"
           >
             <option value="" className="bg-background">Toutes les compétences</option>
             {allSkills.map(skill => (
@@ -191,18 +191,18 @@ export default function StudentSearch() {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-32 gap-4">
           <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
-          <p className="text-white/20 font-medium tracking-widest uppercase text-[10px]">Chargement des profils...</p>
+          <p className="text-muted-foreground/50 font-medium tracking-widest uppercase text-[10px]">Chargement des profils...</p>
         </div>
       ) : filteredStudents.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredStudents.map((s) => (
-            <div key={s.id} className="group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-6 hover:bg-white/[0.05] transition-all duration-500 hover:border-indigo-500/30">
+            <div key={s.id} className="group bg-muted/30 border border-border rounded-3xl p-6 hover:bg-muted/50 transition-all duration-500 hover:border-indigo-500/30">
               <div className="flex items-start gap-4 mb-6">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 flex items-center justify-center overflow-hidden border border-white/10 relative">
                   {s.avatar_url ? (
                     <Image src={s.avatar_url} alt={s.full_name} fill className="object-cover" />
                   ) : (
-                    <User className="w-8 h-8 text-white/20" />
+                    <User className="w-8 h-8 text-muted-foreground/50" />
                   )}
                   <div className="absolute inset-0 bg-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
@@ -215,13 +215,13 @@ export default function StudentSearch() {
                 </div>
               </div>
 
-              <p className="text-sm text-white/40 line-clamp-2 mb-6 h-10 leading-relaxed italic">
+              <p className="text-sm text-muted-foreground line-clamp-2 mb-6 h-10 leading-relaxed italic">
                 "{s.bio || "Étudiant passionné à la recherche de défis innovants sur Campus Connect."}"
               </p>
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-white/20 uppercase tracking-[0.2em]">Derniers Projets</span>
+                  <span className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-[0.2em]">Derniers Projets</span>
                   <span className="text-xs text-indigo-500 font-bold">{s.projects.length}</span>
                 </div>
                 <div className="space-y-2">
@@ -272,7 +272,7 @@ export default function StudentSearch() {
             <Search className="w-10 h-10 text-indigo-500/20" />
           </div>
           <h3 className="text-2xl font-bold text-white mb-2">Aucun talent trouvé</h3>
-          <p className="text-white/40 max-w-sm mx-auto mb-8 leading-relaxed">
+          <p className="text-muted-foreground max-w-sm mx-auto mb-8 leading-relaxed">
             Nous n'avons trouvé aucun étudiant correspondant à vos critères de recherche. Essayez d'élargir vos filtres.
           </p>
           <button 
@@ -288,22 +288,22 @@ export default function StudentSearch() {
       {showContactModal && selectedStudent && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowContactModal(false)} />
-          <div className="relative w-full max-w-md bg-white/[0.03] border border-white/10 rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-up">
+          <div className="relative w-full max-w-md bg-muted/30 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-up">
             <h2 className="text-xl font-bold text-white mb-2">Contacter {selectedStudent.full_name}</h2>
-            <p className="text-white/40 text-sm mb-6">Proposez une opportunité ou discutez d'un de ses projets.</p>
+            <p className="text-muted-foreground text-sm mb-6">Proposez une opportunité ou discutez d'un de ses projets.</p>
             
             <textarea
               rows={5}
               value={contactMessage}
               onChange={(e) => setContactMessage(e.target.value)}
               placeholder="Bonjour ! J'ai vu ton projet [Titre] et je serais intéressé d'en discuter davantage..."
-              className="w-full px-5 py-4 rounded-2xl bg-white/[0.03] border border-white/10 text-white placeholder:text-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none mb-6"
+              className="w-full px-5 py-4 rounded-2xl bg-muted/30 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all resize-none mb-6"
             />
 
             <div className="flex gap-3">
               <button 
                 onClick={() => setShowContactModal(false)}
-                className="flex-1 py-4 rounded-2xl bg-white/5 text-white/60 font-bold hover:bg-white/10 transition-all"
+                className="flex-1 py-4 rounded-2xl bg-white/5 text-muted-foreground font-bold hover:bg-white/10 transition-all"
               >
                 Annuler
               </button>

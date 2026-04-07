@@ -38,7 +38,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
         <Loader2 className="w-10 h-10 text-primary/90 animate-spin" />
-        <p className="text-white/20 font-bold uppercase tracking-widest text-xs">Vérification des accès...</p>
+        <p className="text-muted-foreground/50 font-bold uppercase tracking-widest text-xs">Vérification des accès...</p>
       </div>
     )
   }
@@ -50,7 +50,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
           <ShieldAlert className="w-10 h-10 text-red-500" />
         </div>
         <h2 className="text-2xl font-bold text-white mb-2">Accès Refusé</h2>
-        <p className="text-white/40 max-w-xs mx-auto mb-8">
+        <p className="text-muted-foreground max-w-xs mx-auto mb-8">
           Désolé, cette zone est réservée aux administrateurs de Campus Connect. Retour au feed en cours...
         </p>
       </div>

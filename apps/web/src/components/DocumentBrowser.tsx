@@ -88,7 +88,7 @@ export default function DocumentBrowser() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-white/40 text-sm md:text-base max-w-md font-medium"
+            className="text-muted-foreground text-sm md:text-base max-w-md font-medium"
           >
             Accédez aux ressources académiques partagées par la communauté Campus Connect.
           </motion.p>
@@ -96,13 +96,13 @@ export default function DocumentBrowser() {
 
         <div className="flex flex-col sm:flex-row items-center gap-4">
           <div className="relative w-full sm:w-80 group">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-primary transition-all duration-300" />
+            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50 group-focus-within:text-primary transition-all duration-300" />
             <input 
               type="text"
               placeholder="Chercher un cours, un TD..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-12 pr-5 py-4 rounded-2xl bg-white/[0.03] border border-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-white/[0.05] transition-all placeholder:text-white/10"
+              className="w-full pl-12 pr-5 py-4 rounded-2xl bg-muted/30 border border-white/5 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-muted/50 transition-all placeholder:text-white/10"
             />
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function DocumentBrowser() {
               "relative px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all duration-500 whitespace-nowrap",
               category === cat 
                 ? "text-white" 
-                : "text-white/30 hover:text-white/60 bg-white/[0.02] border border-white/5"
+                : "text-muted-foreground/70 hover:text-muted-foreground bg-white/[0.02] border border-white/5"
             )}
           >
             {category === cat && (
@@ -139,7 +139,7 @@ export default function DocumentBrowser() {
             <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full animate-pulse" />
             <Loader2 className="w-12 h-12 text-primary animate-spin relative z-10" />
           </div>
-          <p className="text-white/20 text-[10px] font-black uppercase tracking-[0.2em]">Synchronisation de la bibliothèque...</p>
+          <p className="text-muted-foreground/50 text-[10px] font-black uppercase tracking-[0.2em]">Synchronisation de la bibliothèque...</p>
         </div>
       ) : filteredDocs.length === 0 ? (
         <motion.div 
@@ -147,11 +147,11 @@ export default function DocumentBrowser() {
           animate={{ opacity: 1, scale: 1 }}
           className="text-center py-32 bg-white/[0.02] border border-white/[0.05] rounded-[3rem] flex flex-col items-center"
         >
-          <div className="w-20 h-20 rounded-full bg-white/[0.03] flex items-center justify-center mb-6">
+          <div className="w-20 h-20 rounded-full bg-muted/30 flex items-center justify-center mb-6">
             <FileText className="w-10 h-10 text-white/10" />
           </div>
-          <p className="text-white/60 font-black text-xl mb-2">Aucun document trouvé</p>
-          <p className="text-white/20 text-sm max-w-xs">Essayez d'ajuster vos filtres ou de lancer une nouvelle recherche.</p>
+          <p className="text-muted-foreground font-black text-xl mb-2">Aucun document trouvé</p>
+          <p className="text-muted-foreground/50 text-sm max-w-xs">Essayez d'ajuster vos filtres ou de lancer une nouvelle recherche.</p>
         </motion.div>
       ) : (
         <motion.div 
@@ -166,7 +166,7 @@ export default function DocumentBrowser() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 key={doc.id}
-                className="group bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] hover:border-primary/40 rounded-[2rem] p-7 transition-all duration-500 relative overflow-hidden flex flex-col shadow-xl shadow-black/10"
+                className="group bg-muted/30 hover:bg-muted/60 border border-border hover:border-primary/40 rounded-[2rem] p-7 transition-all duration-500 relative overflow-hidden flex flex-col shadow-xl shadow-black/10"
               >
                 {/* Category Badge */}
                 <div className="flex justify-between items-start mb-8">
@@ -182,14 +182,14 @@ export default function DocumentBrowser() {
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors duration-300 leading-tight">
                     {doc.title}
                   </h3>
-                  <div className="flex items-center gap-2 text-white/20 text-[10px] font-black uppercase tracking-[0.1em]">
+                  <div className="flex items-center gap-2 text-muted-foreground/50 text-[10px] font-black uppercase tracking-[0.1em]">
                     <Clock className="w-3.5 h-3.5" />
                     {new Date(doc.created_at).toLocaleDateString()}
                   </div>
                 </div>
 
                 {doc.description && (
-                  <p className="text-sm text-white/40 line-clamp-2 mb-8 leading-relaxed font-medium">
+                  <p className="text-sm text-muted-foreground line-clamp-2 mb-8 leading-relaxed font-medium">
                     {doc.description}
                   </p>
                 )}
@@ -198,13 +198,13 @@ export default function DocumentBrowser() {
                   <div className="flex items-center gap-3">
                     <Avatar size="sm" className="ring-2 ring-transparent group-hover:ring-primary/30 transition-all duration-500">
                       {doc.users.avatar_url && <AvatarImage src={doc.users.avatar_url} />}
-                      <AvatarFallback className="text-[10px] font-black bg-white/5 text-white/40">
+                      <AvatarFallback className="text-[10px] font-black bg-white/5 text-muted-foreground">
                         {doc.users.full_name?.charAt(0)}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-white/80 truncate max-w-[100px] leading-none mb-1">{doc.users.full_name}</p>
-                      <p className="text-[10px] text-white/20 truncate flex items-center gap-1 font-bold uppercase tracking-tighter">
+                      <p className="text-[10px] text-muted-foreground/50 truncate flex items-center gap-1 font-bold uppercase tracking-tighter">
                         <GraduationCap className="w-3 h-3" /> {doc.users.university || 'Campus'}
                       </p>
                     </div>
@@ -213,7 +213,7 @@ export default function DocumentBrowser() {
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={() => setSelectedPdf({ url: doc.file_url, title: doc.title })}
-                      className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 text-white/20 hover:text-white hover:bg-white/10 transition-all duration-300"
+                      className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 text-muted-foreground/50 hover:text-white hover:bg-white/10 transition-all duration-300"
                       title="Aperçu"
                     >
                       <Eye className="w-5 h-5" />

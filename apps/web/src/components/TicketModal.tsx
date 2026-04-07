@@ -103,7 +103,7 @@ END:VCALENDAR`
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
-      <div className="relative w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
+      <div className="relative w-full max-w-lg bg-muted/30 border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
         
         {/* Header */}
         <div className="p-6 border-b border-white/5 flex items-center justify-between">
@@ -111,7 +111,7 @@ END:VCALENDAR`
             <Ticket className="w-6 h-6 text-primary/90" />
             Détails de l'événement
           </h2>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-white/40 transition-all">
+          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/5 text-muted-foreground transition-all">
             <X className="w-6 h-6" />
           </button>
         </div>
@@ -123,14 +123,14 @@ END:VCALENDAR`
               {event.type}
             </span>
             <h3 className="text-2xl font-bold text-white mb-2">{event.title}</h3>
-            <p className="text-white/50 text-sm leading-relaxed mb-6">{event.description}</p>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6">{event.description}</p>
             
             <div className="grid grid-cols-2 gap-4">
-              <div className="flex items-center gap-3 text-white/40 text-sm">
+              <div className="flex items-center gap-3 text-muted-foreground text-sm">
                 <Calendar className="w-4 h-4 text-primary/90" />
                 {new Date(event.start_date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}
               </div>
-              <div className="flex items-center gap-3 text-white/40 text-sm">
+              <div className="flex items-center gap-3 text-muted-foreground text-sm">
                 <MapPin className="w-4 h-4 text-primary/90" />
                 {event.location || 'Campus Principal'}
               </div>
@@ -140,9 +140,9 @@ END:VCALENDAR`
             <div className="mt-6 h-40 w-full rounded-2xl overflow-hidden border border-white/10 group relative">
               <div id="event-map" className="w-full h-full z-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-2 px-3 py-1 bg-white/[0.03]/80 backdrop-blur-md rounded-lg border border-white/5 flex items-center gap-2">
+              <div className="absolute bottom-2 left-2 px-3 py-1 bg-muted/30/80 backdrop-blur-md rounded-lg border border-white/5 flex items-center gap-2">
                 <Navigation className="w-3 h-3 text-blue-400" />
-                <span className="text-[10px] font-bold text-white/60">Itinéraire</span>
+                <span className="text-[10px] font-bold text-muted-foreground">Itinéraire</span>
               </div>
             </div>
           </div>
@@ -168,7 +168,7 @@ END:VCALENDAR`
                    </div>
                 </div>
                 
-                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 mb-1">Code de validation</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/70 mb-1">Code de validation</p>
                 <p className="text-xl font-mono font-bold text-white">{registration.ticket_code?.toUpperCase()}</p>
                 <div className="flex gap-4 mt-6">
                   <button 
@@ -199,7 +199,7 @@ END:VCALENDAR`
 
         {/* Footer info */}
         <div className="p-6 bg-white/[0.02] text-center">
-          <p className="text-xs text-white/20">Présentez ce QR Code à l'entrée de l'événement.</p>
+          <p className="text-xs text-muted-foreground/50">Présentez ce QR Code à l'entrée de l'événement.</p>
         </div>
 
       </div>

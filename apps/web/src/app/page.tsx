@@ -92,7 +92,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/login"
-              className="px-6 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-white/70 font-medium text-base sm:text-lg hover:text-white hover:bg-white/10 transition-all duration-300 text-center"
+              className="px-6 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-foreground/70 font-medium text-base sm:text-lg hover:text-white hover:bg-white/10 transition-all duration-300 text-center"
             >
               J&apos;ai déjà un compte
             </Link>
@@ -108,11 +108,11 @@ export default function HomePage() {
             return (
               <div
                 key={i}
-                className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4 sm:p-6 text-center hover:bg-white/[0.05] transition-all duration-300"
+                className="bg-muted/30 border border-border rounded-2xl p-4 sm:p-6 text-center hover:bg-muted/50 transition-all duration-300"
               >
                 <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-2 sm:mb-3" />
                 <p className="text-xl sm:text-2xl font-bold text-white mb-1">{stat.value}</p>
-                <p className="text-[10px] sm:text-xs text-white/30">{stat.label}</p>
+                <p className="text-[10px] sm:text-xs text-muted-foreground/70">{stat.label}</p>
               </div>
             )
           })}
@@ -142,8 +142,8 @@ export default function HomePage() {
                   <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center mb-4">
                     <Icon className={`w-5 h-5 ${feature.iconColor}`} />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-                  <p className="text-sm text-white/50 leading-relaxed">{feature.description}</p>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
                 </div>
               )
             })}
@@ -156,7 +156,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2 sm:mb-3">Comment ça marche ?</h2>
-            <p className="text-white/30 text-base sm:text-lg">Simple, rapide, efficace</p>
+            <p className="text-muted-foreground/70 text-base sm:text-lg">Simple, rapide, efficace</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
@@ -169,7 +169,7 @@ export default function HomePage() {
                   <span className="text-blue-400 font-bold text-sm">{step.step}</span>
                 </div>
                 <h3 className="text-white font-semibold mb-2">{step.title}</h3>
-                <p className="text-white/30 text-sm leading-relaxed">{step.desc}</p>
+                <p className="text-muted-foreground/70 text-sm leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -204,9 +204,9 @@ export default function HomePage() {
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center">
               <span className="text-xs font-bold text-white">C</span>
             </div>
-            <span className="text-sm text-white/40">Campus Connect © 2026</span>
+            <span className="text-sm text-muted-foreground">Campus Connect © 2026</span>
           </div>
-          <p className="text-sm text-white/30 flex items-center gap-1.5">
+          <p className="text-sm text-muted-foreground/70 flex items-center gap-1.5">
             Fait avec <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" /> pour les étudiants d&apos;Afrique francophone
           </p>
         </div>

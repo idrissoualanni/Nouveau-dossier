@@ -36,7 +36,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
       <div className="px-2 mb-6">
         <h2 className="text-xl font-black text-white uppercase tracking-tight">
           Demandes d'Entraide
-          <span className="ml-3 text-sm text-white/20 font-bold">({requests.length})</span>
+          <span className="ml-3 text-sm text-muted-foreground/50 font-bold">({requests.length})</span>
         </h2>
       </div>
 
@@ -57,11 +57,11 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
               <div className="space-y-1">
                 <h4 className="font-black text-white text-lg">
                   {req.users.full_name} 
-                  <span className="mx-2 text-white/20 font-medium lowercase">souhaite aider sur</span> 
+                  <span className="mx-2 text-muted-foreground/50 font-medium lowercase">souhaite aider sur</span> 
                   <span className="text-blue-400">&quot;{req.projects.title}&quot;</span>
                 </h4>
                 <div className="flex items-center gap-3">
-                   <p className="text-sm text-white/40 font-medium italic">&quot;{req.message}&quot;</p>
+                   <p className="text-sm text-muted-foreground font-medium italic">&quot;{req.message}&quot;</p>
                 </div>
               </div>
             </div>
@@ -69,7 +69,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
             <div className="flex items-center gap-3 bg-background/50 p-2 rounded-2xl border border-white/5">
               <button 
                 onClick={() => onAction(req.id, 'rejected')}
-                className="px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20"
+                className="px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20"
               >
                 Décliner
               </button>
