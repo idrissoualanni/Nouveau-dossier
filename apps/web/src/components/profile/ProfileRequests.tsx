@@ -44,7 +44,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
         {requests.map((req) => (
           <div 
             key={req.id} 
-            className="p-6 rounded-[2.5rem] bg-indigo-500/5 border border-indigo-500/10 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-indigo-500/30 transition-all shadow-xl shadow-indigo-500/5"
+            className="p-6 rounded-[2.5rem] bg-blue-500/5 border border-indigo-500/10 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-indigo-500/30 transition-all shadow-xl shadow-indigo-500/5"
           >
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-black text-white shadow-xl shadow-indigo-500/20 overflow-hidden shrink-0">
@@ -58,7 +58,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
                 <h4 className="font-black text-white text-lg">
                   {req.users.full_name} 
                   <span className="mx-2 text-white/20 font-medium lowercase">souhaite aider sur</span> 
-                  <span className="text-indigo-400">&quot;{req.projects.title}&quot;</span>
+                  <span className="text-blue-400">&quot;{req.projects.title}&quot;</span>
                 </h4>
                 <div className="flex items-center gap-3">
                    <p className="text-sm text-white/40 font-medium italic">&quot;{req.message}&quot;</p>
@@ -66,7 +66,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
               </div>
             </div>
 
-            <div className="flex items-center gap-3 bg-[#020617]/50 p-2 rounded-2xl border border-white/5">
+            <div className="flex items-center gap-3 bg-background/50 p-2 rounded-2xl border border-white/5">
               <button 
                 onClick={() => onAction(req.id, 'rejected')}
                 className="px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/20 hover:text-red-400 hover:bg-red-500/10 transition-all border border-transparent hover:border-red-500/20"
@@ -75,7 +75,7 @@ export default function ProfileRequests({ requests, onAction }: ProfileRequestsP
               </button>
               <button 
                 onClick={() => onAction(req.id, 'accepted')}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-indigo-500 hover:scale-105 transition-all shadow-xl shadow-indigo-600/20"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 hover:scale-105 transition-all shadow-xl shadow-indigo-600/20"
               >
                 Accepter (+20 pts)
               </button>

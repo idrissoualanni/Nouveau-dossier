@@ -17,8 +17,8 @@ const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, gl
   'first_step': { 
     label: 'Premiers Pas', 
     icon: Rocket, 
-    color: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
-    glow: 'bg-indigo-500/20',
+    color: 'text-blue-400 bg-blue-500/10 border-indigo-500/20',
+    glow: 'bg-blue-500/20',
     description: 'A publié son premier contenu sur Campus Connect.'
   },
   'helpful_peer': { 
@@ -73,14 +73,14 @@ const BADGE_CONFIG: Record<string, { label: string, icon: any, color: string, gl
   'streak_master': { 
     label: 'Maître d\'Assiduité', 
     icon: Zap, 
-    color: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
+    color: 'text-blue-400 bg-violet-500/10 border-violet-500/20',
     glow: 'bg-violet-500/20',
     description: 'Engagement quotidien exemplaire pendant plus de 7 jours.'
   },
   'default': { 
     label: 'Succès Débloqué', 
     icon: Award, 
-    color: 'text-slate-400 bg-white/5 border-white/10',
+    color: 'text-white/50 bg-white/5 border-white/10',
     glow: 'bg-white/10',
     description: 'Un accomplissement remarquable au sein de la communauté.'
   }

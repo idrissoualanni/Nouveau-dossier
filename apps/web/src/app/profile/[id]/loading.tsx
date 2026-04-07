@@ -2,7 +2,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export default function ProfileIdLoading() {
   return (
-    <div className="min-h-screen pt-20 pb-24 px-4 max-w-4xl mx-auto">
+    <div className="min-h-screen pt-6 pb-24 px-4 max-w-4xl mx-auto">
       {/* Header skeleton */}
       <div className="flex flex-col sm:flex-row gap-6 mb-8 items-center sm:items-start">
         <Skeleton className="w-24 h-24 rounded-full flex-shrink-0" />

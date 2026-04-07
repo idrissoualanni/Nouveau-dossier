@@ -129,7 +129,7 @@ export default function CompanyProfileClient() {
       {/* Header Statut */}
       <div className="bg-white/[0.03] border border-white/[0.06] rounded-[2.5rem] p-8 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
         {/* Glow */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-600/10 blur-[80px] -z-10" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[80px] -z-10" />
         
         <div className="flex items-center gap-6 text-center md:text-left">
           <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl font-black text-white shadow-xl shadow-indigo-600/20">
@@ -231,7 +231,7 @@ export default function CompanyProfileClient() {
             <button
               disabled={saving}
               type="submit"
-              className="w-full py-4 rounded-2xl bg-indigo-600 text-white font-black uppercase tracking-widest hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-600/20 flex items-center justify-center gap-3 mt-4"
+              className="w-full py-4 rounded-2xl bg-blue-600 text-white font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-xl shadow-indigo-600/20 flex items-center justify-center gap-3 mt-4"
             >
               {saving ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-5 h-5" />}
               {success ? "Profil Enregistré !" : "Sauvegarder les modifications"}
@@ -243,9 +243,9 @@ export default function CompanyProfileClient() {
         <div className="space-y-6">
           <Link 
             href="/recruitment"
-            className="block group p-6 rounded-[2rem] bg-indigo-600/10 border border-indigo-500/20 hover:bg-indigo-600/20 transition-all duration-500 text-center"
+            className="block group p-6 rounded-[2rem] bg-blue-600/10 border border-indigo-500/20 hover:bg-blue-600/20 transition-all duration-500 text-center"
           >
-            <div className="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-600/40">
+            <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-indigo-600/40">
               <Search className="w-7 h-7 text-white" />
             </div>
             <h3 className="text-lg font-bold text-white mb-2">Rechercher des Talents</h3>
@@ -257,7 +257,7 @@ export default function CompanyProfileClient() {
           <div className="p-6 rounded-[2rem] bg-white/[0.03] border border-white/[0.06] space-y-4">
             <h4 className="text-[10px] font-black text-white/20 uppercase tracking-widest text-center">Contact & Support</h4>
             <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">
-              <Mail className="w-4 h-4 text-indigo-400" />
+              <Mail className="w-4 h-4 text-blue-400" />
               <div className="min-w-0">
                 <p className="text-[10px] text-white/40 font-bold uppercase">Support Recruteur</p>
                 <p className="text-xs text-white truncate font-medium">support@campusconnect.com</p>

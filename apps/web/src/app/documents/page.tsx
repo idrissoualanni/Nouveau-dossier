@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function DocumentsPage() {
   return (
-    <main className="min-h-screen pt-20">
+    <main className="min-h-screen pt-6">
       <DocumentBrowser />
     </main>
   )

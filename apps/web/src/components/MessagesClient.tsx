@@ -232,13 +232,13 @@ export default function MessagesClient() {
   const isMobileDetailVisible = !!activeContact
 
   return (
-    <div className="h-screen pt-16 bg-[#020617] flex overflow-hidden max-w-7xl mx-auto">
+    <div className="h-[calc(100vh-var(--topbar-height))] md:h-screen bg-background flex overflow-hidden max-w-7xl mx-auto">
       
       {/* Sidebar: Liste des contacts */}
-      <div className={`w-full md:w-[350px] flex-shrink-0 border-r border-white/5 bg-[#020617] flex flex-col ${isMobileDetailVisible ? 'hidden md:flex' : 'flex'}`}>
+      <div className={`w-full md:w-[350px] flex-shrink-0 border-r border-white/5 bg-background flex flex-col ${isMobileDetailVisible ? 'hidden md:flex' : 'flex'}`}>
         <div className="p-4 border-b border-white/5 bg-white/[0.02]">
           <h2 className="text-xl font-black text-white flex items-center gap-2">
-            <MessageCircle className="text-indigo-400 w-5 h-5" />
+            <MessageCircle className="text-blue-400 w-5 h-5" />
             Discussions
           </h2>
         </div>
@@ -268,7 +268,7 @@ export default function MessagesClient() {
                   key={contact.id}
                   onClick={() => handleSelectContact(contact)}
                   className={`w-full p-3 flex items-center gap-3 rounded-2xl transition-all ${
-                    activeContact?.id === contact.id ? 'bg-indigo-500/10 border border-indigo-500/20' : 'hover:bg-white/5 border border-transparent'
+                    activeContact?.id === contact.id ? 'bg-blue-500/10 border border-blue-500/20' : 'hover:bg-white/5 border border-transparent'
                   }`}
                 >
                   <div className="w-12 h-12 bg-white/5 rounded-full overflow-hidden shrink-0 flex items-center justify-center">
@@ -280,7 +280,7 @@ export default function MessagesClient() {
                   </div>
                   <div className="flex-1 text-left min-w-0">
                     <div className="flex justify-between items-baseline mb-1">
-                      <h4 className={`text-sm font-bold truncate ${activeContact?.id === contact.id ? 'text-indigo-400' : 'text-white'}`}>
+                      <h4 className={`text-sm font-bold truncate ${activeContact?.id === contact.id ? 'text-blue-400' : 'text-white'}`}>
                         {contact.full_name}
                       </h4>
                       {contact.lastMessage && (
@@ -303,7 +303,7 @@ export default function MessagesClient() {
       </div>
 
       {/* Main Chat Area */}
-      <div className={`flex-1 flex flex-col bg-[#020617] relative ${!isMobileDetailVisible ? 'hidden md:flex' : 'flex'}`}>
+      <div className={`flex-1 flex flex-col bg-background relative ${!isMobileDetailVisible ? 'hidden md:flex' : 'flex'}`}>
         {!activeContact ? (
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
              <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-6 ring-8 ring-white/[0.02]">
@@ -323,7 +323,7 @@ export default function MessagesClient() {
                 >
                   <X className="w-5 h-5" />
                 </button>
-                <div className="w-10 h-10 bg-indigo-500/20 rounded-full overflow-hidden flex items-center justify-center text-indigo-300">
+                <div className="w-10 h-10 bg-blue-500/20 rounded-full overflow-hidden flex items-center justify-center text-blue-300">
                   {activeContact.avatar_url ? <img src={activeContact.avatar_url} className="w-full h-full object-cover" loading="lazy" /> : <UserIcon className="w-5 h-5" />}
                 </div>
                 <div>
@@ -346,13 +346,13 @@ export default function MessagesClient() {
                       <div 
                         className={`max-w-[75%] md:max-w-[60%] px-5 py-3 rounded-3xl ${
                           isMe 
-                            ? 'bg-indigo-600 text-white rounded-tr-sm shadow-xl shadow-indigo-600/10' 
+                            ? 'bg-blue-600 text-white rounded-tr-sm shadow-xl shadow-blue-600/10' 
                             : 'bg-white/10 text-white/90 rounded-tl-sm'
                         }`}
                       >
                          <p className="text-[15px] leading-relaxed break-words">{msg.content}</p>
                       </div>
-                      <span className={`text-[10px] text-white/30 mt-1.5 px-2 ${isMe && msg.read && isLast ? 'text-indigo-400 font-bold' : ''}`}>
+                      <span className={`text-[10px] text-white/30 mt-1.5 px-2 ${isMe && msg.read && isLast ? 'text-blue-400 font-bold' : ''}`}>
                          {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                          {isMe && isLast && (msg.read ? ' • Lu' : ' • Envoyé')}
                       </span>
@@ -363,7 +363,7 @@ export default function MessagesClient() {
             </div>
 
             {/* Input Form */}
-            <div className="p-4 md:p-6 bg-gradient-to-t from-[#020617] to-transparent">
+            <div className="p-4 md:p-6 bg-gradient-to-t from-background to-transparent">
                <form onSubmit={handleSendMessage} className="relative flex items-center">
                  <input
                    type="text"
@@ -371,12 +371,12 @@ export default function MessagesClient() {
                    value={newMessage}
                    onChange={e => setNewMessage(e.target.value)}
                    placeholder="Écrire un message..."
-                   className="w-full bg-white/5 border border-white/10 rounded-full pl-6 pr-14 py-4 text-white placeholder-white/30 focus:outline-none focus:border-indigo-500/50 shadow-2xl backdrop-blur-md transition-all"
+                   className="w-full bg-white/5 border border-white/10 rounded-full pl-6 pr-14 py-4 text-white placeholder-white/30 focus:outline-none focus:border-blue-500/50 shadow-2xl backdrop-blur-md transition-all"
                  />
                  <button
                    type="submit"
                    disabled={!newMessage.trim() || sending}
-                   className="absolute right-2 p-2.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-full transition-all disabled:opacity-50 disabled:hover:bg-indigo-500 font-bold shadow-lg shadow-indigo-500/25"
+                   className="absolute right-2 p-2.5 bg-blue-500 hover:bg-blue-400 text-white rounded-full transition-all disabled:opacity-50 disabled:hover:bg-blue-500 font-bold shadow-lg shadow-blue-500/25"
                  >
                    {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5 ml-0.5" />}
                  </button>

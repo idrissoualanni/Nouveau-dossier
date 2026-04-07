@@ -69,7 +69,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
     <div className="group bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 flex flex-col">
       
       {/* Image / Visual Zone */}
-      <div className="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+      <div className="relative aspect-[4/3] bg-white/[0.03] overflow-hidden">
         {product.images && product.images[0] ? (
           <Image
             src={getOptimizedUrl(product.images[0], 'feed')}
@@ -79,7 +79,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           />
         ) : (
           <div className={`w-full h-full flex flex-col items-center justify-center gap-3 ${
-            isService ? 'bg-violet-500/5' : 'bg-slate-900'
+            isService ? 'bg-violet-500/5' : 'bg-white/[0.03]'
           }`}>
             <span className="text-4xl">{emoji}</span>
             <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">
@@ -165,7 +165,7 @@ export default function ProductCard({ product, onBuy }: ProductProps) {
           className="flex items-center gap-2 flex-1 min-w-0 hover:opacity-80 transition-opacity"
         >
           <div className={`w-7 h-7 rounded-full flex items-center justify-center border text-xs ${
-            isService ? 'bg-violet-500/10 border-violet-500/20 text-violet-400' : 'bg-primary/10 border-primary/15 text-primary'
+            isService ? 'bg-violet-500/10 border-violet-500/20 text-blue-400' : 'bg-primary/10 border-primary/15 text-primary'
           }`}>
             {isService ? <Wrench className="w-3.5 h-3.5" /> : <Package className="w-3.5 h-3.5" />}
           </div>

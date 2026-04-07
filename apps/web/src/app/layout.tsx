@@ -2,7 +2,11 @@ import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
-import Navbar from '@/components/Navbar'
+import { AppSidebar } from '@/components/nav/Sidebar'
+import ClientNavWrapper from '@/components/nav/ClientNavWrapper'
+import { SidebarOpenButton } from '@/components/nav/SidebarOpenButton'
+import { SidebarProvider } from '@/components/ui/sidebar'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
@@ -84,9 +88,17 @@ export default function RootLayout({
         <script src="https://meet.jit.si/external_api.js" async></script>
         <CSPostHogProvider>
           <GAPageView />
-          <Navbar />
-          {children}
-          <InstallPWA />
+          <TooltipProvider>
+            <SidebarProvider>
+              <AppSidebar />
+              <ClientNavWrapper />
+              <SidebarOpenButton />
+              <main className="flex-1 min-h-screen pt-[var(--topbar-height)] pb-[var(--bottom-nav-height)] md:pt-0 md:pb-0 w-full">
+                {children}
+              </main>
+              <InstallPWA />
+            </SidebarProvider>
+          </TooltipProvider>
         </CSPostHogProvider>
       </body>
     </html>

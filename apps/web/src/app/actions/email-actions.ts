@@ -2,7 +2,12 @@
 
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Si la clé n'est pas configurée, les emails échouent silencieusement
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
+
+// Adresse expéditeur — changer pour votre domaine vérifié sur resend.com/domains
+// Exemple : 'Campus Connect <noreply@votre-domaine.com>'
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? 'Campus Connect <onboarding@resend.dev>'
 
 interface SendEmailProps {
   to: string
@@ -11,23 +16,29 @@ interface SendEmailProps {
 }
 
 export async function sendEmail({ to, subject, html }: SendEmailProps) {
+  if (!resend) {
+    console.warn('[Email] RESEND_API_KEY non configurée — email ignoré')
+    return { success: false, error: 'Email service not configured' }
+  }
+
   try {
     const { data, error } = await resend.emails.send({
-      from: 'CampusConnect <onboarding@resend.dev>',
+      from: FROM_EMAIL,
       to: [to],
-      subject: subject,
-      html: html,
+      subject,
+      html,
     })
 
     if (error) {
-      console.error('Resend Error:', error)
+      // Ne pas faire crasher l'app si Resend échoue (quota, domaine non vérifié…)
+      console.warn('[Email] Resend error (non-bloquant):', error)
       return { success: false, error }
     }
 
     return { success: true, data }
-  } catch (error) {
-    console.error('Email Action Error:', error)
-    return { success: false, error }
+  } catch (err) {
+    console.warn('[Email] Erreur inattendue (non-bloquant):', err)
+    return { success: false, error: err }
   }
 }
 
@@ -47,7 +58,7 @@ export async function notifyNewMessage(receiverEmail: string, senderName: string
           "${messageContent}"
         </blockquote>
         <p style="margin-top: 20px;">
-          <a href="https://campusconnect-beta.vercel.app/messages" style="background: #6366f1; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+          <a href="https://campus-connect-web-psi.vercel.app/messages" style="background: #6366f1; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
             Répondre sur le Campus
           </a>
         </p>
@@ -78,7 +89,7 @@ export async function notifyApplicationUpdate(studentEmail: string, companyName:
           ${isAccepted ? "Félicitations ! L'entreprise va prendre contact avec vous très prochainement pour la suite du processus." : "Nous vous remercions de l'intérêt porté à cette offre. Ne vous découragez pas, d'autres opportunités vous attendent sur CampusConnect !"}
         </p>
         <p style="margin-top: 20px;">
-          <a href="https://campusconnect-beta.vercel.app/careers" style="background: #6366f1; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+          <a href="https://campus-connect-web-psi.vercel.app/careers" style="background: #6366f1; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
             Voir mes candidatures
           </a>
         </p>

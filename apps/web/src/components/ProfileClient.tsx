@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, Sparkles, ShieldAlert, Calendar, Layout, UserCircle, ArrowLeft } from 'lucide-react'
+import { Loader2, ShieldAlert, Calendar, UserCircle, ArrowLeft } from 'lucide-react'
 import dynamic from 'next/dynamic'
 
 // Components
@@ -43,7 +43,6 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
     isFollowing,
     followersCount,
     followLoading,
-    avatarUploading,
     handleFollow,
     handleSave,
     handleAvatarUpload,
@@ -59,7 +58,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#020617] pt-16 sm:pt-28 pb-24 relative overflow-hidden">
+      <div className="min-h-screen bg-background pt-6 pb-6 relative overflow-hidden">
         {/* Background Elements */}
         <div className="fixed inset-0 -z-10 pointer-events-none">
           <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[140px]" />
@@ -68,14 +67,14 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Banner Skeleton */}
           <div className="relative h-[250px] sm:h-[350px] rounded-[2.5rem] bg-white/[0.03] border border-white/5 animate-pulse overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-t from-[#020617] to-transparent opacity-60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60" />
           </div>
 
           <div className="max-w-5xl mx-auto px-6 sm:px-12 -mt-24 relative">
             <div className="flex flex-col lg:flex-row gap-8 items-end lg:items-center">
               {/* Avatar Skeleton */}
-              <div className="p-1.5 rounded-[3rem] bg-[#020617] border border-white/5 inline-block shadow-2xl relative z-10 animate-pulse">
-                <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-[2.8rem] bg-white/5 border-[4px] border-[#020617] flex items-center justify-center">
+              <div className="p-1.5 rounded-[3rem] bg-background border border-white/5 inline-block shadow-2xl relative z-10 animate-pulse">
+                <div className="w-28 h-28 sm:w-40 sm:h-40 rounded-[2.8rem] bg-white/5 border-[4px] border-background flex items-center justify-center">
                   <UserCircle className="w-12 h-12 text-white/5" />
                 </div>
               </div>
@@ -106,7 +105,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-[#020617] flex items-center justify-center p-6 animate-blur-in">
+      <div className="min-h-screen bg-background flex items-center justify-center p-6 animate-blur-in">
         <div className="text-center space-y-12 max-w-sm">
           <div className="relative mx-auto w-32 h-32">
             <div className="absolute inset-0 bg-red-500/20 blur-3xl animate-pulse" />
@@ -135,36 +134,36 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
   }
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-12 sm:pt-20 pb-32 md:pb-24 relative overflow-hidden selection:bg-primary/40 selection:text-white animate-blur-in">
-      {/* High-Fidelity Background Elements */}
+    <div className="min-h-screen bg-background pb-12 relative overflow-hidden selection:bg-primary/40 selection:text-white animate-blur-in">
+      {/* Background Elements */}
       <div className="fixed inset-0 -z-10 pointer-events-none">
         <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[140px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-indigo-600/5 blur-[160px]" />
-        <div className="absolute top-[50%] right-[10%] w-[20%] h-[20%] rounded-full bg-violet-600/5 blur-[120px]" />
-        {/* Subtle grid pattern overlay */}
+        <div className="absolute bottom-[-10%] right-[-5%] w-[50%] h-[50%] rounded-full bg-blue-600/5 blur-[160px]" />
+        <div className="absolute top-[50%] right-[10%] w-[20%] h-[20%] rounded-full bg-blue-600/5 blur-[120px]" />
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-repeat opacity-[0.02]" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Modern Header Section */}
-        <ProfileHeader 
-          profile={profile}
-          isOwner={isOwner}
-          isFollowing={isFollowing}
-          followLoading={followLoading}
-          followersCount={followersCount}
-          onFollow={handleFollow}
-          onEdit={() => setIsEditing(true)}
-          onAvatarUpload={handleAvatarUpload}
-          onBannerUpload={handleBannerUpload}
-        />
+      {/* Full-width header (no horizontal padding — banner goes edge to edge) */}
+      <ProfileHeader
+        profile={profile}
+        isOwner={isOwner}
+        isFollowing={isFollowing}
+        followLoading={followLoading}
+        followersCount={followersCount}
+        onFollow={handleFollow}
+        onEdit={() => setIsEditing(true)}
+        onAvatarUpload={handleAvatarUpload}
+        onBannerUpload={handleBannerUpload}
+      />
 
-        {/* Badges Section Integration */}
+      {/* Constrained content area */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+
+        {/* Badges */}
         <ProfileBadges badges={badges} userName={profile.full_name} />
 
-        {/* Action Tabs with Layout Transitions */}
-        <ProfileTabs 
+        {/* Sticky tabs */}
+        <ProfileTabs
           activeTab={activeTab}
           onTabChange={setActiveTab}
           isOwner={isOwner}
@@ -177,16 +176,7 @@ export default function ProfileClient({ targetUserId }: { targetUserId?: string 
           }}
         />
 
-        {/* Integrated Bio Section could also live here but it's now inside Header for better cohesion.
-            We use this area for the main categorical content. */}
-        
-        <div className="mt-2 text-center sm:text-left mb-10 px-4">
-           <div className="flex items-center gap-2 text-[10px] font-black text-white/10 uppercase tracking-[0.4em]">
-              <Layout className="w-3.5 h-3.5" /> Contenu Actif
-           </div>
-        </div>
-
-        {/* Content Area with Premium Fluid Transitions */}
+        {/* Tab content */}
         <div className="relative min-h-[400px]">
           <div key={activeTab} className="animate-slide-up">
             {activeTab === 'projects' && (

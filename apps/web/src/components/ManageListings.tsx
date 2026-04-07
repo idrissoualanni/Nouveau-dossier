@@ -141,7 +141,7 @@ export default function ManageListings() {
               {/* Background Glow */}
               <div className={`absolute top-0 right-0 w-32 h-32 blur-[60px] -z-10 transition-opacity opacity-0 group-hover:opacity-20 ${p.status === 'sold' ? 'bg-emerald-600' : 'bg-primary'}`} />
               
-              <div className="relative w-32 h-32 rounded-[1.5rem] overflow-hidden bg-slate-900 flex-shrink-0 shadow-2xl">
+              <div className="relative w-32 h-32 rounded-[1.5rem] overflow-hidden bg-white/[0.03] flex-shrink-0 shadow-2xl">
                 {p.images && p.images[0] ? (
                   <Image src={p.images[0]} alt={p.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                 ) : (
@@ -224,7 +224,7 @@ export default function ManageListings() {
       )}
 
       {/* Insight Section */}
-      <div className="mt-16 p-8 rounded-[2.5rem] bg-gradient-to-br from-indigo-600/20 to-purple-600/10 border border-white/10 relative overflow-hidden">
+      <div className="mt-16 p-8 rounded-[2.5rem] bg-gradient-to-br from-blue-600/20 to-purple-600/10 border border-white/10 relative overflow-hidden">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
           <div className="max-w-md text-center md:text-left">
             <h3 className="text-2xl font-bold text-white mb-2 italic">Deviens une star du campus !</h3>

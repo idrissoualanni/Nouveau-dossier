@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function CalendarPage() {
   return (
-    <main className="min-h-screen pt-24 pb-12">
+    <main className="min-h-screen pt-6 pb-12">
       <CalendarClient />
     </main>
   )

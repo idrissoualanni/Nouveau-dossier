@@ -161,7 +161,7 @@ export default function ProfileDocuments({
           />
           
           <div 
-             className="bg-[#020617] border border-white/10 rounded-[3.5rem] w-full max-w-xl shadow-2xl relative overflow-hidden z-10 flex flex-col max-h-[90vh] animate-slide-up"
+             className="bg-background border border-white/10 rounded-[3.5rem] w-full max-w-xl shadow-2xl relative overflow-hidden z-10 flex flex-col max-h-[90vh] animate-slide-up"
           >
             {/* Modal Background Decor */}
             <div className="absolute -top-32 -right-32 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />

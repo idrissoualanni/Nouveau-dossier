@@ -98,7 +98,7 @@ export default function ProfileEditModal({
             initial={{ opacity: 0, scale: 0.98, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 10 }}
-            className="bg-slate-900 border border-white/10 rounded-2xl w-full max-w-xl max-h-[85vh] overflow-hidden shadow-2xl relative z-10"
+            className="bg-white/[0.03] border border-white/10 rounded-2xl w-full max-w-xl max-h-[85vh] overflow-hidden shadow-2xl relative z-10"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
               <h2 className="text-sm font-black text-white uppercase tracking-widest italic">Modifier Profil</h2>
@@ -230,7 +230,7 @@ export default function ProfileEditModal({
               </section>
             </div>
 
-            <div className="p-5 bg-slate-900 border-t border-white/5 flex gap-3">
+            <div className="p-5 bg-white/[0.03] border-t border-white/5 flex gap-3">
               <button
                 onClick={handleSave}
                 disabled={isSaving}

@@ -59,7 +59,7 @@ export default function CorrectionClient() {
       <div className="grid md:grid-cols-5 gap-8">
         {/* Input Section */}
         <div className="md:col-span-3 space-y-6">
-          <div className="p-6 rounded-[2.5rem] bg-slate-900/50 border border-white/5 shadow-2xl backdrop-blur-sm">
+          <div className="p-6 rounded-[2.5rem] bg-white/[0.03] border border-white/5 shadow-2xl backdrop-blur-sm">
             <label className="block text-[10px] font-black uppercase tracking-widest text-white/30 mb-4 px-2">Sujet / Consigne</label>
             <input 
               type="text"
@@ -120,7 +120,7 @@ export default function CorrectionClient() {
               </div>
 
               {/* Strengths */}
-              <div className="p-6 rounded-[2.5rem] bg-slate-900/50 border border-white/5">
+              <div className="p-6 rounded-[2.5rem] bg-white/[0.03] border border-white/5">
                 <div className="flex items-center gap-3 mb-4">
                   <TrendingUp className="w-5 h-5 text-emerald-400" />
                   <h3 className="text-sm font-bold text-white">Points Forts</h3>
@@ -136,7 +136,7 @@ export default function CorrectionClient() {
               </div>
 
               {/* Improvements */}
-              <div className="p-6 rounded-[2.5rem] bg-slate-900/50 border border-white/5">
+              <div className="p-6 rounded-[2.5rem] bg-white/[0.03] border border-white/5">
                 <div className="flex items-center gap-3 mb-4">
                   <AlertCircle className="w-5 h-5 text-amber-400" />
                   <h3 className="text-sm font-bold text-white">Axes d'Amélioration</h3>

@@ -105,8 +105,8 @@ export default function CreateClubForm() {
 
       <div className="bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 shadow-2xl">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 flex items-center justify-center">
-            <Users className="w-6 h-6 text-indigo-400" />
+          <div className="w-12 h-12 rounded-2xl bg-blue-600/20 flex items-center justify-center">
+            <Users className="w-6 h-6 text-blue-400" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-white">Créer un Club</h1>
@@ -119,7 +119,7 @@ export default function CreateClubForm() {
           <div className="space-y-4">
             <label className="text-sm font-bold text-white/60 uppercase tracking-widest">Logo du Club</label>
             <div className="flex items-center gap-6">
-              <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-slate-900 border border-white/10 group">
+              <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 group">
                 {preview ? (
                   <Image src={preview} alt="Logo Preview" fill className="object-cover" />
                 ) : (
@@ -198,7 +198,7 @@ export default function CreateClubForm() {
                 checked={formData.allow_events}
                 onChange={(e) => setFormData({...formData, allow_events: e.target.checked})}
               />
-              <div className="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary shadow-lg border border-white/5"></div>
+              <div className="w-11 h-6 bg-white/[0.05] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary shadow-lg border border-white/5"></div>
             </label>
           </div>
 
@@ -211,7 +211,7 @@ export default function CreateClubForm() {
           <button
             disabled={loading}
             type="submit"
-            className="w-full py-5 rounded-2xl bg-indigo-600 text-white font-black uppercase tracking-widest hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-600/20 flex items-center justify-center gap-3"
+            className="w-full py-5 rounded-2xl bg-blue-600 text-white font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-xl shadow-indigo-600/20 flex items-center justify-center gap-3"
           >
             {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : 'Créer mon club'}
           </button>

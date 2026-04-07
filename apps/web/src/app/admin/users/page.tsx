@@ -65,7 +65,7 @@ export default function AdminUsersPage() {
 
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
           <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
@@ -130,10 +130,10 @@ export default function AdminUsersPage() {
                           onChange={(e) => updateRole(user.id, e.target.value)}
                           className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-white/60 uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
                         >
-                          <option value="student" className="bg-slate-900">Étudiant</option>
-                          <option value="club_admin" className="bg-slate-900">Resp. Club</option>
-                          <option value="company" className="bg-slate-900">Entreprise</option>
-                          <option value="admin" className="bg-slate-900">Admin</option>
+                          <option value="student" className="bg-white/[0.03]">Étudiant</option>
+                          <option value="club_admin" className="bg-white/[0.03]">Resp. Club</option>
+                          <option value="company" className="bg-white/[0.03]">Entreprise</option>
+                          <option value="admin" className="bg-white/[0.03]">Admin</option>
                         </select>
                       </td>
                       <td className="p-6">

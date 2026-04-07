@@ -72,7 +72,7 @@ export default function FeedClient() {
   }
 
   return (
-    <div className="min-h-screen pt-16 sm:pt-24 pb-24 md:pb-12 px-3 sm:px-4 md:px-6">
+    <div className="min-h-screen pt-4 pb-6 px-3 sm:px-4 md:px-6">
       <div className="max-w-[1600px] mx-auto">
 
         {/* Header */}

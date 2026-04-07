@@ -40,7 +40,7 @@ export default function PaymentSimulation({ product, onClose, onSuccess }: Payme
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px] bg-slate-900 border-white/10 text-white rounded-[2.5rem]">
+      <DialogContent className="sm:max-w-[425px] bg-white/[0.03] border-white/10 text-white rounded-[2.5rem]">
         <DialogHeader className="p-4 pb-0 items-start">
           <DialogTitle className="text-xl font-bold">Finaliser l&apos;achat</DialogTitle>
         </DialogHeader>

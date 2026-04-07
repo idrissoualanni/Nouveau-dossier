@@ -7,7 +7,7 @@ import AdminGuard from '@/components/AdminGuard'
 export default function AdminProjectsPage() {
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <Link href="/admin" className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />

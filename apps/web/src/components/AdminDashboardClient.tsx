@@ -137,7 +137,7 @@ export default function AdminDashboardClient() {
                   
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 shadow-lg transition-transform group-hover:scale-110 duration-300 ${
                     card.color === 'blue' ? 'bg-primary/10 text-primary shadow-primary/5' :
-                    card.color === 'indigo' ? 'bg-indigo-600/10 text-indigo-400 shadow-indigo-600/5' :
+                    card.color === 'indigo' ? 'bg-blue-600/10 text-blue-400 shadow-indigo-600/5' :
                     card.color === 'emerald' ? 'bg-emerald-600/10 text-emerald-400 shadow-emerald-600/5' :
                     card.color === 'amber' ? 'bg-amber-600/10 text-amber-400 shadow-amber-600/5' :
                     'bg-red-600/10 text-red-400 shadow-red-600/5'
@@ -195,13 +195,13 @@ export default function AdminDashboardClient() {
               </div>
            </Link>
 
-           <Link href="/admin/companies" className="flex items-center gap-4 p-5 rounded-3xl bg-indigo-600/10 border border-indigo-500/20 hover:bg-indigo-600/20 transition-all group">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-white">
+           <Link href="/admin/companies" className="flex items-center gap-4 p-5 rounded-3xl bg-blue-600/10 border border-indigo-500/20 hover:bg-blue-600/20 transition-all group">
+              <div className="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div className="flex-1">
                 <div className="text-sm font-bold text-white">Vérifier Entreprises</div>
-                <div className="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">Action requise</div>
+                <div className="text-[10px] text-blue-400 font-bold uppercase tracking-widest">Action requise</div>
               </div>
            </Link>
 

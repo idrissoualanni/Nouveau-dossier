@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { 
-  Users, CheckCircle2, XCircle, Loader2, 
-  ShieldCheck, UserMinus, ArrowLeft, Calendar,
-  Bell, Settings
+import {
+  Users, CheckCircle2, XCircle, Loader2, ShieldCheck,
+  UserMinus, ArrowLeft, Bell, Settings, Edit3, Save,
+  X, Megaphone, BarChart2, AlertCircle
 } from 'lucide-react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { cn } from '@/lib/utils'
 
 interface Member {
   id: string
@@ -23,14 +24,39 @@ interface Member {
   }
 }
 
+interface Club {
+  id: string
+  name: string
+  university: string | null
+  description: string | null
+  avatar_url: string | null
+  status: string
+  created_by: string
+}
+
 export default function ManageClubDashboard() {
   const { id: clubId } = useParams()
   const router = useRouter()
-  const [club, setClub] = useState<any>(null)
+  const [club, setClub] = useState<Club | null>(null)
   const [members, setMembers] = useState<Member[]>([])
   const [loading, setLoading] = useState(true)
   const [processing, setProcessing] = useState<string | null>(null)
-  
+
+  // Edit club info
+  const [editMode, setEditMode] = useState(false)
+  const [editName, setEditName] = useState('')
+  const [editDesc, setEditDesc] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  // Post announcement
+  const [showAnnounce, setShowAnnounce] = useState(false)
+  const [announceTitle, setAnnounceTitle] = useState('')
+  const [announceContent, setAnnounceContent] = useState('')
+  const [posting, setPosting] = useState(false)
+
+  // Active tab
+  const [tab, setTab] = useState<'members' | 'announcements'>('members')
+
   const supabase = createClient()
 
   useEffect(() => {
@@ -42,12 +68,8 @@ export default function ManageClubDashboard() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
-    // 1. Fetch club and verify ownership
     const { data: clubData } = await supabase
-      .from('clubs')
-      .select('*')
-      .eq('id', clubId)
-      .single()
+      .from('clubs').select('*').eq('id', clubId).single()
 
     if (!clubData || clubData.created_by !== user.id) {
       toast.error("Accès non autorisé")
@@ -55,48 +77,35 @@ export default function ManageClubDashboard() {
       return
     }
     setClub(clubData)
+    setEditName(clubData.name)
+    setEditDesc(clubData.description ?? '')
 
-    // 2. Fetch members
     const { data: membersData } = await supabase
       .from('club_members')
-      .select(`
-        *,
-        users!club_members_user_id_fkey(full_name, avatar_url, university, email)
-      `)
+      .select('*, users!club_members_user_id_fkey(full_name, avatar_url, university, email)')
       .eq('club_id', clubId)
-    
+
     setMembers(membersData as any || [])
     setLoading(false)
   }
 
   const handleUpdateStatus = async (memberId: string, newStatus: string, userId: string) => {
     setProcessing(memberId)
-    
     if (newStatus === 'rejected') {
-      const { error } = await supabase
-        .from('club_members')
-        .delete()
-        .eq('id', memberId)
-      
+      const { error } = await supabase.from('club_members').delete().eq('id', memberId)
       if (!error) {
         setMembers(prev => prev.filter(m => m.id !== memberId))
         toast.info("Demande refusée")
       }
     } else {
-      const { error } = await supabase
-        .from('club_members')
-        .update({ status: newStatus })
-        .eq('id', memberId)
-
+      const { error } = await supabase.from('club_members').update({ status: newStatus }).eq('id', memberId)
       if (!error) {
         setMembers(prev => prev.map(m => m.id === memberId ? { ...m, status: newStatus as any } : m))
         toast.success("Membre approuvé !")
-        
-        // Notify student
         await supabase.from('notifications').insert({
           user_id: userId,
-          title: `Bienvenue dans ${club.name} !`,
-          content: `Votre demande d'adhésion a été acceptée par le responsable.`,
+          title: `Bienvenue dans ${club?.name} !`,
+          content: `Votre demande d'adhésion a été acceptée.`,
           type: 'success',
           link: `/clubs/${clubId}`
         })
@@ -105,9 +114,74 @@ export default function ManageClubDashboard() {
     setProcessing(null)
   }
 
+  const handleRemoveMember = async (memberId: string) => {
+    if (!confirm("Retirer ce membre du club ?")) return
+    const { error } = await supabase.from('club_members').delete().eq('id', memberId)
+    if (!error) {
+      setMembers(prev => prev.filter(m => m.id !== memberId))
+      toast.info("Membre retiré")
+    }
+  }
+
+  const handleSaveInfo = async () => {
+    if (!editName.trim()) return
+    setSaving(true)
+    const { error } = await supabase.from('clubs')
+      .update({ name: editName.trim(), description: editDesc.trim() })
+      .eq('id', clubId)
+    if (!error) {
+      setClub(prev => prev ? { ...prev, name: editName.trim(), description: editDesc.trim() } : prev)
+      toast.success("Informations mises à jour")
+      setEditMode(false)
+    } else {
+      toast.error("Erreur lors de la sauvegarde")
+    }
+    setSaving(false)
+  }
+
+  const handlePostAnnouncement = async () => {
+    if (!announceTitle.trim() || !announceContent.trim()) {
+      toast.error("Titre et contenu requis")
+      return
+    }
+    setPosting(true)
+    const { data: { user } } = await supabase.auth.getUser()
+
+    // Insert post
+    const { error } = await supabase.from('club_posts').insert({
+      club_id: clubId,
+      title: announceTitle.trim(),
+      body: announceContent.trim(),
+      type: 'news',
+    })
+
+    if (!error) {
+      // Notify all active members
+      const activeMembers = members.filter(m => m.status === 'active')
+      if (activeMembers.length > 0) {
+        await supabase.from('notifications').insert(
+          activeMembers.map(m => ({
+            user_id: m.user_id,
+            title: `${club?.name} — ${announceTitle.trim()}`,
+            content: announceContent.trim().slice(0, 120),
+            type: 'info',
+            link: `/clubs/${clubId}`
+          }))
+        )
+      }
+      toast.success(`Annonce publiée (${activeMembers.length} membres notifiés)`)
+      setAnnounceTitle('')
+      setAnnounceContent('')
+      setShowAnnounce(false)
+    } else {
+      toast.error("Erreur lors de la publication")
+    }
+    setPosting(false)
+  }
+
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-[#020617]">
-      <Loader2 className="w-10 h-10 text-primary animate-spin" />
+    <div className="flex items-center justify-center min-h-[60vh]">
+      <Loader2 className="w-8 h-8 text-blue-400 animate-spin" />
     </div>
   )
 
@@ -115,179 +189,303 @@ export default function ManageClubDashboard() {
   const activeMembers = members.filter(m => m.status === 'active')
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-24 pb-20 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* Header Navigation */}
-        <Link 
-          href={`/clubs/${clubId}`}
-          className="inline-flex items-center gap-2 text-slate-400 hover:text-white mb-8 transition-colors group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Retour au profil du club
-        </Link>
+    <div className="max-w-5xl mx-auto px-4 py-8">
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
-          <div>
-            <h1 className="text-4xl font-black text-white tracking-tight mb-2">
-              Gestion du <span className="text-primary italic">Club</span>
-            </h1>
-            <p className="text-slate-500 font-medium">{club?.name} • Espace Responsable</p>
+      {/* Back link */}
+      <Link
+        href={`/clubs/${clubId}`}
+        className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-6 transition-colors group"
+      >
+        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+        Retour au club
+      </Link>
+
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 rounded-xl bg-blue-600/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            {club?.avatar_url
+              ? <img src={club.avatar_url} alt={club.name} className="w-full h-full object-cover" />
+              : <span className="text-blue-400 font-black text-xl">{club?.name?.[0]}</span>
+            }
           </div>
-          
-          <div className="flex gap-3">
-             <button className="p-3 rounded-2xl bg-white/5 text-slate-400 hover:text-white border border-white/5 transition-all">
-                <Settings className="w-5 h-5" />
-             </button>
-             <button className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-white/5 text-white font-bold border border-white/10 hover:bg-white/10 transition-all">
-                <Bell className="w-5 h-5 text-amber-400" />
-                Diffuser une annonce
-             </button>
+          <div>
+            <h1 className="text-xl font-black text-white">{club?.name}</h1>
+            <div className="flex items-center gap-2 mt-1">
+              <span className={cn(
+                'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border',
+                club?.status === 'active'
+                  ? 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20'
+                  : club?.status === 'pending'
+                  ? 'text-amber-400 bg-amber-400/10 border-amber-400/20'
+                  : 'text-red-400 bg-red-400/10 border-red-400/20'
+              )}>
+                {club?.status === 'active' ? 'Actif' : club?.status === 'pending' ? 'En attente' : 'Suspendu'}
+              </span>
+              <span className="text-white/25 text-xs">Espace Responsable</span>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Main Column */}
-          <div className="lg:col-span-8 space-y-8">
-            
-            {/* Pending Approvals */}
+        <button
+          onClick={() => setShowAnnounce(true)}
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors self-start"
+        >
+          <Megaphone className="w-4 h-4" />
+          Publier une annonce
+        </button>
+      </div>
+
+      {/* Stats row */}
+      <div className="grid grid-cols-3 gap-3 mb-8">
+        {[
+          { label: 'Membres actifs',  value: activeMembers.length,  color: 'text-white' },
+          { label: 'En attente',      value: pendingMembers.length, color: pendingMembers.length > 0 ? 'text-amber-400' : 'text-white' },
+          { label: 'Total',           value: members.length,         color: 'text-blue-400' },
+        ].map(s => (
+          <div key={s.label} className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] text-center">
+            <p className={cn('text-2xl font-black', s.color)}>{s.value}</p>
+            <p className="text-[11px] text-white/30 mt-0.5 font-medium">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Tabs */}
+      <div className="flex gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.06] mb-6 w-fit">
+        {(['members', 'announcements'] as const).map(t => (
+          <button
+            key={t}
+            onClick={() => setTab(t)}
+            className={cn(
+              'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all',
+              tab === t ? 'bg-blue-600 text-white' : 'text-white/40 hover:text-white'
+            )}
+          >
+            {t === 'members' ? `Membres ${members.length > 0 ? `(${members.length})` : ''}` : 'Annonces'}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'members' && (
+        <div className="space-y-6">
+
+          {/* Pending */}
+          {pendingMembers.length > 0 && (
             <section>
-              <h2 className="text-sm font-black uppercase tracking-widest text-amber-500 mb-6 flex items-center gap-2">
-                <Users className="w-4 h-4" />
+              <h2 className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3 flex items-center gap-2">
+                <AlertCircle className="w-3.5 h-3.5" />
                 Demandes en attente ({pendingMembers.length})
               </h2>
-              
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {pendingMembers.map(member => (
-                  <div 
-                    key={member.id} 
-                    className="bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center text-xl font-black text-slate-500">
-                        {member.users.avatar_url ? (
-                          <img src={member.users.avatar_url} className="w-full h-full object-cover" />
-                        ) : member.users.full_name?.charAt(0)}
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-white text-lg">{member.users.full_name}</h4>
-                        <p className="text-sm text-slate-500 font-medium">{member.users.university}</p>
-                      </div>
+                  <div key={member.id} className="flex items-center gap-3 p-3 rounded-xl bg-amber-400/5 border border-amber-400/10">
+                    <div className="w-9 h-9 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                      {member.users.avatar_url
+                        ? <img src={member.users.avatar_url} alt="" className="w-full h-full object-cover" />
+                        : <span className="text-white/50 text-xs font-bold">{member.users.full_name?.[0]}</span>
+                      }
                     </div>
-
-                    <div className="flex items-center gap-3">
-                      <button 
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-white text-sm truncate">{member.users.full_name}</p>
+                      <p className="text-white/35 text-xs truncate">{member.users.university}</p>
+                    </div>
+                    <div className="flex gap-2 flex-shrink-0">
+                      <button
                         onClick={() => handleUpdateStatus(member.id, 'active', member.user_id)}
                         disabled={!!processing}
-                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-emerald-600/10 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/20 px-6 py-3 rounded-xl font-bold transition-all disabled:opacity-50"
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-white border border-emerald-500/20 text-xs font-semibold transition-all disabled:opacity-50"
                       >
-                        {processing === member.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
+                        {processing === member.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                         Approuver
                       </button>
-                      <button 
+                      <button
                         onClick={() => handleUpdateStatus(member.id, 'rejected', member.user_id)}
                         disabled={!!processing}
-                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/20 px-6 py-3 rounded-xl font-bold transition-all disabled:opacity-50"
+                        className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/20 transition-all disabled:opacity-50"
                       >
-                         <XCircle className="w-4 h-4" />
-                         Refuser
+                        <XCircle className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
                 ))}
-                
-                {pendingMembers.length === 0 && (
-                  <div className="py-12 text-center bg-white/[0.01] border border-dashed border-white/5 rounded-[2.5rem]">
-                    <p className="text-slate-600 font-medium">Aucune nouvelle demande d'adhésion.</p>
-                  </div>
-                )}
               </div>
             </section>
+          )}
 
-            {/* Active Members */}
-            <section>
-              <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 mb-6">
-                Membres actifs ({activeMembers.length})
-              </h2>
-              <div className="bg-slate-900/40 rounded-[2.5rem] border border-white/5 overflow-hidden">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="border-b border-white/5">
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-slate-600">Étudiant</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-slate-600">Rôle</th>
-                      <th className="px-8 py-4 text-xs font-black uppercase tracking-widest text-slate-600">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5">
-                    {activeMembers.map(member => (
-                      <tr key={member.id} className="group hover:bg-white/[0.02] transition-colors">
-                        <td className="px-8 py-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-slate-800 overflow-hidden flex items-center justify-center text-[10px] text-slate-500">
-                              {member.users.avatar_url ? <img src={member.users.avatar_url} /> : member.users.full_name?.charAt(0)}
-                            </div>
-                            <span className="text-sm font-bold text-white/80">{member.users.full_name}</span>
-                          </div>
-                        </td>
-                        <td className="px-8 py-4">
-                           <span className="inline-flex px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-slate-500 font-black uppercase tracking-wider">Membre</span>
-                        </td>
-                        <td className="px-8 py-4">
-                           <button className="text-red-500/40 hover:text-red-500 transition-colors">
-                              <UserMinus className="w-4 h-4" />
-                           </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+          {/* Active members */}
+          <section>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-3">
+              Membres actifs ({activeMembers.length})
+            </h2>
+            {activeMembers.length === 0 ? (
+              <div className="py-10 text-center border border-dashed border-white/[0.06] rounded-xl">
+                <Users className="w-6 h-6 text-white/20 mx-auto mb-2" />
+                <p className="text-white/30 text-sm">Aucun membre actif pour l'instant.</p>
               </div>
-            </section>
+            ) : (
+              <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+                {activeMembers.map((member, i) => (
+                  <div key={member.id} className={cn(
+                    'flex items-center gap-3 px-4 py-3 hover:bg-white/[0.03] transition-colors',
+                    i > 0 && 'border-t border-white/[0.04]'
+                  )}>
+                    <div className="w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                      {member.users.avatar_url
+                        ? <img src={member.users.avatar_url} alt="" className="w-full h-full object-cover" />
+                        : <span className="text-white/40 text-xs font-bold">{member.users.full_name?.[0]}</span>
+                      }
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-white truncate">{member.users.full_name}</p>
+                      <p className="text-xs text-white/30 truncate">{member.users.university}</p>
+                    </div>
+                    <span className="text-[10px] font-bold text-white/20 uppercase tracking-wider bg-white/[0.04] px-2 py-0.5 rounded-md">
+                      Membre
+                    </span>
+                    <button
+                      onClick={() => handleRemoveMember(member.id)}
+                      className="p-1.5 text-white/20 hover:text-red-400 transition-colors ml-2"
+                      title="Retirer"
+                    >
+                      <UserMinus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+
+      {tab === 'announcements' && (
+        <div>
+          {/* Edit club info */}
+          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] mb-4">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-semibold text-white">Informations du club</h3>
+              {editMode ? (
+                <div className="flex gap-2">
+                  <button onClick={() => setEditMode(false)} className="p-1.5 text-white/40 hover:text-white transition-colors">
+                    <X className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleSaveInfo}
+                    disabled={saving}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                  >
+                    {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                    Sauvegarder
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setEditMode(true)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.06] text-xs font-semibold transition-colors"
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                  Modifier
+                </button>
+              )}
+            </div>
+            {editMode ? (
+              <div className="space-y-3">
+                <div>
+                  <label className="text-xs text-white/40 mb-1 block">Nom du club</label>
+                  <input
+                    value={editName}
+                    onChange={e => setEditName(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-blue-500 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-white/40 mb-1 block">Description</label>
+                  <textarea
+                    value={editDesc}
+                    onChange={e => setEditDesc(e.target.value)}
+                    rows={3}
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm resize-none focus:outline-none focus:border-blue-500 transition-colors"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div>
+                <p className="text-white/60 text-sm">{club?.description || <span className="text-white/25 italic">Aucune description</span>}</p>
+              </div>
+            )}
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-4 space-y-6">
-             <div className="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-[2.5rem] p-8 text-white relative overflow-hidden shadow-2xl">
-                <div className="absolute top-0 right-0 p-8 opacity-10">
-                   <ShieldCheck className="w-24 h-24" />
-                </div>
-                <h3 className="text-xl font-black mb-4 flex items-center gap-2">
-                   <ShieldCheck className="w-6 h-6" />
-                   Droits Responsable
-                </h3>
-                <p className="text-indigo-100/70 text-sm leading-relaxed mb-6">
-                   Vous avez le contrôle total sur les adhésions, les événements et les annonces de ce club. 
-                </p>
-                <div className="space-y-3">
-                   <div className="flex items-center gap-3 text-xs bg-black/10 p-3 rounded-2xl">
-                      <Calendar className="w-4 h-4 shrink-0" />
-                      Organiser une nouvelle rencontre
-                   </div>
-                   <div className="flex items-center gap-3 text-xs bg-black/10 p-3 rounded-2xl">
-                      <Bell className="w-4 h-4 shrink-0" />
-                      Notifications automatiques aux membres
-                   </div>
-                </div>
-             </div>
-             
-             <div className="p-6 rounded-[2.5rem] bg-slate-900/50 border border-white/5">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-4 px-2">Statistiques de croissance</h4>
-                <div className="grid grid-cols-2 gap-4">
-                   <div className="bg-white/5 p-4 rounded-3xl">
-                      <p className="text-white font-black text-2xl">{activeMembers.length}</p>
-                      <p className="text-[10px] text-slate-500 uppercase font-black">Membres</p>
-                   </div>
-                   <div className="bg-white/5 p-4 rounded-3xl">
-                      <p className="text-amber-500 font-black text-2xl">{pendingMembers.length}</p>
-                      <p className="text-[10px] text-slate-500 uppercase font-black">En attente</p>
-                   </div>
-                </div>
-             </div>
+          {/* Post announcement form */}
+          <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+            <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+              <Bell className="w-4 h-4 text-blue-400" />
+              Publier une annonce
+            </h3>
+            <div className="space-y-3">
+              <input
+                value={announceTitle}
+                onChange={e => setAnnounceTitle(e.target.value)}
+                placeholder="Titre de l'annonce..."
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-blue-500 transition-colors"
+              />
+              <textarea
+                value={announceContent}
+                onChange={e => setAnnounceContent(e.target.value)}
+                placeholder="Contenu de l'annonce..."
+                rows={4}
+                className="w-full px-3 py-2 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 resize-none focus:outline-none focus:border-blue-500 transition-colors"
+              />
+              <button
+                onClick={handlePostAnnouncement}
+                disabled={posting || !announceTitle.trim() || !announceContent.trim()}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {posting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Megaphone className="w-4 h-4" />}
+                {posting ? 'Publication...' : `Publier et notifier (${activeMembers.length} membres)`}
+              </button>
+            </div>
           </div>
         </div>
+      )}
 
-      </div>
+      {/* Announce modal overlay */}
+      {showAnnounce && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-[#0f111a] border border-white/[0.08] rounded-2xl p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-bold text-white flex items-center gap-2">
+                <Megaphone className="w-4 h-4 text-blue-400" />
+                Nouvelle annonce
+              </h3>
+              <button onClick={() => setShowAnnounce(false)} className="text-white/40 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              <input
+                value={announceTitle}
+                onChange={e => setAnnounceTitle(e.target.value)}
+                placeholder="Titre..."
+                className="w-full px-3 py-2.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-blue-500 transition-colors"
+              />
+              <textarea
+                value={announceContent}
+                onChange={e => setAnnounceContent(e.target.value)}
+                placeholder="Message pour vos membres..."
+                rows={4}
+                className="w-full px-3 py-2.5 rounded-lg bg-white/[0.05] border border-white/[0.08] text-white text-sm placeholder:text-white/20 resize-none focus:outline-none focus:border-blue-500 transition-colors"
+              />
+              <button
+                onClick={handlePostAnnouncement}
+                disabled={posting || !announceTitle.trim() || !announceContent.trim()}
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors disabled:opacity-40"
+              >
+                {posting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Megaphone className="w-4 h-4" />}
+                {posting ? 'Publication...' : `Publier (${activeMembers.length} membres)`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -24,7 +24,7 @@ export default function MarketplaceClient() {
   } = useMarketplace()
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-14 sm:pt-24 pb-32 md:pb-20">
+    <div className="min-h-screen bg-background pt-14 sm:pt-6 pb-32 md:pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Modular Header */}

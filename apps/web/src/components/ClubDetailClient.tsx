@@ -190,7 +190,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background pt-24 pb-20">
+      <div className="min-h-screen bg-background pt-6 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 animate-pulse">
           {/* Back link skeleton */}
           <div className="h-5 w-32 bg-white/10 rounded-lg mb-8" />
@@ -236,7 +236,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-20">
+    <div className="min-h-screen bg-background pt-6 pb-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         
         {/* Back link */}
@@ -290,7 +290,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
               {isOwner && (
                 <Link 
                   href={`/clubs/${clubId}/manage`}
-                  className="w-14 h-14 rounded-2xl bg-white/5 text-slate-400 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-xl flex items-center justify-center group"
+                  className="w-14 h-14 rounded-2xl bg-white/5 text-white/50 hover:text-white border border-white/10 hover:border-white/20 transition-all shadow-xl flex items-center justify-center group"
                   title="Gérer le club"
                 >
                   <Settings className="w-6 h-6 group-hover:rotate-90 transition-transform duration-500" />
@@ -441,7 +441,7 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
       {/* Announcements Modal */}
       {showAnnounceModal && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
-          <div className="w-full max-w-lg bg-slate-900 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl">
+          <div className="w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-[2.5rem] p-8 shadow-2xl">
             <h2 className="text-2xl font-bold text-white mb-6">Nouvelle Annonce</h2>
             <div className="space-y-4">
               <div>

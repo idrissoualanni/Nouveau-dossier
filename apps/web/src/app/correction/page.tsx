@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function CorrectionPage() {
   return (
-    <main className="min-h-screen pt-20 bg-background">
+    <main className="min-h-screen pt-6 bg-background">
       <CorrectionClient />
     </main>
   )

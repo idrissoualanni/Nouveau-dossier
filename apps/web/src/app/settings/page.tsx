@@ -1,126 +1,124 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Bell, Smartphone, Shield, Info, ChevronRight, Trash2, Settings } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Bell, Smartphone, Info, ChevronRight, Trash2 } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
 import { usePWA } from '@/hooks/use-pwa'
+import { toast } from 'sonner'
 
 export default function SettingsPage() {
   const { isInstallable, isInstalled, installApp } = usePWA()
   const [notificationsEnabled, setNotificationsEnabled] = useState(false)
-  const [permissionStatus, setPermissionStatus] = useState<NotificationPermission>('default')
 
   useEffect(() => {
     if ('Notification' in window) {
-      setPermissionStatus(Notification.permission)
       setNotificationsEnabled(Notification.permission === 'granted')
     }
   }, [])
 
   const toggleNotifications = async () => {
     if (!('Notification' in window)) return
-
     if (Notification.permission === 'denied') {
-      alert("Les notifications sont bloquées par votre navigateur. Veuillez les activer dans les réglages du site.")
+      toast.error("Notifications bloquées — activez-les dans les réglages du navigateur.")
       return
     }
-
     const permission = await Notification.requestPermission()
-    setPermissionStatus(permission)
     setNotificationsEnabled(permission === 'granted')
-    
-    if (permission === 'granted') {
-        // Logique de souscription au push ici plus tard
-        console.log("Utilisateur abonné !")
-    }
+    if (permission === 'granted') toast.success("Notifications activées !")
+    else toast.info("Notifications désactivées.")
   }
 
   const clearCache = async () => {
     if ('caches' in window) {
-        const names = await caches.keys()
-        await Promise.all(names.map(name => caches.delete(name)))
-        alert("Cache vidé avec succès. L'application va redémarrer.")
-        window.location.reload()
+      const names = await caches.keys()
+      await Promise.all(names.map(name => caches.delete(name)))
+      toast.success("Cache vidé. Rechargement...")
+      setTimeout(() => window.location.reload(), 800)
     }
   }
 
+  const sections = [
+    {
+      icon: Bell,
+      label: 'Notifications',
+      content: (
+        <div className="flex items-center justify-between p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+          <div>
+            <p className="text-sm font-semibold text-white">Notifications Push</p>
+            <p className="text-xs text-white/40 mt-0.5">Alertes pour messages et activités</p>
+          </div>
+          <Switch checked={notificationsEnabled} onCheckedChange={toggleNotifications} />
+        </div>
+      ),
+    },
+    {
+      icon: Smartphone,
+      label: 'Application',
+      content: (
+        <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+          {isInstallable && !isInstalled && (
+            <button
+              onClick={installApp}
+              className="w-full flex items-center justify-between p-4 hover:bg-white/[0.04] transition-colors border-b border-white/[0.06] text-left"
+            >
+              <div>
+                <p className="text-sm font-semibold text-white">Installer l&apos;application</p>
+                <p className="text-xs text-white/40 mt-0.5">Ajouter à l&apos;écran d&apos;accueil</p>
+              </div>
+              <ChevronRight className="w-4 h-4 text-white/20" />
+            </button>
+          )}
+          <button
+            onClick={clearCache}
+            className="w-full flex items-center justify-between p-4 hover:bg-white/[0.04] transition-colors text-left"
+          >
+            <div>
+              <p className="text-sm font-semibold text-red-400">Vider le cache</p>
+              <p className="text-xs text-white/40 mt-0.5">Réinitialiser les données locales</p>
+            </div>
+            <Trash2 className="w-4 h-4 text-red-400/40" />
+          </button>
+        </div>
+      ),
+    },
+    {
+      icon: Info,
+      label: 'À propos',
+      content: (
+        <div className="rounded-xl border border-white/[0.06] overflow-hidden">
+          {[
+            { label: 'Version', value: '1.0.4-stable', mono: true },
+            { label: 'Service Worker', value: 'Activé', green: true },
+          ].map((row, i) => (
+            <div key={row.label} className={`flex items-center justify-between px-4 py-3 text-sm ${i > 0 ? 'border-t border-white/[0.04]' : ''}`}>
+              <span className="text-white/40">{row.label}</span>
+              <span className={row.green ? 'text-emerald-400 font-semibold' : row.mono ? 'text-white font-mono text-xs' : 'text-white'}>
+                {row.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ]
+
   return (
-    <div className="min-h-screen bg-slate-950 pt-20 pb-12 px-4">
-      <div className="max-w-2xl mx-auto space-y-8">
+    <div className="min-h-screen bg-background pt-6 pb-12 px-4">
+      <div className="max-w-xl mx-auto space-y-8">
         <div>
-          <h1 className="text-3xl font-black text-white mb-2">Paramètres</h1>
-          <p className="text-slate-400">Gérez vos préférences et votre expérience d'application.</p>
+          <h1 className="text-2xl font-black text-white tracking-tight">Paramètres</h1>
+          <p className="text-white/40 text-sm mt-1">Préférences et configuration de l&apos;application.</p>
         </div>
 
-        {/* Section Notifications */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
-            <Bell className="w-5 h-5" />
-            <h2 className="text-sm font-bold uppercase tracking-wider">Notifications</h2>
-          </div>
-          <div className="bg-slate-900/50 border border-white/5 rounded-3xl p-6 flex items-center justify-between">
-            <div>
-              <p className="text-white font-bold">Notifications Push</p>
-              <p className="text-sm text-slate-400">Recevoir des alertes pour les nouveaux messages et activités.</p>
+        {sections.map(({ icon: Icon, label, content }) => (
+          <section key={label} className="space-y-3">
+            <div className="flex items-center gap-2">
+              <Icon className="w-4 h-4 text-blue-400" />
+              <h2 className="text-xs font-bold uppercase tracking-widest text-white/40">{label}</h2>
             </div>
-            <Switch 
-              checked={notificationsEnabled} 
-              onCheckedChange={toggleNotifications}
-            />
-          </div>
-        </section>
-
-        {/* Section Application */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
-            <Smartphone className="w-5 h-5" />
-            <h2 className="text-sm font-bold uppercase tracking-wider">Application PWA</h2>
-          </div>
-          <div className="bg-slate-900/50 border border-white/5 rounded-3xl overflow-hidden">
-             {isInstallable && !isInstalled && (
-                <button 
-                    onClick={installApp}
-                    className="w-full flex items-center justify-between p-6 hover:bg-white/5 transition-colors border-b border-white/5 text-left"
-                >
-                    <div>
-                        <p className="text-white font-bold">Installer l'application</p>
-                        <p className="text-sm text-slate-400">Ajouter Campus Connect à votre écran d'accueil.</p>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-slate-600" />
-                </button>
-             )}
-             
-             <button 
-                onClick={clearCache}
-                className="w-full flex items-center justify-between p-6 hover:bg-white/5 transition-colors text-left"
-             >
-                <div>
-                    <p className="text-red-400 font-bold">Vider le cache</p>
-                    <p className="text-sm text-slate-400">Réinitialiser les données locales de l'application.</p>
-                </div>
-                <Trash2 className="w-5 h-5 text-red-400/50" />
-             </button>
-          </div>
-        </section>
-
-        {/* Section Info */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-2 text-primary">
-            <Info className="w-5 h-5" />
-            <h2 className="text-sm font-bold uppercase tracking-wider">À propos</h2>
-          </div>
-          <div className="bg-slate-900/50 border border-white/5 rounded-3xl p-6 space-y-4">
-            <div className="flex justify-between text-sm">
-              <span className="text-slate-400">Version</span>
-              <span className="text-white font-mono">1.0.4-stable</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-slate-400">Statut du Service Worker</span>
-              <span className="text-green-400 font-bold">Activé</span>
-            </div>
-          </div>
-        </section>
+            {content}
+          </section>
+        ))}
       </div>
     </div>
   )

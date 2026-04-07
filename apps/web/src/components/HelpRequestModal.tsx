@@ -58,7 +58,7 @@ export default function HelpRequestModal({ projectId, projectTitle, authorId, on
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg bg-slate-900 border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
+      <div className="relative w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
         
         <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/[0.02]">
           <div>

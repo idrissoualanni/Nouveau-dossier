@@ -149,7 +149,7 @@ export default function StudentSearch() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div className="space-y-2">
-          <div className="flex items-center gap-3 text-indigo-400 font-bold tracking-widest uppercase text-xs">
+          <div className="flex items-center gap-3 text-blue-400 font-bold tracking-widest uppercase text-xs">
             <Briefcase className="w-4 h-4" />
             <span>Espace Recruteur</span>
           </div>
@@ -204,11 +204,11 @@ export default function StudentSearch() {
                   ) : (
                     <User className="w-8 h-8 text-white/20" />
                   )}
-                  <div className="absolute inset-0 bg-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute inset-0 bg-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-white truncate mb-1 group-hover:text-indigo-400 transition-colors">{s.full_name}</h3>
-                  <div className="flex items-center gap-1.5 text-xs text-indigo-400/60 font-bold uppercase tracking-widest">
+                  <h3 className="text-xl font-bold text-white truncate mb-1 group-hover:text-blue-400 transition-colors">{s.full_name}</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-blue-400/60 font-bold uppercase tracking-widest">
                     <Award className="w-3 h-3" />
                     {s.university || "Campus Francophone"}
                   </div>
@@ -232,7 +232,7 @@ export default function StudentSearch() {
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {p.skills.slice(0, 3).map(skill => (
-                          <span key={skill} className="px-2 py-0.5 rounded-md bg-indigo-600/10 text-indigo-400 text-[9px] font-black uppercase tracking-wider border border-indigo-500/10">
+                          <span key={skill} className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-400 text-[9px] font-black uppercase tracking-wider border border-indigo-500/10">
                             {skill}
                           </span>
                         ))}
@@ -257,7 +257,7 @@ export default function StudentSearch() {
                 </Link>
                 <button 
                   onClick={() => handleContactClick(s)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-all shadow-lg shadow-indigo-600/10"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-all shadow-lg shadow-indigo-600/10"
                 >
                   <Zap className="w-4 h-4" />
                   Contacter
@@ -268,7 +268,7 @@ export default function StudentSearch() {
         </div>
       ) : (
         <div className="text-center py-32 bg-white/[0.02] border-2 border-dashed border-white/5 rounded-[3rem]">
-          <div className="w-20 h-20 rounded-full bg-indigo-500/5 flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 rounded-full bg-blue-500/5 flex items-center justify-center mx-auto mb-6">
             <Search className="w-10 h-10 text-indigo-500/20" />
           </div>
           <h3 className="text-2xl font-bold text-white mb-2">Aucun talent trouvé</h3>
@@ -288,7 +288,7 @@ export default function StudentSearch() {
       {showContactModal && selectedStudent && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-background/80 backdrop-blur-md" onClick={() => setShowContactModal(false)} />
-          <div className="relative w-full max-w-md bg-slate-900 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-up">
+          <div className="relative w-full max-w-md bg-white/[0.03] border border-white/10 rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-up">
             <h2 className="text-xl font-bold text-white mb-2">Contacter {selectedStudent.full_name}</h2>
             <p className="text-white/40 text-sm mb-6">Proposez une opportunité ou discutez d'un de ses projets.</p>
             
@@ -310,7 +310,7 @@ export default function StudentSearch() {
               <button 
                 disabled={!contactMessage.trim() || sendingContact}
                 onClick={handleSendContact}
-                className="flex-[2] py-4 rounded-2xl bg-indigo-600 text-white font-bold hover:bg-indigo-500 transition-all shadow-xl shadow-indigo-600/20 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="flex-[2] py-4 rounded-2xl bg-blue-600 text-white font-bold hover:bg-blue-500 transition-all shadow-xl shadow-indigo-600/20 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {sendingContact ? <Loader2 className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5" />}
                 Envoyer la proposition

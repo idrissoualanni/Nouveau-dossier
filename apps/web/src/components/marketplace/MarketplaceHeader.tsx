@@ -39,7 +39,7 @@ export default function MarketplaceHeader({ stats }: MarketplaceHeaderProps) {
           <Badge variant="glass" className="rounded-2xl py-2 px-4 bg-white/5 border-white/5 text-[10px] font-black uppercase tracking-widest">
             {stats.total} annonces actives
           </Badge>
-          <Badge variant="glass" className="rounded-2xl py-2 px-4 text-violet-400 bg-violet-500/5 border-violet-500/10 text-[10px] font-black uppercase tracking-widest">
+          <Badge variant="glass" className="rounded-2xl py-2 px-4 text-blue-400 bg-violet-500/5 border-violet-500/10 text-[10px] font-black uppercase tracking-widest">
             {stats.services} services proposés
           </Badge>
 

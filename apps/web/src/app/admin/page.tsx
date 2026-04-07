@@ -4,7 +4,7 @@ import AdminGuard from '@/components/AdminGuard'
 export default function AdminPage() {
   return (
     <AdminGuard>
-      <div className="min-h-screen bg-background pt-20">
+      <div className="min-h-screen bg-background px-4 sm:px-6 py-6">
         <AdminDashboardClient />
       </div>
     </AdminGuard>

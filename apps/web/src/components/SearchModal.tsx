@@ -105,11 +105,11 @@ export default function SearchModal({
       />
 
       {/* Modal / Command Palette */}
-      <div className="relative w-full max-w-2xl bg-[#020617]/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
+      <div className="relative w-full max-w-2xl bg-background/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
         
         {/* Search Input */}
         <div className="flex items-center px-4 py-4 border-b border-white/5 bg-white/[0.02]">
-          <Search className="w-5 h-5 text-indigo-400 mr-3 hidden sm:block" />
+          <Search className="w-5 h-5 text-blue-400 mr-3 hidden sm:block" />
           <input
             ref={inputRef}
             type="text"
@@ -118,7 +118,7 @@ export default function SearchModal({
             placeholder="Rechercher des projets, clubs, étudiants..."
             className="flex-1 bg-transparent border-none outline-none text-white text-lg placeholder-white/30"
           />
-          {loading && <Loader2 className="w-5 h-5 text-indigo-400 animate-spin ml-3" />}
+          {loading && <Loader2 className="w-5 h-5 text-blue-400 animate-spin ml-3" />}
           <button 
             onClick={onClose}
             className="ml-3 p-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/50 hover:text-white transition-colors"
@@ -149,8 +149,8 @@ export default function SearchModal({
                 let Icon = FileText
                 let href = `/projects/${realId}`
                 let typeLabel = 'Projet'
-                let typeColor = 'text-indigo-400'
-                let bgColor = 'bg-indigo-500/10'
+                let typeColor = 'text-blue-400'
+                let bgColor = 'bg-blue-500/10'
                 let borderColor = 'border-indigo-500/20'
 
                 if (type === 'club') {

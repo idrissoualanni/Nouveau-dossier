@@ -50,7 +50,7 @@ export default function ClubsClient() {
   )
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -107,7 +107,7 @@ export default function ClubsClient() {
             {filteredClubs.map((club) => (
               <div key={club.id} className="group relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 hover:bg-white/[0.05] transition-all duration-300">
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xl font-bold text-white shadow-lg shadow-indigo-500/10">
+                  <div className="w-14 h-14 rounded-xl bg-blue-600/20 border border-blue-600/20 flex items-center justify-center text-xl font-bold text-blue-400">
                     {club.name.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">

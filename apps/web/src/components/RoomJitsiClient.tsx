@@ -44,7 +44,7 @@ export default function RoomJitsiClient({ roomId }: { roomId: string }) {
     <div className="h-screen w-full bg-black flex flex-col relative overflow-hidden">
       
       {/* Navbar Minimaliste pour la room */}
-      <div className="h-16 bg-[#020617] border-b border-white/5 flex items-center justify-between px-6 z-10 shrink-0">
+      <div className="h-16 bg-background border-b border-white/5 flex items-center justify-between px-6 z-10 shrink-0">
         <div className="flex items-center gap-4">
           <Link href="/rooms" className="text-white/40 hover:text-white transition-colors">
             <ArrowLeft className="w-5 h-5" />
@@ -68,7 +68,7 @@ export default function RoomJitsiClient({ roomId }: { roomId: string }) {
       </div>
 
       {loading && (
-        <div className="absolute inset-0 bg-[#020617] z-20 flex flex-col items-center justify-center">
+        <div className="absolute inset-0 bg-background z-20 flex flex-col items-center justify-center">
           <Loader2 className="w-12 h-12 text-indigo-500 animate-spin mb-4" />
           <p className="text-white/40 font-medium">Création de l'espace vidéo sécurisé...</p>
         </div>

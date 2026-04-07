@@ -24,7 +24,7 @@ const features = [
     description: 'Les entreprises te découvrent par tes projets. Plus de lettres de motivation génériques.',
     color: 'from-violet-500/20 to-purple-500/20',
     border: 'border-violet-500/10',
-    iconColor: 'text-violet-400',
+    iconColor: 'text-blue-400',
   },
   {
     icon: GraduationCap,
@@ -48,7 +48,7 @@ const features = [
     description: 'Lance ta micro-boutique, trouve tes premiers clients et sois mis en avant.',
     color: 'from-indigo-500/20 to-primary/20',
     border: 'border-indigo-500/10',
-    iconColor: 'text-indigo-400',
+    iconColor: 'text-blue-400',
   },
 ]
 
@@ -64,9 +64,9 @@ export default function HomePage() {
     <div className="min-h-screen bg-gradient-to-br from-background via-blue-950 to-background overflow-hidden">
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-16 px-4 sm:px-6">
+      <section className="relative pt-6 pb-16 px-4 sm:px-6">
         <div className="absolute top-0 left-1/4 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-primary/8 blur-[100px] sm:blur-[150px] animate-float" />
-        <div className="absolute bottom-0 right-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-indigo-500/8 blur-[80px] sm:blur-[130px] animate-float animation-delay-200" />
+        <div className="absolute bottom-0 right-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-blue-500/8 blur-[80px] sm:blur-[130px] animate-float animation-delay-200" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-blue-300 text-xs sm:text-sm font-medium mb-6 sm:mb-8 animate-fade-in-up">

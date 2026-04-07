@@ -24,7 +24,7 @@ interface Event {
 const EVENT_TYPES = [
   { id: 'general', label: 'Général', color: 'bg-primary' },
   { id: 'academic', label: 'Académique', color: 'bg-emerald-500' },
-  { id: 'club', label: 'Club', color: 'bg-indigo-500' },
+  { id: 'club', label: 'Club', color: 'bg-blue-500' },
   { id: 'social', label: 'Social', color: 'bg-amber-500' },
 ]
 

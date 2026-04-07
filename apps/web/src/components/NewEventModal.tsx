@@ -79,7 +79,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] bg-slate-900 border-white/10 text-white rounded-[2rem]">
+      <DialogContent className="sm:max-w-[500px] bg-white/[0.03] border-white/10 text-white rounded-[2rem]">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold flex items-center gap-2">
             <Calendar className="w-5 h-5 text-primary" />
@@ -112,7 +112,7 @@ export default function NewEventModal({ isOpen, onClose, onSuccess }: NewEventMo
                   onChange={e => setFormData({ ...formData, type: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 >
-                  {EVENT_TYPES.map(t => <option key={t.id} value={t.id} className="bg-slate-900">{t.label}</option>)}
+                  {EVENT_TYPES.map(t => <option key={t.id} value={t.id} className="bg-white/[0.03]">{t.label}</option>)}
                 </select>
               </div>
               <div className="space-y-2">

@@ -140,7 +140,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
         : [
             { href: '/clubs', label: 'Clubs Universitaires', icon: <Users className="w-4 h-4" /> },
             { href: '/marketplace', label: 'Boutique Étudiante', icon: <ShoppingBag className="w-4 h-4" /> },
-            { href: '/rooms', label: 'Coworking Virtuel', icon: <Video className="w-4 h-4 text-indigo-400" /> },
+            { href: '/rooms', label: 'Coworking Virtuel', icon: <Video className="w-4 h-4 text-blue-400" /> },
             { href: '/tutoring', label: 'Tutorat Pair-à-Pair', icon: <GraduationCap className="w-4 h-4" /> },
             { href: '/documents', label: 'Documents & Cours', icon: <BookOpen className="w-4 h-4" /> },
             { href: '/careers', label: 'Carrière & Emplois', icon: <Briefcase className="w-4 h-4" /> },
@@ -313,7 +313,7 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
                           <div className="w-4 h-4 flex items-center justify-center"><Settings className="w-4 h-4" /></div> Paramètres
                         </Link>
                         {user?.role === 'admin' && (
-                          <Link href="/admin" className="flex items-center gap-3 px-4 py-2.5 text-sm text-indigo-400 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
+                          <Link href="/admin" className="flex items-center gap-3 px-4 py-2.5 text-sm text-blue-400 hover:text-white hover:bg-white/5 transition-all" onClick={() => setMenuOpen(false)}>
                             <div className="w-4 h-4 flex items-center justify-center">🛡️</div> Administration
                           </Link>
                         )}
@@ -452,8 +452,8 @@ export default function Navbar({ showAdminLink }: NavbarProps = {}) {
               Paramètres
             </Link>
             {user?.role === 'admin' && (
-              <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-indigo-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
-                <div className="w-9 h-9 bg-indigo-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <Link href="/admin" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-blue-400 hover:text-white hover:bg-white/5 border border-transparent transition-all">
+                <div className="w-9 h-9 bg-blue-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
                   <span className="text-base">🛡️</span>
                 </div>
                 Administration

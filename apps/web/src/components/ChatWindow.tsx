@@ -115,7 +115,7 @@ export default function ChatWindow({
   }
 
   return (
-    <div className="flex flex-col h-full bg-slate-900/50 backdrop-blur-sm border-l border-white/5">
+    <div className="flex flex-col h-full bg-white/[0.03] backdrop-blur-sm border-l border-white/5">
       {/* Header */}
       <div className="p-4 border-b border-white/5 flex items-center gap-3">
         {onClose && (

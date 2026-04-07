@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/lib/supabase';
-import { Send, Image as ImageIcon, FileText, Loader2, Bot, User, Trash2, PlusCircle, LogIn } from 'lucide-react';
+import { Send, Image as ImageIcon, Loader2, Bot, Trash2, PlusCircle, LogIn, Menu, X } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -26,6 +27,7 @@ export default function StudyAssistant() {
   const [isTyping, setIsTyping] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [uploadedDocName, setUploadedDocName] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const supabase = createClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -71,7 +73,7 @@ export default function StudyAssistant() {
       setActiveSessionId(data.id);
       setMessages([{
         role: 'assistant',
-        content: "Bonjour ! Je suis Aura, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ? Vous pouvez me poser une question ou m'envoyer un document (image, pdf)."
+        content: "Bonjour ! Je suis Auras, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ? Vous pouvez me poser une question ou m'envoyer un document (image, pdf)."
       }]);
     }
   };
@@ -91,7 +93,7 @@ export default function StudyAssistant() {
         return { role: m.role as 'user'|'assistant', content, displayContent: typeof content === 'string' ? content : 'Message multimodal' };
       });
       if (formatted.length === 0) {
-          const firstMsg = "Bonjour ! Je suis Aura, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ?"
+          const firstMsg = "Bonjour ! Je suis Auras, votre tuteur IA. Que souhaitez-vous réviser aujourd'hui ?"
           formatted.push({
             role: 'assistant',
             content: firstMsg,
@@ -131,26 +133,17 @@ export default function StudyAssistant() {
                 fullText += `\n--- Page ${i} ---\n` + text;
             }
 
-            // Découpage et Vectorisation
-            const authToken = (await supabase.auth.getSession()).data.session?.access_token;
-            const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-            const res = await fetch(`${supabaseUrl}/functions/v1/ai-tutor`, {
-               method: 'POST',
-               headers: { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json' },
-               body: JSON.stringify({ action: 'embed_document', text: fullText.substring(0, 15000) }) // On limite pour l'instant
+            // Envoi du texte extrait à la fonction
+            const { error: embedErr } = await supabase.functions.invoke('ai-tutor', {
+               body: {
+                 action: 'embed_document',
+                 sessionId: activeSessionId,
+                 text: fullText.substring(0, 15000)
+               }
             });
 
-            if (res.ok) {
-               const { embeddings } = await res.json();
-               if (embeddings && embeddings.length > 0) {
-                   await supabase.from('ai_document_vectors').insert({
-                       session_id: activeSessionId,
-                       content: fullText.substring(0, 15000), // Stocke le chunk correspondant
-                       embedding: embeddings[0],
-                       metadata: { source: file.name }
-                   });
-                   alert("Document analysé et prêt ! Demandez-moi de l'expliquer.");
-               }
+            if (!embedErr) {
+               toast.success(`Document "${file.name}" prêt ! Demandez-moi de l'expliquer.`);
             }
         } catch (error) {
             console.error("PDF Parse error", error);
@@ -211,22 +204,20 @@ export default function StudyAssistant() {
         })).slice(-8); // Keep last 8 interactions
         contextMessages.push({ role: 'user', content: newMessage.content });
 
-        const authToken = session.access_token;
-        const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-        const res = await fetch(`${supabaseUrl}/functions/v1/ai-tutor`, {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                action: 'chat', 
+        // Use supabase.functions.invoke() — handles auth automatically
+        const { data, error: fnError } = await supabase.functions.invoke('ai-tutor', {
+            body: {
+                action: 'chat',
                 sessionId: activeSessionId,
                 messages: contextMessages
-            })
+            }
         });
 
-        if (!res.ok) throw new Error("Erreur de réponse");
+        if (fnError) throw new Error(fnError.message || 'Erreur fonction');
+        if (data?.error) throw new Error(data.error);
+        if (!data?.reply) throw new Error('Réponse vide');
 
-        const data = await res.json();
-        const assistantReplyContent = data.reply.content;
+        const assistantReplyContent = data.reply?.content ?? data.reply;
 
         const assistantMsg: ChatMessage = { role: 'assistant', content: assistantReplyContent, displayContent: assistantReplyContent };
         setMessages(prev => [...prev, assistantMsg]);
@@ -239,8 +230,13 @@ export default function StudyAssistant() {
         });
         
     } catch (e: any) {
-        console.error("Internal AI Error:", e);
-        alert("Aura prend un court instant pour réfléchir. Si le problème persiste, n'hésite pas à rafraîchir la page ou à revenir plus tard.");
+        console.error("Auras error:", e.message);
+        const errMsg: ChatMessage = {
+          role: 'assistant',
+          content: `⚠️ Erreur : ${e.message}`,
+          displayContent: `⚠️ Erreur : ${e.message}`
+        };
+        setMessages(prev => [...prev, errMsg]);
     } finally {
         setIsTyping(false);
     }
@@ -248,12 +244,12 @@ export default function StudyAssistant() {
 
   if (!session) {
       return (
-          <div className="min-h-screen flex items-center justify-center bg-[#020617]">
+          <div className="min-h-screen flex items-center justify-center bg-background">
              <div className="text-center">
                 <Bot className="w-16 h-16 text-indigo-500 mx-auto mb-4" />
-                <h1 className="text-2xl font-black text-white mb-2">Aura - Tuteur IA</h1>
+                <h1 className="text-2xl font-black text-white mb-2">Auras - Tuteur IA</h1>
                 <p className="text-white/60 mb-6">Vous devez être connecté pour accéder au tutorat IA.</p>
-                <a href="/login" className="px-6 py-3 bg-indigo-500 text-white rounded-xl font-bold flex items-center gap-2 mx-auto justify-center w-fit">
+                <a href="/login" className="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold flex items-center gap-2 mx-auto justify-center w-fit">
                     <LogIn className="w-5 h-5" /> Se Connecter
                 </a>
              </div>
@@ -262,21 +258,49 @@ export default function StudyAssistant() {
   }
 
   return (
-    <div className="h-screen pt-16 flex bg-[#020617] overflow-hidden max-w-7xl mx-auto">
-        {/* Sidebar */}
-        <div className="w-64 border-r border-white/10 hidden md:flex flex-col bg-white/[0.02]">
+    <div className="h-[calc(100vh-var(--topbar-height))] md:h-screen flex bg-background overflow-hidden">
+        {/* Overlay mobile */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 z-30 bg-black/60 md:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        {/* Sessions sidebar */}
+        <div className={`
+          fixed md:relative inset-y-0 left-0 z-40
+          w-64 border-r border-white/10 flex flex-col bg-background
+          transition-transform duration-200
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+        `}>
             <div className="p-4 border-b border-white/10 flex justify-between items-center">
-                <h2 className="text-lg font-bold text-white flex items-center gap-2"><Bot className="w-5 h-5 text-indigo-400"/> Historique</h2>
-                <button onClick={() => createNewSession(session.user.id)} className="p-2 hover:bg-white/10 rounded-lg text-white/70 transition-colors">
+                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                  <Bot className="w-5 h-5 text-primary"/> Auras — Historique
+                </h2>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => createNewSession(session.user.id)}
+                    aria-label="Nouvelle session"
+                    className="p-2 hover:bg-white/10 rounded-lg text-white/70 transition-colors"
+                  >
                     <PlusCircle className="w-5 h-5" />
-                </button>
+                  </button>
+                  <button
+                    onClick={() => setSidebarOpen(false)}
+                    aria-label="Fermer"
+                    className="p-2 hover:bg-white/10 rounded-lg text-white/50 transition-colors md:hidden"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
             </div>
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
+            <div className="flex-1 overflow-y-auto scrollbar-hide p-3 space-y-1">
                 {chatSessions.map(sess => (
-                    <button 
+                    <button
                         key={sess.id}
-                        onClick={() => { setActiveSessionId(sess.id); loadMessages(sess.id); }}
-                        className={`w-full text-left p-3 rounded-xl text-sm font-medium transition-all truncate ${activeSessionId === sess.id ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}
+                        onClick={() => { setActiveSessionId(sess.id); loadMessages(sess.id); setSidebarOpen(false); }}
+                        className={`w-full text-left p-3 rounded-xl text-sm font-medium transition-all truncate ${activeSessionId === sess.id ? 'bg-primary/10 text-white border border-primary/20' : 'text-white/50 hover:bg-white/[0.05] hover:text-white'}`}
                     >
                         {sess.title}
                     </button>
@@ -285,8 +309,22 @@ export default function StudyAssistant() {
         </div>
 
         {/* Chat Area */}
-        <div className="flex-1 flex flex-col relative">
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-8 space-y-6">
+        <div className="flex-1 flex flex-col relative overflow-hidden">
+            {/* Mobile header bar */}
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06] md:hidden">
+              <button
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Ouvrir l'historique"
+                className="p-2 rounded-xl text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <span className="text-sm font-semibold text-white flex items-center gap-2">
+                <Bot className="w-4 h-4 text-primary" /> Auras
+              </span>
+            </div>
+
+            <div className="flex-1 overflow-y-auto scrollbar-hide p-4 md:p-8 space-y-6">
                 {messages.map((m, i) => (
                     <div key={i} className={`flex gap-4 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         {m.role === 'assistant' && (
@@ -333,14 +371,14 @@ export default function StudyAssistant() {
                         </div>
                     )}
                     {uploadedDocName && (
-                        <div className="mb-3 inline-flex items-center gap-2 bg-indigo-500/20 text-indigo-300 px-4 py-2 rounded-lg text-sm border border-indigo-500/30">
+                        <div className="mb-3 inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 px-4 py-2 rounded-lg text-sm border border-indigo-500/30">
                             <Loader2 className="w-4 h-4 animate-spin" /> Vectorisation de {uploadedDocName}...
                         </div>
                     )}
 
                     <div className="relative flex items-center bg-[#0f172a] rounded-2xl border border-white/10 shadow-2xl focus-within:border-indigo-500/50 focus-within:ring-2 ring-indigo-500/20 transition-all p-1">
                         <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*,.pdf" className="hidden" />
-                        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-white/50 hover:text-indigo-400 hover:bg-white/5 rounded-xl transition-colors">
+                        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-white/50 hover:text-blue-400 hover:bg-white/5 rounded-xl transition-colors">
                             <ImageIcon className="w-5 h-5" />
                         </button>
                         <textarea
@@ -354,13 +392,13 @@ export default function StudyAssistant() {
                         <button 
                             onClick={handleSendMessage}
                             disabled={isTyping || (!inputValue.trim() && !selectedImage)}
-                            className="p-3 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-white/30 text-white rounded-xl transition-colors m-1 shadow-lg shadow-indigo-600/20"
+                            className="p-3 bg-blue-600 hover:bg-blue-500 disabled:bg-white/[0.05] disabled:text-white/30 text-white rounded-xl transition-colors m-1 shadow-lg shadow-indigo-600/20"
                         >
                             <Send className="w-5 h-5 ml-0.5" />
                         </button>
                     </div>
                     <div className="text-center mt-2">
-                         <span className="text-[10px] text-white/30 uppercase tracking-widest font-black">Aura by Campus Connect • Llama 3.2 90B Vision</span>
+                         <span className="text-[10px] text-white/30 uppercase tracking-widest font-black">Auras by Campus Connect • Llama 3.2 90B Vision</span>
                     </div>
                 </div>
             </div>

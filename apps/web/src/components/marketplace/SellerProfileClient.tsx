@@ -91,7 +91,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#020617]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="w-10 h-10 text-primary animate-spin" />
       </div>
     )
@@ -99,7 +99,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
 
   if (!seller) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#020617] text-white p-6 text-center">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-white p-6 text-center">
         <div className="w-20 h-20 bg-white/5 rounded-3xl flex items-center justify-center mb-6">
           <User className="w-10 h-10 text-white/20" />
         </div>
@@ -118,7 +118,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
   })
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-20 pb-32">
+    <div className="min-h-screen bg-background pt-6 pb-32">
       
       {/* Background Glow */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-primary/20 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -146,7 +146,7 @@ export default function SellerProfileClient({ sellerId }: { sellerId: string }) 
               
               {/* Avatar */}
               <div className="relative shrink-0">
-                <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] bg-slate-900 border-2 border-white/10 overflow-hidden ring-8 ring-primary/5">
+                <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] bg-white/[0.03] border-2 border-white/10 overflow-hidden ring-8 ring-primary/5">
                   {seller.avatar_url ? (
                     <img 
                       src={getOptimizedUrl(seller.avatar_url, 'avatar')} 

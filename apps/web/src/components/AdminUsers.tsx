@@ -111,7 +111,7 @@ export default function AdminUsers() {
                     <td className="px-6 py-5">
                       <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${
                         user.role === 'admin' ? 'bg-red-500/10 border-red-500/20 text-red-400' :
-                        user.role === 'company' ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400' :
+                        user.role === 'company' ? 'bg-blue-500/10 border-indigo-500/20 text-blue-400' :
                         'bg-primary/10 border-primary/20 text-blue-400'
                       }`}>
                         {user.role}
@@ -134,10 +134,10 @@ export default function AdminUsers() {
                               onChange={(e) => handleRoleChange(user.id, e.target.value)}
                               className="bg-white/5 border border-white/10 rounded-lg text-[10px] font-bold text-white px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary/90 appearance-none cursor-pointer"
                             >
-                              <option value="student" className="bg-slate-900">Élève</option>
-                              <option value="company" className="bg-slate-900">Entreprise</option>
-                              <option value="club_admin" className="bg-slate-900">Club Admin</option>
-                              <option value="admin" className="bg-slate-900">Admin</option>
+                              <option value="student" className="bg-white/[0.03]">Élève</option>
+                              <option value="company" className="bg-white/[0.03]">Entreprise</option>
+                              <option value="club_admin" className="bg-white/[0.03]">Club Admin</option>
+                              <option value="admin" className="bg-white/[0.03]">Admin</option>
                             </select>
                             <button className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all">
                               <ShieldAlert className="w-4 h-4" />

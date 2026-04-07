@@ -103,7 +103,7 @@ END:VCALENDAR`
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-background/80 backdrop-blur-md">
-      <div className="relative w-full max-w-lg bg-slate-900 border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
+      <div className="relative w-full max-w-lg bg-white/[0.03] border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl animate-fade-in-up">
         
         {/* Header */}
         <div className="p-6 border-b border-white/5 flex items-center justify-between">
@@ -140,7 +140,7 @@ END:VCALENDAR`
             <div className="mt-6 h-40 w-full rounded-2xl overflow-hidden border border-white/10 group relative">
               <div id="event-map" className="w-full h-full z-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-2 px-3 py-1 bg-slate-900/80 backdrop-blur-md rounded-lg border border-white/5 flex items-center gap-2">
+              <div className="absolute bottom-2 left-2 px-3 py-1 bg-white/[0.03]/80 backdrop-blur-md rounded-lg border border-white/5 flex items-center gap-2">
                 <Navigation className="w-3 h-3 text-blue-400" />
                 <span className="text-[10px] font-bold text-white/60">Itinéraire</span>
               </div>

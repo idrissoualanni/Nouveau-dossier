@@ -31,25 +31,35 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname
 
-  // Public routes that don't require authentication
+  // Static / PWA files — always bypass auth
+  if (
+    pathname.startsWith('/_next/') ||
+    pathname.startsWith('/icons/') ||
+    pathname === '/manifest.json' ||
+    pathname === '/sw.js' ||
+    pathname === '/favicon.ico'
+  ) {
+    return supabaseResponse
+  }
+
+  // Public routes — accessible sans authentification
   const publicRoutes = ['/login', '/signup', '/', '/documents', '/clubs']
   const isPublicRoute =
     publicRoutes.some((route) => pathname === route) ||
     pathname.startsWith('/clubs/')
 
-  // Redirect unauthenticated users away from private routes
+  // Redirect unauthenticated users to login
   if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
+    url.searchParams.set('next', pathname) // save intended destination
     return NextResponse.redirect(url)
   }
 
-  // For authenticated users on non-public routes: check suspension + admin access
+  // Authenticated users — security checks
   if (user && !isPublicRoute) {
     const isAdminRoute = pathname.startsWith('/admin')
 
-    // Only query DB for admin routes or to check suspension
-    // (one query covers both checks)
     if (isAdminRoute) {
       const { data: profile } = await supabase
         .from('users')
@@ -57,19 +67,25 @@ export async function middleware(request: NextRequest) {
         .eq('id', user.id)
         .single()
 
-      // Suspended users → back to login
+      // Suspended → logout
       if (!profile || profile.is_suspended) {
+        await supabase.auth.signOut()
         const url = request.nextUrl.clone()
         url.pathname = '/login'
         return NextResponse.redirect(url)
       }
 
-      // Non-admins trying to access /admin → back to feed
+      // Non-admin trying to access /admin → feed
       if (profile.role !== 'admin') {
         const url = request.nextUrl.clone()
         url.pathname = '/feed'
         return NextResponse.redirect(url)
       }
+    }
+
+    // Rate limiting protection: block obviously malicious paths
+    if (pathname.includes('..') || pathname.includes('%2e%2e')) {
+      return new NextResponse('Forbidden', { status: 403 })
     }
   }
 

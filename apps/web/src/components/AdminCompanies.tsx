@@ -61,8 +61,8 @@ export default function AdminCompanies() {
           <h1 className="text-3xl font-black text-white mb-2">Vérification Entreprises</h1>
           <p className="text-white/40 text-sm">Validez les comptes recruteurs pour activer les fonctionnalités de recherche de talents.</p>
         </div>
-        <div className="flex items-center gap-3 p-4 rounded-3xl bg-indigo-500/5 border border-indigo-500/10">
-           <Briefcase className="w-5 h-5 text-indigo-400" />
+        <div className="flex items-center gap-3 p-4 rounded-3xl bg-blue-500/5 border border-indigo-500/10">
+           <Briefcase className="w-5 h-5 text-blue-400" />
            <div className="text-xs font-bold text-indigo-200 uppercase tracking-widest">
              {companies.filter(c => !c.verified).length} En attente de validation
            </div>
@@ -78,7 +78,7 @@ export default function AdminCompanies() {
           {companies.map((company) => (
             <div key={company.id} className="group bg-white/[0.02] border border-white/[0.06] rounded-[2rem] p-8 hover:bg-white/[0.04] transition-all flex flex-col lg:flex-row items-start gap-8 relative overflow-hidden">
               
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500/10 to-purple-600/10 border border-indigo-500/20 flex items-center justify-center text-3xl font-black text-indigo-400 shadow-xl shadow-indigo-600/5 transition-transform group-hover:scale-105">
+              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-indigo-500/10 to-purple-600/10 border border-indigo-500/20 flex items-center justify-center text-3xl font-black text-blue-400 shadow-xl shadow-indigo-600/5 transition-transform group-hover:scale-105">
                 {company.name.charAt(0).toUpperCase()}
               </div>
 
@@ -107,8 +107,8 @@ export default function AdminCompanies() {
                     {company.address || "Non renseigné"}
                   </div>
                   {company.website && (
-                    <div className="flex items-center gap-2 text-xs text-indigo-400 group-hover:underline">
-                      <Globe className="w-4 h-4 text-indigo-400/30" />
+                    <div className="flex items-center gap-2 text-xs text-blue-400 group-hover:underline">
+                      <Globe className="w-4 h-4 text-blue-400/30" />
                       <a href={company.website} target="_blank" rel="noopener noreferrer">{company.website.replace('https://', '').replace('http://', '')}</a>
                     </div>
                   )}

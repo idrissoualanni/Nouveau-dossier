@@ -122,7 +122,7 @@ export default function NewListingForm() {
   const categories = formData.type === 'service' ? SERVICE_CATEGORIES : PRODUCT_CATEGORIES
 
   return (
-    <div className="min-h-screen bg-[#020617] pt-24 pb-12 px-4">
+    <div className="min-h-screen bg-background pt-6 pb-12 px-4">
       <div className="max-w-3xl mx-auto">
         <Link href="/marketplace" className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors group">
           <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -172,7 +172,7 @@ export default function NewListingForm() {
                       : 'bg-white/[0.02] border-white/10 text-white/40 hover:bg-white/[0.04]'
                   }`}
                 >
-                  <Wrench className={`w-5 h-5 ${formData.type === 'service' ? 'text-violet-400' : ''}`} />
+                  <Wrench className={`w-5 h-5 ${formData.type === 'service' ? 'text-blue-400' : ''}`} />
                   <div className="text-left">
                     <div className="font-black">Service</div>
                     <div className="text-[10px] font-normal text-white/30">Cours, aide informatique...</div>
@@ -229,7 +229,7 @@ export default function NewListingForm() {
                   className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
                 >
                   {categories.map(cat => (
-                    <option key={cat} value={cat} className="bg-slate-900">{cat}</option>
+                    <option key={cat} value={cat} className="bg-white/[0.03]">{cat}</option>
                   ))}
                 </select>
               </div>

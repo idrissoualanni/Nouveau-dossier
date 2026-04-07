@@ -1,16 +1,9 @@
 'use client'
 
-import React from 'react'
+import { type ComponentType } from 'react'
+import { Rocket, FileText, HelpCircle, Calendar, Users } from 'lucide-react'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
-import { 
-  Rocket, 
-  FileText, 
-  HelpCircle, 
-  Calendar, 
-  Users,
-  LayoutGrid,
-  Sparkles
-} from 'lucide-react'
 
 export type TabType = 'projects' | 'documents' | 'requests' | 'agenda' | 'clubs'
 
@@ -27,12 +20,12 @@ interface ProfileTabsProps {
   }
 }
 
-const TAB_CONFIG: Record<string, { label: string, icon: any }> = {
-  projects: { label: 'Projets', icon: Rocket },
-  requests: { label: 'Entraide', icon: HelpCircle },
-  documents: { label: 'Ressources', icon: FileText },
-  agenda: { label: 'Agenda', icon: Calendar },
-  clubs: { label: 'Clubs', icon: Users },
+const TAB_CONFIG: Record<string, { label: string; icon: ComponentType<{ className?: string }> }> = {
+  projects:  { label: 'Projets',    icon: Rocket     },
+  documents: { label: 'Documents',  icon: FileText   },
+  clubs:     { label: 'Clubs',      icon: Users      },
+  agenda:    { label: 'Activite',   icon: Calendar   },
+  requests:  { label: 'Demandes',   icon: HelpCircle },
 }
 
 export default function ProfileTabs({
@@ -40,60 +33,60 @@ export default function ProfileTabs({
   onTabChange,
   isOwner,
   hasRequests,
-  counts
+  counts,
 }: ProfileTabsProps) {
   const tabs = [
-    { id: 'projects', count: counts.projects },
-    { id: 'requests', count: counts.requests, show: isOwner && hasRequests },
+    { id: 'projects',  count: counts.projects  },
     { id: 'documents', count: counts.documents },
-    { id: 'agenda', count: null },
-    { id: 'clubs', count: counts.clubs },
-  ].filter(t => t.show !== false)
+    { id: 'clubs',     count: counts.clubs     },
+    { id: 'agenda',    count: null             },
+    ...(isOwner && hasRequests ? [{ id: 'requests', count: counts.requests }] : []),
+  ]
 
   return (
-    <div className="relative mt-8 mb-8 border-b border-white/5 overflow-x-auto scrollbar-hide">
-      <div className="flex items-center gap-8 px-4 sm:px-8 min-w-max">
-        {tabs.map((tab) => {
-          const config = TAB_CONFIG[tab.id] || { label: tab.id, icon: LayoutGrid }
-          const Icon = config.icon
-          const isActive = activeTab === tab.id
+    <div className="sticky top-16 sm:top-20 z-30 -mx-4 sm:mx-0 px-4 sm:px-0 py-3 bg-background/85 backdrop-blur-xl border-b border-white/[0.05] mb-6">
+      <div className="max-w-4xl mx-auto overflow-x-auto scrollbar-hide">
+        {/* We drive active state ourselves via value + onValueChange */}
+        <Tabs value={activeTab} onValueChange={(v: string) => onTabChange(v as TabType)}>
+          <TabsList
+            className={cn(
+              'h-auto p-1 gap-0.5 rounded-xl w-fit min-w-max',
+              'bg-white/[0.04] border border-white/[0.07]'
+            )}
+          >
+            {tabs.map((tab) => {
+              const config = TAB_CONFIG[tab.id]
+              const Icon = config.icon
+              const isActive = activeTab === tab.id
 
-          return (
-            <button
-              key={tab.id}
-              onClick={() => onTabChange(tab.id as TabType)}
-              className={cn(
-                "relative pb-4 flex items-center gap-2 transition-all duration-300 group",
-                isActive ? "text-white" : "text-white/40 hover:text-white/60"
-              )}
-            >
-              <Icon className={cn(
-                "w-4 h-4 transition-transform duration-300",
-                isActive ? "text-primary scale-110" : "text-current"
-              )} />
-              
-              <div className="flex flex-col items-start pt-0.5">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">
+              return (
+                <TabsTrigger
+                  key={tab.id}
+                  value={tab.id}
+                  className={cn(
+                    'flex items-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap h-auto',
+                    'text-white/30 hover:text-white/60',
+                    'data-active:bg-background data-active:text-white data-active:shadow-md data-active:shadow-black/30',
+                    isActive && 'bg-white/[0.08] text-white/80'
+                  )}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   {config.label}
-                </span>
-                {tab.count !== null && (
-                  <span className={cn(
-                    "text-[8px] font-bold tracking-widest opacity-50",
-                    isActive ? "text-primary" : ""
-                  )}>
-                    {tab.count}
-                  </span>
-                )}
-              </div>
-
-              {/* Active Indicator Line */}
-              <div className={cn(
-                "absolute bottom-0 left-0 right-0 h-0.5 bg-primary transition-all duration-300 origin-left",
-                isActive ? "scale-x-100 opacity-100 shadow-[0_0_12px_rgba(120,119,198,0.4)]" : "scale-x-0 opacity-0"
-              )} />
-            </button>
-          )
-        })}
+                  {tab.count !== null && tab.count > 0 && (
+                    <span className={cn(
+                      'ml-0.5 px-1.5 py-0.5 rounded text-[8px] font-black tabular-nums',
+                      isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-white/10 text-white/30',
+                    )}>
+                      {tab.count}
+                    </span>
+                  )}
+                </TabsTrigger>
+              )
+            })}
+          </TabsList>
+        </Tabs>
       </div>
     </div>
   )

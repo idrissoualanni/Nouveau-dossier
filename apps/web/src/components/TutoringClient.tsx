@@ -122,7 +122,7 @@ export default function TutoringClient() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
+      <div className="min-h-screen pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto animate-pulse">
           {/* Header skeleton */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
@@ -140,7 +140,7 @@ export default function TutoringClient() {
           {/* Cards skeleton */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6">
+              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6">
                 <div className="flex items-start gap-4 mb-4">
                   <div className="w-16 h-16 rounded-2xl bg-white/10 shrink-0" />
                   <div className="flex-1 space-y-2">
@@ -162,7 +162,7 @@ export default function TutoringClient() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6">
+    <div className="min-h-screen pt-6 pb-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -221,7 +221,7 @@ export default function TutoringClient() {
             {/* Mentors Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredMentors.map(mentor => (
-                <div key={mentor.id} className="bg-slate-900/50 border border-white/[0.06] rounded-[2rem] p-6 hover:border-primary/30 transition-all group">
+                <div key={mentor.id} className="bg-white/[0.03] border border-white/[0.06] rounded-[2rem] p-6 hover:border-primary/30 transition-all group">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center text-xl font-bold text-white shadow-xl overflow-hidden shadow-primary/10">
                       {mentor.avatar_url ? <img src={mentor.avatar_url} className="w-full h-full object-cover" loading="lazy" /> : mentor.full_name.charAt(0)}
@@ -305,7 +305,7 @@ export default function TutoringClient() {
                          <>
                            <button 
                              onClick={() => setActiveMeeting(session)}
-                             className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-all flex items-center gap-2"
+                             className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-500 transition-all flex items-center gap-2"
                            >
                              <Video className="w-4 h-4" />
                              Rejoindre l'appel

@@ -99,7 +99,7 @@ export default function NotificationDropdown() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2 w-80 bg-slate-900 border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in-up">
+          <div className="absolute right-0 mt-2 w-80 bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-fade-in-up">
             <div className="p-4 border-b border-white/5 flex items-center justify-between">
               <h3 className="text-sm font-bold text-white uppercase tracking-widest">Notifications</h3>
               <button onClick={() => setIsOpen(false)} className="text-white/20 hover:text-white">
