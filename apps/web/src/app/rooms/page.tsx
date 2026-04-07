@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import RoomsClient from '@/components/RoomsClient'
 
 export const metadata = {
@@ -6,5 +7,10 @@ export const metadata = {
 }
 
 export default function RoomsPage() {
-  return <RoomsClient />
+  return (
+    <>
+      <Script src="https://meet.jit.si/external_api.js" strategy="beforeInteractive" />
+      <RoomsClient />
+    </>
+  )
 }

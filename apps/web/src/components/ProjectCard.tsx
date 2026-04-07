@@ -65,7 +65,14 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
 
   useEffect(() => {
     const checkUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      // Auth + comments count in parallel — no waterfall
+      const [{ data: { user } }, { count }] = await Promise.all([
+        supabase.auth.getUser(),
+        supabase.from('project_comments').select('*', { count: 'exact', head: true }).eq('project_id', project.id),
+      ])
+
+      if (count !== null) setCommentsCount(count)
+
       if (user) {
         setCurrentUserId(user.id)
         const { data } = await supabase
@@ -76,13 +83,6 @@ export default function ProjectCard({ project, showAuthor = true }: { project: P
           .maybeSingle()
         if (data) setLiked(true)
       }
-
-      const { count } = await supabase
-        .from('project_comments')
-        .select('*', { count: 'exact', head: true })
-        .eq('project_id', project.id)
-
-      if (count !== null) setCommentsCount(count)
     }
     checkUser()
   }, [project.id])

@@ -82,29 +82,31 @@ export function AppSidebar() {
           const parsed = JSON.parse(cached)
           setIsLoggedIn(true)
           setUser(parsed)
+          // Notif count in background — reuses cached id, no extra getUser()
+          supabase.from('notifications').select('id', { count: 'exact', head: true })
+            .eq('user_id', parsed.id).eq('is_read', false)
+            .then(({ count }) => setUnreadCount(count ?? 0))
           return
         } catch { sessionStorage.removeItem('cc_user_profile') }
       }
+      // Single getUser() — profile + notifs fetched in parallel
       const { data: { user: authUser } } = await supabase.auth.getUser()
       if (authUser) {
         setIsLoggedIn(true)
-        const { data: profile } = await supabase
-          .from('users').select('full_name, role, avatar_url').eq('id', authUser.id).single()
+        const [{ data: profile }, { count }] = await Promise.all([
+          supabase.from('users').select('full_name, role, avatar_url').eq('id', authUser.id).single(),
+          supabase.from('notifications').select('id', { count: 'exact', head: true })
+            .eq('user_id', authUser.id).eq('is_read', false),
+        ])
         if (profile) {
           const p = { ...profile, id: authUser.id }
           setUser(p)
           sessionStorage.setItem('cc_user_profile', JSON.stringify(p))
         }
+        setUnreadCount(count ?? 0)
       }
     }
     getUser()
-
-    supabase.auth.getUser().then(({ data: { user: u } }) => {
-      if (!u) return
-      supabase.from('notifications').select('id', { count: 'exact', head: true })
-        .eq('user_id', u.id).eq('is_read', false)
-        .then(({ count }) => setUnreadCount(count ?? 0))
-    })
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT') {

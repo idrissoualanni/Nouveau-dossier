@@ -92,7 +92,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="antialiased">
-        <script src="https://meet.jit.si/external_api.js" async></script>
+        {/* Jitsi loaded only on /rooms pages — not on every page */}
         <ThemeProvider>
         <CSPostHogProvider>
           <GAPageView />
