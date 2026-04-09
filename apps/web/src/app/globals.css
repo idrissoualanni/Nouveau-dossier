@@ -256,8 +256,8 @@ body {
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(0.985 0 0);
 
-  --border: oklch(0.13 0.015 264 / 12%);
-  --input: oklch(0.13 0.015 264 / 8%);
+  --border: oklch(0.13 0.015 264 / 18%);
+  --input: oklch(0.13 0.015 264 / 12%);
   --ring: oklch(0.546 0.245 262.9 / 70%);
 
   --sidebar: oklch(0.96 0.006 264);
@@ -289,6 +289,12 @@ body {
     @apply font-sans scroll-smooth;
     -webkit-text-size-adjust: 100%;
   }
+}
+
+.light body {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, color-mix(in oklch, var(--primary), transparent 97%) 0px, transparent 40%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in oklch, var(--primary), transparent 98%) 0px, transparent 40%);
 }
 
 /* Scrollbar hide utility */
