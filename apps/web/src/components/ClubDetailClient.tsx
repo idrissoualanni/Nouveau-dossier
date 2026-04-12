@@ -171,7 +171,8 @@ export default function ClubDetailClient({ clubId }: { clubId: string }) {
           user_id: club?.created_by,
           title: "Nouveau membre !",
           content: "Un étudiant vient de rejoindre votre club.",
-          type: 'success'
+          type: 'success',
+          link: `/clubs/${clubId}`
         })
       }
     }

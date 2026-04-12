@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Bell, Smartphone, Info, ChevronRight, Trash2, Sun, Moon, Palette } from 'lucide-react'
+import { Bell, Smartphone, Info, ChevronRight, Sun, Moon, Palette } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
 import { usePWA } from '@/hooks/use-pwa'
 import { useTheme } from '@/components/ThemeProvider'
@@ -28,15 +28,6 @@ export default function SettingsPage() {
     setNotificationsEnabled(permission === 'granted')
     if (permission === 'granted') toast.success("Notifications activées !")
     else toast.info("Notifications désactivées.")
-  }
-
-  const clearCache = async () => {
-    if ('caches' in window) {
-      const names = await caches.keys()
-      await Promise.all(names.map(name => caches.delete(name)))
-      toast.success("Cache vidé. Rechargement...")
-      setTimeout(() => window.location.reload(), 800)
-    }
   }
 
   const sections = [
@@ -99,7 +90,7 @@ export default function SettingsPage() {
           {isInstallable && !isInstalled && (
             <button
               onClick={installApp}
-              className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors border-b border-border text-left"
+              className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors text-left"
             >
               <div>
                 <p className="text-sm font-semibold text-foreground">Installer l&apos;application</p>
@@ -108,16 +99,11 @@ export default function SettingsPage() {
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
           )}
-          <button
-            onClick={clearCache}
-            className="w-full flex items-center justify-between p-4 hover:bg-muted/50 transition-colors text-left"
-          >
-            <div>
-              <p className="text-sm font-semibold text-red-400">Vider le cache</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Réinitialiser les données locales</p>
+          {!isInstallable || isInstalled ? (
+            <div className="p-4">
+              <p className="text-sm text-muted-foreground">Application déjà installée ou non disponible sur cet appareil.</p>
             </div>
-            <Trash2 className="w-4 h-4 text-red-400/40" />
-          </button>
+          ) : null}
         </div>
       ),
     },
@@ -128,7 +114,6 @@ export default function SettingsPage() {
         <div className="rounded-xl border border-border overflow-hidden">
           {[
             { label: 'Version', value: '1.0.4-stable', mono: true },
-            { label: 'Service Worker', value: 'Activé', green: true },
           ].map((row, i) => (
             <div key={row.label} className={`flex items-center justify-between px-4 py-3 text-sm ${i > 0 ? 'border-t border-border' : ''}`}>
               <span className="text-muted-foreground">{row.label}</span>

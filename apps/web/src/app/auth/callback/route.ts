@@ -46,7 +46,14 @@ export async function GET(request: NextRequest) {
           return NextResponse.redirect(`${origin}/login?error=suspended`)
         }
 
-        const redirectTo = profile?.role === 'admin' ? '/admin/dashboard' : next
+        // Sync role from auth metadata (needed for Google OAuth where trigger may default to 'student')
+        const metaRole = user.user_metadata?.role
+        if (metaRole && metaRole !== 'student' && profile?.role === 'student') {
+          await supabase.from('users').update({ role: metaRole }).eq('id', user.id)
+        }
+
+        const effectiveRole = metaRole && metaRole !== 'student' && profile?.role === 'student' ? metaRole : profile?.role
+        const redirectTo = effectiveRole === 'admin' ? '/admin/dashboard' : next
         return NextResponse.redirect(`${origin}${redirectTo}`)
       }
     }

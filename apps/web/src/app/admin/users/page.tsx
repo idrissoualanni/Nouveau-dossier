@@ -68,19 +68,19 @@ export default function AdminUsersPage() {
       <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
-          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span>Console Admin</span>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2">Gestion des Utilisateurs</h1>
+              <h1 className="text-3xl font-bold text-foreground mb-2">Gestion des Utilisateurs</h1>
               <p className="text-muted-foreground">Gérez les comptes et la modération des étudiants.</p>
             </div>
-            <div className="flex items-center gap-4 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-muted-foreground text-sm">
+            <div className="flex items-center gap-4 px-4 py-2 rounded-2xl bg-muted/40 border border-border text-muted-foreground text-sm">
               <Users className="w-4 h-4 text-blue-400" />
-              <span className="font-bold text-white">{users.length}</span> inscrits
+              <span className="font-bold text-foreground">{users.length}</span> inscrits
             </div>
           </div>
 
@@ -91,7 +91,7 @@ export default function AdminUsersPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Rechercher par nom ou email..."
-              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-muted/40 border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
             />
           </div>
 
@@ -100,26 +100,26 @@ export default function AdminUsersPage() {
               <Loader2 className="w-8 h-8 text-primary/90 animate-spin" />
             </div>
           ) : (
-            <div className="bg-white/[0.02] border border-white/[0.05] rounded-[2rem] overflow-hidden">
+            <div className="bg-muted/30 border border-border/60 rounded-[2rem] overflow-hidden">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/5">
+                  <tr className="border-b border-border/60">
                     <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Utilisateur</th>
                     <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Rôle</th>
                     <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest">Statut</th>
                     <th className="p-6 text-xs font-black text-muted-foreground/50 uppercase tracking-widest text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-border/60">
                   {filteredUsers.map((user) => (
-                    <tr key={user.id} className="group hover:bg-white/[0.02] transition-all">
+                    <tr key={user.id} className="group hover:bg-muted/30 transition-all">
                       <td className="p-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center font-bold text-white">
+                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/90 to-indigo-600 flex items-center justify-center font-bold text-foreground">
                             {user.full_name?.charAt(0)}
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-white">{user.full_name}</div>
+                            <div className="text-sm font-bold text-foreground">{user.full_name}</div>
                             <div className="text-xs text-muted-foreground/70">{user.email}</div>
                           </div>
                         </div>
@@ -128,7 +128,7 @@ export default function AdminUsersPage() {
                         <select 
                           value={user.role}
                           onChange={(e) => updateRole(user.id, e.target.value)}
-                          className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
+                          className="bg-muted/40 border border-border rounded-lg px-2 py-1 text-[10px] font-bold text-muted-foreground uppercase tracking-widest focus:outline-none focus:ring-1 focus:ring-primary/90 transition-all cursor-pointer"
                         >
                           <option value="student" className="bg-muted/30">Étudiant</option>
                           <option value="club_admin" className="bg-muted/30">Resp. Club</option>

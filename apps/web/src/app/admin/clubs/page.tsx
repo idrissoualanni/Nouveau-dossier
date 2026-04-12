@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
-import { Shield, ShieldAlert, Check, X, Loader2, ChevronLeft, Search } from 'lucide-react'
+import { Check, X, Loader2, ChevronLeft, Search } from 'lucide-react'
 import Link from 'next/link'
 import AdminGuard from '@/components/AdminGuard'
 
@@ -13,6 +13,7 @@ interface Club {
   description: string | null
   status: string
   created_at: string
+  created_by: string
 }
 
 export default function AdminClubsPage() {
@@ -41,9 +42,16 @@ export default function AdminClubsPage() {
       .from('clubs')
       .update({ status: newStatus })
       .eq('id', clubId)
-    
+
     if (!error) {
       setClubs(clubs.map(c => c.id === clubId ? { ...c, status: newStatus } : c))
+
+      if (newStatus === 'active') {
+        const club = clubs.find(c => c.id === clubId)
+        if (club?.created_by) {
+          await supabase.from('users').update({ role: 'club_admin' }).eq('id', club.created_by)
+        }
+      }
     }
   }
 
@@ -57,14 +65,14 @@ export default function AdminClubsPage() {
       <div className="min-h-screen bg-background pt-6 pb-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           
-          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-white transition-colors mb-8 group">
+          <Link href="/admin" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8 group">
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span>Console Admin</span>
           </Link>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2">Modération des Clubs</h1>
+              <h1 className="text-3xl font-bold text-foreground mb-2">Modération des Clubs</h1>
               <p className="text-muted-foreground">Approuvez ou rejetez les demandes de création de clubs.</p>
             </div>
           </div>
@@ -76,7 +84,7 @@ export default function AdminClubsPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Rechercher par nom de club ou université..."
-              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+              className="w-full pl-12 pr-4 py-4 rounded-2xl bg-muted/40 border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
             />
           </div>
 
@@ -87,14 +95,14 @@ export default function AdminClubsPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {filteredClubs.map((club) => (
-                <div key={club.id} className="p-6 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:bg-muted/30 transition-all">
+                <div key={club.id} className="p-6 rounded-3xl bg-muted/30 border border-border/60 hover:bg-muted/30 transition-all">
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-blue-400 font-bold text-xl">
                         {club.name?.charAt(0)}
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-white">{club.name}</h3>
+                        <h3 className="text-lg font-bold text-foreground">{club.name}</h3>
                         <p className="text-xs text-muted-foreground/70">{club.university}</p>
                       </div>
                     </div>
@@ -136,7 +144,7 @@ export default function AdminClubsPage() {
             </div>
           )}
           {filteredClubs.length === 0 && !loading && (
-            <div className="p-20 text-center text-muted-foreground/50 italic bg-white/[0.01] border border-dashed border-white/5 rounded-[2rem]">
+            <div className="p-20 text-center text-muted-foreground/50 italic bg-muted/20 border border-dashed border-border/60 rounded-[2rem]">
               Aucun club trouvé ou en attente.
             </div>
           )}
